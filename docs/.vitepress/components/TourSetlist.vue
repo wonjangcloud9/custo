@@ -127,6 +127,7 @@ const announce = { ...FINAL_SET.announce, m: memberById[FINAL_SET.announce.membe
 .blk .sign { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--bc); color: #fff; font-weight: 800; letter-spacing: 0.02em; }
 .blk h4 small { font-size: 12px; font-weight: 800; color: var(--bc); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
 .blk .note { margin: 8px 2px 6px !important; font-size: 13px; line-height: 1.65; color: #5a4060; }
+.blk .note span { white-space: nowrap; } /* a quoted title stays in one piece (lang=ja would let it break between any two kana) */
 .blk ol { position: relative; list-style: none; margin: 0 !important; padding: 0 !important; }
 /* the route: a dotted line through the number tokens */
 .blk ol::before { content: ''; position: absolute; left: 22px; top: 24px; bottom: 24px; border-left: 2px dotted color-mix(in srgb, var(--bc) 45%, white); transform-origin: top; }
