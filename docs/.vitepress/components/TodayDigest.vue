@@ -51,11 +51,9 @@ const checked = (() => {
   const d = new Date(Date.parse(status.checkedAt) + 9 * 3600e3)
   return `${d.getUTCMonth() + 1}.${String(d.getUTCDate()).padStart(2, '0')} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`
 })()
-const label = computed(() => {
-  if (!day.value) return ''
-  const d = new Date(`${day.value}T00:00:00Z`)
-  return `${day.value.slice(5).replace('-', '.')} (${WD[d.getUTCDay()]})`
-})
+const dayLabel = (d: string) => `${d.slice(5).replace('-', '.')} (${WD[new Date(`${d}T00:00:00Z`).getUTCDay()]})`
+// the day whose items are listed (today, or the latest day within three that had something)
+const label = computed(() => (day.value ? dayLabel(day.value) : ''))
 
 // the next official event that hasn't started yet (refreshed every minute)
 // starts at the build time so the server render and the first client render already show the day's cards, the
@@ -63,6 +61,14 @@ const label = computed(() => {
 // the real clock takes over on mount
 const nowMs = ref(BUILD_TIME)
 let tick: number | undefined
+// the header is always today (user 11/25: the home must read as *today*). When today has nothing yet, the list
+// below is the latest day's and says so ('어제(11.29 (日)) 소식') instead of the whole card turning into 'recent news'.
+const todayLabel = computed(() => dayLabel(jstDay(nowMs.value)))
+const ago = computed(() => {
+  if (isToday.value || !day.value) return ''
+  const n = Math.round((Date.parse(jstDay(nowMs.value)) - Date.parse(day.value)) / 864e5)
+  return n === 1 ? '어제' : n === 2 ? '그제' : `${n}일 전`
+})
 // all-day items (no start time) count as 'next' for the whole of their Japan date
 const nextEv = computed(() => (nowMs.value ? [...events].filter((e) => startMs(e) > nowMs.value || (!e.time && e.date === jstDay(nowMs.value))).sort((a, b) => startMs(a) - startMs(b))[0] ?? null : null))
 // happening right now: until the published end; with no end published only for the first hour, since we can't know it
@@ -157,8 +163,9 @@ function pickDay(now: number) {
 <template>
   <section id="today" class="td" aria-labelledby="td-h">
     <header class="td-head">
-      <p class="td-kicker"><span class="td-dot" aria-hidden="true" />{{ isToday ? 'TODAY' : 'LATEST' }}</p>
-      <h2 id="td-h">{{ isToday ? '오늘의 큐스트' : '최근 큐스트 소식' }} <span v-if="label" class="td-date">{{ label }}</span></h2>
+      <p class="td-kicker"><span class="td-dot" aria-hidden="true" />TODAY</p>
+      <h2 id="td-h">오늘의 큐스트 <span class="td-date">{{ todayLabel }}</span></h2>
+      <p v-if="ago" class="td-note"><Ico n="clock" size="13" /> 오늘은 아직 새 소식이 없어요 · 아래는 <b>{{ ago }}({{ label }})</b> 소식이에요</p>
     </header>
     <a v-if="nowEv" class="td-next td-now" :href="nowEv.url" target="_blank" rel="noopener">
       <span class="tn-k"><i class="live-dot" aria-hidden="true" />{{ nowWord(nowEv) }}</span>
@@ -190,7 +197,7 @@ function pickDay(now: number) {
             <span class="b-kanji" aria-hidden="true">{{ m.ja.slice(2, 3) }}</span>
             <span class="b-body">
               <small>HAPPY BIRTHDAY <Ico n="heart" duo size="0.95em" /></small>
-              <strong>오늘은 {{ m.ko }}의 {{ ageOn(m.birthday, new Date(`${day}T12:00:00+09:00`)) }}번째 생일!</strong>
+              <strong><template v-if="isToday">오늘은 </template>{{ m.ko }}의 {{ ageOn(m.birthday, new Date(`${day}T12:00:00+09:00`)) }}번째 생일<template v-if="isToday">!</template><template v-else> · {{ label }}</template></strong>
               <em lang="ja">{{ m.ja }}さん、お誕生日おめでとう！</em>
               <span class="b-go">멤버 페이지에서 축하하기 →</span>
             </span>
@@ -275,6 +282,8 @@ function pickDay(now: number) {
 .td-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff4d8d; box-shadow: 0 0 0 0 rgba(255, 77, 141, 0.6); animation: ping 1.8s ease-out infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 77, 141, 0.55); } 100% { box-shadow: 0 0 0 12px rgba(255, 77, 141, 0); } }
 .td-head h2 { margin: 0 !important; padding: 0 !important; border: 0 !important; font-family: 'Zen Maru Gothic', sans-serif; font-size: clamp(24px, 3.4vw, 34px) !important; line-height: 1.2; letter-spacing: -0.01em; }
+.td-note { margin: 6px 0 0 !important; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 13px; font-weight: 700; color: #6a4f70; }
+.td-note b { color: #8a2a55; font-weight: 800; }
 .td-date { font-size: 0.55em; font-weight: 700; color: #735779; margin-left: 6px; font-variant-numeric: tabular-nums; }
 .td-skel { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; margin-top: 16px; }
 .td-skel i { height: 120px; border-radius: 20px; background: linear-gradient(90deg, #faf0f5, #fff, #faf0f5); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }

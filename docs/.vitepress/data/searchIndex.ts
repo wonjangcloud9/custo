@@ -67,7 +67,12 @@ const SYN_N = SYN.map((g) => g.map(norm))
 function expand(t: string): string[] {
   const out = new Set([t])
   if (t.length < 2) return [t]
-  for (const g of SYN_N) if (g.some((w) => w === t || (t.length >= 2 && w.startsWith(t) && w.length - t.length <= 3) || (w.length >= 2 && t.includes(w)))) for (const w of g) out.add(w)
+  // a word that IS a synonym (or the start of one) only brings its own group: '아시아투어' used to pull in the
+  // tour/arena group too, just because it contains '투어', and 13 arena-tour dates ranked above the Asia tour (#289).
+  // Only a word that is no synonym itself falls back to the groups whose words it contains ('아레나투어', '한국공연').
+  const own = SYN_N.filter((g) => g.some((w) => w === t || (w.startsWith(t) && w.length - t.length <= 3)))
+  const groups = own.length ? own : SYN_N.filter((g) => g.some((w) => w.length >= 2 && t.includes(w)))
+  for (const g of groups) for (const w of g) out.add(w)
   return [...out]
 }
 
@@ -147,7 +152,7 @@ const PAGES: [string, string, string, string][] = [
   ['멤버 전체', '/members/', 'heart', '멤버소개 프로필 생일 나이 키'], ['유닛 & 케미', '/units/', 'sparkle', '조합 케미 콤비'],
   ['영상 아카이브', '/videos/', 'film', '유튜브 youtube 공식채널'], ['디스코그래피', '/discography/', 'disc', '음반 싱글 발매 곡목록 트랙'], ['스케줄', '/schedule/', 'calendar', '이벤트 다음 일정 카운트다운 ics'],
   ['나의 ♡ 앨범', '/likes/', 'heart', '좋아요 저장 즐겨찾기'], ['라이브 가이드 · 펜라이트', '/live-guide/', 'penlight', '응원법 준비물 체크리스트 멤버컬러'], ['나와 닮은 멤버 테스트', '/which-member/', 'target', '심리테스트 성향 결과'],
-  ['공식 소식', '/news/', 'news', '공지 티켓 발표'], ['CUTIE LAND 앨범 특집', '/cutie-land/', 'disc', '1집 정규 트랙리스트'], ['입문 가이드 (처음이에요)', '/start/', 'sparkle', '추천 영상 먼저 볼 것'],
+  ['공식 소식', '/news/', 'news', '공지 티켓 발표'], ['CUTIE LAND 앨범 특집', '/cutie-land/', 'disc', '1집 정규 트랙리스트 아레나 투어 스탬프 랠리 arena tour'], ['입문 가이드 (처음이에요)', '/start/', 'sparkle', '추천 영상 먼저 볼 것'],
   ['紅白 특집', '/kohaku/', 'fan', '연말 12월31일 첫출장'], ['연말 무대 가이드 2026', '/year-end/', 'tv', '연말 특집 방송 엠스테 레코드대상 레코대 홍백 카운트다운 12월'], ['2026 큐스트 연말결산', '/wrapped/', 'sparkle', '결산 랩드 wrapped 올해 2026 올해의곡'], ['큐스트 in KOREA (한국 공연·한국어 버전)', '/korea/', 'pin', '내한 서울 한국팬'], ['첫 아시아 투어 2027 (1st ASIA TOUR)', '/asia-tour/', 'globe', '아시아투어 asia tour 요코하마 타이베이 대만 홍콩 해외 투어 티켓 예매 한국 일정'], ['영상 통계', '/videos/stats/', 'trophy', '조회수 차트 그래프'],
   ['레전드 무대', '/stages/', 'mic', '명무대 무대영상'], ['출연 아카이브 (다른 채널 출연 영상)', '/appearances/', 'tv', '외부 출연 다른채널'], ['MV 장면 퀴즈 (곡 맞히기 게임)', '/mv-quiz/', 'target', '노래 맞히기'],
 ]
