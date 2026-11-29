@@ -4,6 +4,7 @@ import { withBase } from 'vitepress'
 import { useClock, BUILD_TIME } from '../theme/today'
 import { events, startMs, endMs, tourCity } from '../data/events'
 import { members } from '../data/members'
+import { finalSongs } from '../data/setlist'
 
 // Home card for the days right after the arena tour 'CUTIE LAND' ends (#281): every stop stamped CLEAR, the run in
 // numbers (all from events.ts, the official schedule) and a 'thank you' clap counter kept on this device.
@@ -81,6 +82,7 @@ function clap() {
     </div>
     <p class="tc-links">
       <a :href="withBase('/cutie-land/#stamps')"><Ico n="ticket" duo size="15" /> 스탬프 랠리 전체 보기 →</a>
+      <a :href="withBase('/cutie-land/#setlist')"><Ico n="music" duo size="15" /> 파이널 세트리스트 {{ finalSongs.length }}곡 →</a>
       <a v-if="finalClip" :href="`https://www.youtube.com/watch?v=${finalClip.id}`" target="_blank" rel="noopener"><Ico n="play" duo size="15" /> 파이널 공식 영상 ↗</a>
       <span v-else class="tc-wait">파이널 공식 영상은 올라오는 대로 여기에 연결돼요</span>
     </p>

@@ -11,9 +11,11 @@ export const ASIA_TOUR = {
   name: 'CUTIE STREET 1st ASIA TOUR 2027',
   announced: '2026-11-29',
   /** last time the official pages were re-read (shown on the page) */
-  checked: '2026-11-29',
+  checked: '2026-11-30',
   news: `${O}/news/detail/98036`,
   schedule: `${O}/live_information/schedule/list/?viewMode=default&year=2027&month=4`,
+  /** ASOBISYSTEM's press release (PR TIMES, 2026-11-29 21:00): how it was announced on stage — Ayano, after the last song of the Aichi final */
+  press: 'https://prtimes.jp/main/html/rd/p/000000966.000017258.html',
 }
 
 export interface TourStop {
@@ -46,6 +48,7 @@ export const KNOWN: string[] = [
   '일정 3개: 4/24 (토) 요코하마 · 5/9 (일) 타이베이 · 5/22 (토) 홍콩',
   '공연장 2곳: 요코하마 피아 아레나 MM · 타이베이 Zepp New Taipei',
   '공지의 "and more…" — 추가 공연이 더 있어요',
+  '11/29 아레나 투어 파이널(아이치)에서 모든 곡이 끝난 뒤, 아야노가 무대에서 직접 발표했어요',
 ]
 
 export const PENDING: string[] = [

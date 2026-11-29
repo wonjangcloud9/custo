@@ -2,12 +2,15 @@
 import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { songById } from '../data/songs'
+import { finalSlots } from '../data/setlist'
 import SongList from './SongList.vue'
 
 const props = defineProps<{ id: string }>()
 const s = computed(() => songById[props.id])
 const vi = ref(0)
 const vid = computed(() => s.value.videos[vi.value])
+// where the song sat in the arena tour final's set list (11/29, the agency's press release) — two places for the encore repeats
+const slots = computed(() => (s.value ? finalSlots(s.value.title) : []))
 </script>
 
 <template>
@@ -25,6 +28,7 @@ const vid = computed(() => s.value.videos[vi.value])
         <p class="read">{{ s.read }} · <b>{{ s.meaning }}</b></p>
         <p class="tagline">{{ s.tagline }}</p>
         <ul class="badges"><li v-for="b in s.badges" :key="b">{{ b }}</li></ul>
+        <p v-if="slots.length" class="setlink"><a :href="withBase('/cutie-land/#setlist')"><Ico n="music" duo size="15" /> 아레나 투어 파이널(11/29) 세트리스트 {{ slots.map((n) => `${n}번째`).join(' · ') }} 곡 →</a></p>
         <dl class="facts">
           <div v-for="f in s.facts" :key="f.k"><dt>{{ f.k }}</dt><dd :lang="/[ぁ-んァ-ン一-龯]/.test(f.v) ? 'ja' : undefined">{{ f.v }}</dd></div>
         </dl>
@@ -82,6 +86,9 @@ const vid = computed(() => s.value.videos[vi.value])
 .tagline { margin: 4px 0 0 !important; font-size: 15px; color: #6a4f70; }
 .badges { list-style: none; margin: 14px 0 0 !important; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 6px; }
 .badges li { margin: 0 !important; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: #fff; border: 1.5px solid color-mix(in srgb, var(--g1) 45%, white); color: color-mix(in srgb, var(--g1) min(45%, var(--ink-mix, 100%)), #2a1030); }
+.setlink { margin: 10px 0 0 !important; }
+.setlink a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13px; font-weight: 800; color: #a33366 !important; text-decoration: none !important; }
+.setlink a:hover { text-decoration: underline !important; }
 .facts { margin: 16px 0 0 !important; display: grid; gap: 0; border-top: 1.5px solid #f1dce7; }
 .facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1.5px solid #f6e8ef; }
 .facts dt { font-size: 12.5px; font-weight: 800; color: #a33366; }

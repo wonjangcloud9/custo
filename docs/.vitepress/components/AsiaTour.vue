@@ -127,7 +127,7 @@ const fmt = (d: string) => d.replace(/-/g, '.')
       </dl>
     </article>
 
-    <p class="src"><Ico n="book" /> 출처: <a :href="ASIA_TOUR.news" target="_blank" rel="noopener">공식 공지 <span lang="ja">「1st ASIA TOUR 2027 開催決定！」</span></a> · <a :href="ASIA_TOUR.schedule" target="_blank" rel="noopener">공식 스케줄</a> ({{ fmt(ASIA_TOUR.checked) }} 확인 · 지도 위치는 대략적인 위치예요)</p>
+    <p class="src"><Ico n="book" /> 출처: <a :href="ASIA_TOUR.news" target="_blank" rel="noopener">공식 공지 <span lang="ja">「1st ASIA TOUR 2027 開催決定！」</span></a> · <a :href="ASIA_TOUR.schedule" target="_blank" rel="noopener">공식 스케줄</a> · <a :href="ASIA_TOUR.press" target="_blank" rel="noopener">소속사 보도자료</a> ({{ fmt(ASIA_TOUR.checked) }} 확인 · 지도 위치는 대략적인 위치예요)</p>
   </section>
 </template>
 

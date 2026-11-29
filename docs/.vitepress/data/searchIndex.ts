@@ -52,6 +52,7 @@ const SYN: string[][] = [
   ['브이로그', 'vlog'], ['메이킹', '비하인드', 'making', 'behind', 'メイキング', 'オフショット'],
   ['앨범', 'album', 'アルバム'], ['큐티랜드', 'cutieland', 'cutie land'],
   ['한국', '한국어', 'korea', 'korean', '韓国', '韓国語'], ['대만', '타이베이', 'taiwan', 'taipei', '台湾', '台北'], ['홍콩', 'hongkong', 'hong kong', '香港'], ['아시아', '아시아투어', 'asia', 'アジア'], ['하와이', 'hawaii', 'ハワイ'], ['제너레이션스', '제네레이션즈', 'generations', 'ジェネレーションズ', 'ジェネ'], ['투맨', '합동공연', '대반', 'two man', 'twoman', 'ツーマン', '対バン'],
+  ['세트리스트', '셋리스트', '세트리', '세토리', '셋리', 'setlist', 'set list', 'セトリ', 'セットリスト'],
   ['일정', '스케줄', '스케쥴', 'schedule', 'スケジュール', '달력', '캘린더'],
   ['퀴즈', 'quiz', '게임', 'クイズ'], ['펜라이트', '응원봉', 'penlight', 'ペンライト'],
   ['퍼스트테이크', 'thefirsttake', 'firsttake', 'first take'], ['특전회', '사인회', '특전', '特典会', 'サイン会', 'お渡し会'],
@@ -155,6 +156,8 @@ const PAGES: [string, string, string, string][] = [
   ['공식 소식', '/news/', 'news', '공지 티켓 발표'], ['CUTIE LAND 앨범 특집', '/cutie-land/', 'disc', '1집 정규 트랙리스트 아레나 투어 스탬프 랠리 arena tour'], ['입문 가이드 (처음이에요)', '/start/', 'sparkle', '추천 영상 먼저 볼 것'],
   ['紅白 특집', '/kohaku/', 'fan', '연말 12월31일 첫출장'], ['연말 무대 가이드 2026', '/year-end/', 'tv', '연말 특집 방송 엠스테 레코드대상 레코대 홍백 카운트다운 12월'], ['2026 큐스트 연말결산', '/wrapped/', 'sparkle', '결산 랩드 wrapped 올해 2026 올해의곡'], ['큐스트 in KOREA (한국 공연·한국어 버전)', '/korea/', 'pin', '내한 서울 한국팬'], ['첫 아시아 투어 2027 (1st ASIA TOUR)', '/asia-tour/', 'globe', '아시아투어 asia tour 요코하마 타이베이 대만 홍콩 해외 투어 티켓 예매 한국 일정'], ['영상 통계', '/videos/stats/', 'trophy', '조회수 차트 그래프'],
   ['레전드 무대', '/stages/', 'mic', '명무대 무대영상'], ['출연 아카이브 (다른 채널 출연 영상)', '/appearances/', 'tv', '외부 출연 다른채널'], ['MV 장면 퀴즈 (곡 맞히기 게임)', '/mv-quiz/', 'target', '노래 맞히기'],
+  // a section, not a page — kept last, and titled so it doesn't start with a tour word: a plain '투어' still lists the Asia tour and the album page first
+  ['파이널 세트리스트 27곡 (아레나 투어 11/29 아이치)', '/cutie-land/#setlist', 'music', '세트리스트 곡순 공연 순서 부른 곡 IG아레나 아이치 파이널 final 아레나 투어 앙코르'],
 ]
 
 

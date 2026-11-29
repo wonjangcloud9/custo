@@ -17,6 +17,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // ASOBISYSTEM's press release on PR TIMES (2026-11-29 21:00): report of the 11/29 Aichi final with its 27-song set list (data/setlist.ts); the group's own site has no post for it
+  { date: '2026-11-29', tag: 'info', ja: 'CUTIE STREET、7都市13公演を巡ったアリーナツアーを完走（アソビシステム プレスリリース）', ko: '첫 아레나 투어 7도시 13공연 완주 · 소속사 보도자료에 11/29 아이치 파이널 세트리스트 27곡 공개 (본편 25곡 + 앙코르 2곡)', url: 'https://prtimes.jp/main/html/rd/p/000000966.000017258.html', internal: '/cutie-land/#setlist' },
   // 98036 (2026-11-29 night, announced after the arena tour final): dates + cities only — no times, tickets or Korea date; Hong Kong venue TBA; schedule details 48079–48081
   { date: '2026-11-29', tag: 'info', ja: 'CUTIE STREET 1st ASIA TOUR 2027 開催決定！', ko: '그룹 첫 아시아 투어 「1st ASIA TOUR 2027」 개최 결정 · 4/24 요코하마(피아 아레나 MM) · 5/9 타이베이(Zepp New Taipei) · 5/22 홍콩(공연장 미정) · 추가 공연과 티켓은 추후 발표 (한국 일정은 이번 공지에 없어요)', url: `${O}/news/detail/98036`, internal: '/asia-tour/' },
   { date: '2026-11-28', tag: 'event', ja: '12/5（土）HIROSHIMA CONTI-NeW FeS 2026の物販情報', ko: '12/5 히로시마 CONTI-NeW FeS 2026(히로시마 그린아레나) 물판(굿즈 판매) 정보 · 판매 10:00–20:00 예정 · 큐스트 출연 14:30~ · 현금 외 캐시리스 결제 가능', url: `${O}/news/detail/97940`, internal: '/schedule/' },
