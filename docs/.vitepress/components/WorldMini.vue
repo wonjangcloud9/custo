@@ -84,7 +84,7 @@ const PLANE = 'M12 2.5c.9 0 1.5.9 1.5 2v5l7 4v2l-7-2v4.2l2.2 1.6V21L12 20l-3.7 1
         </g>
       </svg>
     </span>
-    <span v-if="stats" class="wmn-chip">{{ stats.countries }}개 나라 · {{ stats.cities }}도시 · {{ stats.km.toLocaleString('ko-KR') }}km</span>
+    <span v-if="stats" class="wmn-chip">{{ stats.countries }}개 나라·지역 · {{ stats.cities }}도시 · {{ stats.km.toLocaleString('ko-KR') }}km</span>
     <span v-if="leg" class="wmn-next" :style="{ '--nc': leg.color }"><Ico n="plane" :size="13" /><span>다음 목적지 <b>{{ leg.city }}</b></span><em>D-{{ leg.days }}</em></span>
   </span>
 </template>

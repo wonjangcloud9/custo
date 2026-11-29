@@ -41,10 +41,12 @@ function itemsFor(d: string) {
     // fan actions whose official deadline falls on this day, and members whose birthday is the next day —
     // so a day with no new post still reads as *today* (user 11/25: '오늘 수요일이라 업데이트해줘야할듯')
     closing: news.filter((n) => n.deadline?.slice(0, 10) === d),
+    // ...and the ones that open on this day (a ticket pre-sale starting at 15:00 is today's news even with no new post)
+    opening: news.filter((n) => n.opens?.slice(0, 10) === d),
     eve: members.filter((m) => m.birthday.slice(5) === new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(5, 10)),
   }
 }
-const count = (x: ReturnType<typeof itemsFor>) => x.feats.length + x.videos.length + x.aps.length + x.news.length + x.events.length + x.bdays.length + x.closing.length + x.eve.length
+const count = (x: ReturnType<typeof itemsFor>) => x.feats.length + x.videos.length + x.aps.length + x.news.length + x.events.length + x.bdays.length + x.closing.length + x.opening.length + x.eve.length
 const data = computed(() => (day.value ? itemsFor(day.value) : null))
 // when the site last re-checked the official sources (updated every ~6 h by the loop)
 const checked = (() => {
@@ -234,11 +236,15 @@ function pickDay(now: number) {
             <a :href="withBase(`/members/${m.id}`)" :style="{ '--mc': m.color }" class="eve"><span class="ic" aria-hidden="true"><Ico n="cake" duo size="16" /></span>
               <span><b>내일은 {{ m.ko }}의 생일</b><small lang="ja">{{ m.ja }} · {{ m.birthday.slice(5).replace('-', '/') }}<template v-if="eveShow(m.id)"> · <span lang="ko">{{ eveShow(m.id) }}</span></template></small></span><i class="pill">D-1</i></a>
           </li>
+          <li v-for="n in data.opening" :key="'op-' + n.url">
+            <a :href="n.url" target="_blank" rel="noopener" class="opening"><span class="ic" aria-hidden="true"><Ico n="ticket" duo size="16" /></span>
+              <span><b>{{ n.dl }} · {{ n.opens!.slice(11) }} 접수 시작</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? '접수 시작' : nowMs < Date.parse(`${n.opens}:00+09:00`) ? '오늘 시작' : '접수 중' }}</i></a>
+          </li>
           <li v-for="n in data.closing" :key="'dl-' + n.url">
             <a :href="n.url" target="_blank" rel="noopener" class="closing"><span class="ic" aria-hidden="true"><Ico n="clock" duo size="16" /></span>
               <span><b>{{ n.dl }} · {{ n.deadline!.slice(11) }} 마감</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ isToday ? '오늘 마감' : '마감' }}</i></a>
           </li>
-          <li v-if="!data.events.length && !data.news.length && !data.closing.length && !data.eve.length" class="empty">오늘은 공식 일정·소식이 아직 없어요. 아래 카운트다운에서 다음 일정을 확인하세요 <Ico n="sparkle" duo size="14" /></li>
+          <li v-if="!data.events.length && !data.news.length && !data.closing.length && !data.opening.length && !data.eve.length" class="empty">오늘은 공식 일정·소식이 아직 없어요. 아래 카운트다운에서 다음 일정을 확인하세요 <Ico n="sparkle" duo size="14" /></li>
         </ul>
       </div>
       <nav v-if="week.length" class="wk7" aria-label="이번 주 일정">
@@ -316,6 +322,7 @@ function pickDay(now: number) {
 .td-list small { font-size: 12px; color: #5a4060; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .td-list a.eve .ic { color: var(--mc); background: color-mix(in srgb, var(--mc) 14%, white); --ico-fill: color-mix(in srgb, var(--mc) 30%, white); }
 .td-list a.closing .ic { color: #fff; background: #c2185b; --ico-fill: rgba(255, 255, 255, 0.3); }
+.td-list a.opening .ic { color: #fff; background: #7a3fb5; --ico-fill: rgba(255, 255, 255, 0.3); }
 .pill { flex: none; font-style: normal; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; color: #8a2350; background: #fde3ee; }
 .bd a { background: color-mix(in srgb, var(--mc) 16%, white); }
 .empty { padding: 14px; border-radius: 18px; background: #fdf6fa; font-size: 13.5px; color: #5a4060; }

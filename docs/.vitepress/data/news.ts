@@ -9,6 +9,8 @@ export interface News {
   date: string; ja: string; ko: string; tag: NewsTag; url: string; internal?: string
   /** when a fan action closes (JST, 'YYYY-MM-DDTHH:MM'), copied from the official post's 受付期間 — feeds the home '마감 임박' strip */
   deadline?: string
+  /** when a fan action opens (JST, 'YYYY-MM-DDTHH:MM'), e.g. a ticket pre-sale — the home digest lists it on that day as '접수 시작' (uses `dl` as its name) */
+  opens?: string
   /** short name for that action, e.g. '하루카 생탄제 FC 선행' */
   dl?: string
 }
@@ -22,6 +24,9 @@ export const news: News[] = [
   { date: '2026-11-26', tag: 'ticket', ja: '「KAWAII LAB. COLLECTION SHIZUOKA 2027 produced by TGC」@ツインメッセ静岡 北館大展示場 開催決定！FC先行開始！', ko: '2027.1.10 카와이랩 컬렉션 시즈오카(트윈메세 시즈오카) 개최 결정 · 유료 FC 선행 11/29 23:59까지 (지정석 11,000엔 · OPEN 12:00 / START 14:00)', url: `${O}/news/detail/96506`, internal: '/schedule/', deadline: '2026-11-29T23:59', dl: '카와이랩 컬렉션 시즈오카(1/10) FC 선행' },
   { date: '2026-11-25', tag: 'event', ja: '1st アルバム オンラインサイン会 @ CUTIE STREET YouTube（12/2 13:30〜）', ko: '12/2 발매일 13:30 온라인 사인회 결정 · 공식 유튜브 (미유 불참 · 사인 생사진 등 추첨 판매는 유료 FC 한정, 11/26 23:59 마감)', url: `${O}/live_information/detail/47877`, internal: '/cutie-land/', deadline: '2026-11-26T23:59', dl: '발매일 온라인 사인회 추첨 신청' },
   { date: '2026-11-23', tag: 'ticket', ja: '『CUTIE STREET 佐野愛花 生誕祭 2026』公演 リセールサービスのお知らせ', ko: '11/26 아이카 생탄제 공연 리세일(공식 티켓 재판매) 서비스 안내', url: `${O}/news/detail/96162`, internal: '/members/aika', deadline: '2026-11-25T23:59', dl: '아이카 생탄제 리세일 접수' },
+  // schedule-only item (official schedule detail 47809; no INFORMATION post as of 11/30 04:30). Dated by the host's announcement (GENERATIONS official notice 251192, 2026-11-21).
+  // The group's page gives the FC pre-sale start only ('11/30(月)15:00よりFC先行受付スタート') — no closing time there, so no `deadline`; the rest of the sale steps are in events.ts.
+  { date: '2026-11-21', tag: 'ticket', ja: 'GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda（3/17）', ko: '2027.3.17 GENERATIONS(제너레이션스)의 투맨 라이브에 게스트 출연 (도쿄 Zepp Haneda · 개장 17:30 / 개연 18:30 · 전석 자유 12,100엔+드링크) · FC 선행 접수 11/30 15:00 시작 · 일반 발매 2027.2.13', url: `${O}/live_information/detail/47809`, internal: '/schedule/', opens: '2026-11-30T15:00', dl: 'GENERATIONS 투맨 라이브(3/17) FC 선행' },
   { date: '2026-11-21', tag: 'info', ja: 'CUTIE STREETが「第68回 輝く！日本レコード大賞」特別国際音楽賞を受賞（TBS 各賞発表）', ko: '제68회 일본 레코드대상 특별국제음악상 수상 (작년 신인상에 이어 2년 연속 수상 · 시상식은 12/30 17:30 TBS 생방송)', url: 'https://www.tbs.co.jp/recordaward/', internal: '/about' },
   { date: '2026-11-21', tag: 'event', ja: 'CUTIE STREET JAPAN ARENA TOUR 2026 -AUTUMN- CUTIE LAND ＠愛知県 IGアリーナにて特別抽選会開催が決定！', ko: '아레나 투어 FINAL 아이치 IG아레나(11/28·29) 현장 특별 추첨회 결정 (CD 예약자 대상 · 전원 체키 촬영회·배웅회 참가권 등)', url: `${O}/news/detail/96912`, internal: '/schedule/' },
   { date: '2026-11-21', tag: 'event', ja: '11/26（木）佐野愛花 生誕祭 2026 物販情報', ko: '11/26 아이카 생탄제 물판(굿즈 판매) 정보 · 선행 판매 14:00–17:00 예정 (SGC홀 아리아케)', url: `${O}/news/detail/96840`, internal: '/members/aika' },

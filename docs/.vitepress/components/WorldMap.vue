@@ -267,7 +267,7 @@ onBeforeUnmount(() => { window.removeEventListener('wm:jump', onStamp); clearInt
   <section ref="root" class="wm" aria-labelledby="wm-h">
     <div class="globe-wrap">
       <div class="glow" aria-hidden="true" />
-      <svg :viewBox="`0 0 ${SIZE} ${SIZE}`" class="globe" role="img" :aria-label="`큐티스트리트 활동 지도: ${visitedCountries}개 나라, ${visitedCities}개 도시`"
+      <svg :viewBox="`0 0 ${SIZE} ${SIZE}`" class="globe" role="img" :aria-label="`큐티스트리트 활동 지도: ${visitedCountries}개 나라·지역, ${visitedCities}개 도시`"
         @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up">
         <defs>
           <radialGradient id="ocean" cx="38%" cy="32%" r="75%"><stop offset="0%" stop-color="#fff" /><stop offset="55%" stop-color="#fbeef6" /><stop offset="100%" stop-color="#ecd9f3" /></radialGradient>
@@ -328,7 +328,7 @@ onBeforeUnmount(() => { window.removeEventListener('wm:jump', onStamp); clearInt
       <p class="eyebrow">귀여움으로 세계까지 · WORLD MAP</p>
       <h1 id="wm-h">큐스트 월드맵 <Ico class="h-ico" n="globe" duo size="0.9em" /></h1>
       <div class="stats">
-        <div><b :key="'c' + bump" :class="{ pop: bump }">{{ shownStats.countries }}</b><span>나라</span></div>
+        <div><b :key="'c' + bump" :class="{ pop: bump }">{{ shownStats.countries }}</b><span>나라·지역</span></div>
         <div><b :key="'m' + bump" :class="{ pop: bump }">{{ shownStats.cities }}</b><span>도시</span></div>
         <div class="up"><b>{{ upcomingCount }}</b><span>예정</span></div>
       </div>

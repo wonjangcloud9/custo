@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { withBase } from 'vitepress'
-import { useClock } from '../theme/today'
+import { useClock, BUILD_TIME } from '../theme/today'
 import { events, startMs, endMs, tourCity } from '../data/events'
 import { members } from '../data/members'
 
@@ -18,7 +18,9 @@ const days = Math.round((Date.parse(`${last.date}T00:00:00+09:00`) - Date.parse(
 const md = (d: string) => `${+d.slice(5, 7)}/${+d.slice(8)}`
 
 const now = useClock()
-const visible = computed(() => now.value !== null && now.value >= endMs(last) && now.value <= UNTIL)
+// the build time stands in until mount, so the card is already in the server render — it used to pop in after hydration
+// and, once the digest above it was a short one, push the banner and the hero out of view (home CLS 0.17 at 390, 11/30)
+const visible = computed(() => { const t = now.value ?? BUILD_TIME; return t >= endMs(last) && t <= UNTIL })
 
 // official live clip from the final weekend, once it's up (otd-videos.json is matched by performance date)
 const finalClip = ref<{ id: string; title: string } | null>(null)

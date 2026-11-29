@@ -5,6 +5,7 @@ import { members } from './data/members'
 import { songs } from './data/songs'
 import { events, toIcs, endMs, startMs } from './data/events'
 import { cutieLand, officialUrl, releases } from './data/discography'
+import { ASIA_TOUR, STOPS } from './data/asiaTour'
 
 // Hosting: Vercel, at the domain root (moved from GitHub Pages' /custo/ on 2026-11-22 — gh-pages-redirect/ forwards
 // old links). The public address is set here (SITE_HOST in the Vercel project overrides it); the project's first
@@ -40,6 +41,13 @@ function songLd(path: string, title: string): object[] | null {
     ...(mv ? { subjectOf: { '@type': 'VideoObject', name: `${s.title} — ${mv.label}`, embedUrl: `https://www.youtube.com/embed/${mv.id}`, contentUrl: `https://www.youtube.com/watch?v=${mv.id}`, thumbnailUrl: `https://i.ytimg.com/vi/${mv.id}/hqdefault.jpg` } } : {}),
   }, crumbs([['홈', ''], ['디스코그래피', 'discography/'], [s.title, path]])]
 }
+/** One concert as schema.org MusicEvent (the caller adds the location). */
+const liveLd = (e: (typeof events)[number]) => ({
+  '@context': 'https://schema.org', '@type': 'MusicEvent', name: e.ja, url: e.url,
+  startDate: e.time ? new Date(startMs(e) + 9 * 3600e3).toISOString().slice(0, 16) + ':00+09:00' : e.date,
+  eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  performer: GROUP_REF,
+})
 function jsonLd(path: string, title: string): object | object[] | null {
   const song = songLd(path, title)
   if (song) return song
@@ -55,12 +63,21 @@ function jsonLd(path: string, title: string): object | object[] | null {
     // upcoming concerts at a real venue (as of the build; the site is rebuilt at least every 6 h)
     const lives = events.filter((e) => e.cat === 'live' && e.venue && !/YouTube/.test(e.venue) && endMs(e) > BUILD_MS).slice(0, 20)
     return lives.map((e) => ({
-      '@context': 'https://schema.org', '@type': 'MusicEvent', name: e.ja, url: e.url,
-      startDate: e.time ? new Date(startMs(e) + 9 * 3600e3).toISOString().slice(0, 16) + ':00+09:00' : e.date,
-      eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: { '@type': 'Place', name: e.venue, address: e.venue },
-      performer: GROUP_REF, organizer: { '@type': 'Organization', name: 'ASOBISYSTEM', url: OFFICIAL },
+      ...liveLd(e), location: { '@type': 'Place', name: e.venue, address: e.venue },
+      // only the group's own and KAWAII LAB. shows — festivals and other acts' shows (e.g. the GENERATIONS two-man) have other hosts
+      ...(/CUTIE STREET|KAWAII LAB\.|生誕祭/.test(e.ja) ? { organizer: { '@type': 'Organization', name: 'ASOBISYSTEM', url: OFFICIAL } } : {}),
     }))
+  }
+  if (path === 'asia-tour/') {
+    // the announced stops only; a stop with no venue yet (Hong Kong, 2026-11-29) is located by its region
+    const stops = STOPS.flatMap((st) => {
+      const e = events.find((x) => x.date === st.date && x.ja.includes('ASIA TOUR'))
+      return e ? [{
+        ...liveLd(e), superEvent: { '@type': 'EventSeries', name: ASIA_TOUR.name, url: ASIA_TOUR.news },
+        location: { '@type': 'Place', name: e.venue ?? st.regionKo, address: { '@type': 'PostalAddress', addressCountry: st.region } },
+      }] : []
+    })
+    return [...stops, crumbs([['홈', ''], ['스케줄', 'schedule/'], ['첫 아시아 투어 2027', path]])]
   }
   if (path === '') return { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Custo · 큐티스트리트(CUTIE STREET) 팬허브', alternateName: ['Custo', '큐티스트리트 팬사이트', 'CUTIE STREET Fan Hub'], url: SITE, inLanguage: ['ko', 'ja'], about: group }
   if (path === 'about') return { '@context': 'https://schema.org', ...group }

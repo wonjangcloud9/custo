@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Official news page 1 + schedule lists (this month and the next two, JST) vs the site's data (#276).
+"""Official news page 1 + schedule lists (this month and the next seven, JST) vs the site's data (#276).
 
 Prints every official id the site doesn't mention yet (events.ts / news.ts / AlbumGuide.vue), with its date and title,
 so a today check can't miss an item that appears only on the schedule list (12/2 online sign session, 2026-11-25).
 Ids covered through another link carry a comment like `// official schedule detail 46743` in events.ts.
   python3 loop/schedcheck.py              # exit 1 when something is new
   python3 loop/schedcheck.py --forget ID  # self-test: pretend the site lacks ID
+  python3 loop/schedcheck.py --months N   # how many month lists to read (default 8)
+The window was three months until 2026-11-30: detail 47809 (2027-03-17 GENERATIONS two-man, FC pre-sale from 11/30) sat on
+the March page for about nine days unseen. `/news/1/` is the INFORMATION category (page 1), `/news/4/` is VIDEO (MV links).
 """
 import datetime, html, pathlib, re, sys, urllib.request
 
@@ -33,7 +36,8 @@ def main() -> int:
     jst = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)
     months = []
     y, m = jst.year, jst.month
-    for _ in range(3):
+    n = int(sys.argv[sys.argv.index('--months') + 1]) if '--months' in sys.argv else 8
+    for _ in range(n):
         months.append((y, m))
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     pages = [('news p1', f'{O}/news/1/')] + [(f'{y}-{m:02}', f'{O}/live_information/schedule/list/?viewMode=default&year={y}&month={m}') for y, m in months]

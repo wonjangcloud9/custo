@@ -106,6 +106,11 @@ export const events: CsEvent[] = [
   { date: '2027-02-21', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 아이치 DAY2 (합동)', venue: 'IGアリーナ', url: `${O}/live_information/detail/46319` },
   // March–April 2027 — official schedule month pages (month=3, 4), detail pages checked 2026-11-17
   { date: '2027-03-08', cat: 'live', ja: 'ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience', ko: '첫 하와이 · ASOBIEXPO (시간 미발표 · 공식 FC 투어 3차 추첨 11/20–11/29, 일반 티켓 2026년 12월경 예정)', venue: 'TOM MOFFATT WAIKIKI SHELL', url: `${O}/live_information/detail/43881` },
+  // official schedule detail 47809 — on the March 2027 month page since about 11/21 but only found on 11/30: it sat outside schedcheck's old 3-month window (now 8).
+  // No INFORMATION post; the group's page says only OPEN 17:30 / START 18:30 and 'FC先行受付 11/30(月)15:00〜'. Price and sale steps are from the host's notice
+  // https://gene.exfamily.jp/s/ldh04/news/detail/251192 (2026-11-21): 全自由 ¥12,100 + drink, max 4; GENERATIONS FC 11/30 15:00–12/6 23:00 → EXILE TRIBE FC 12/9–12/13
+  // → Lawson Ticket / ticketbook 12/16 15:00–12/20 23:00 → 一般先行 12/30 → 一般発売 2027-02-13. Six Zepp nights; other guests: Saucy Dog (3/16), [Alexandros] (3/31).
+  { date: '2027-03-17', time: '18:30', cat: 'live', ja: 'GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!”', ko: 'GENERATIONS(제너레이션스)의 투맨 라이브에 게스트 출연 · 도쿄 (개장 17:30 · 전석 자유 12,100엔+드링크 · FC 선행 11/30 15:00~ · 일반 발매 2027.2.13)', venue: 'Zepp Haneda (TOKYO)', url: `${O}/live_information/detail/47809` },
   { date: '2027-03-20', time: '17:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 고베 DAY1 (합동 · 나기사 학업으로 불참, 7명 출연)', venue: 'GLION ARENA KOBE', url: `${O}/live_information/detail/46320` },
   { date: '2027-03-21', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 고베 DAY2 (합동)', venue: 'GLION ARENA KOBE', url: `${O}/live_information/detail/46321` },
   { date: '2027-04-03', time: '17:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 후쿠오카 DAY1 (합동)', venue: 'マリンメッセ福岡A館', url: `${O}/live_information/detail/46322` },
