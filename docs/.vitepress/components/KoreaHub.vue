@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import KoreaConcertGuide from './KoreaConcertGuide.vue'
+import KoreaGoods from './KoreaGoods.vue'
 import { ref, computed } from 'vue'
 import { useClock } from '../theme/today'
 import { withBase } from 'vitepress'
@@ -65,6 +66,8 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
     </aside>
 
     <KoreaConcertGuide />
+
+    <KoreaGoods />
 
     <h2 id="songs">한국어 버전 곡 <Ico class="h-ico" n="mic" duo size="0.85em" /></h2>
     <div class="songs">

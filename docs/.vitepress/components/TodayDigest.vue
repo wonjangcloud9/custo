@@ -46,6 +46,12 @@ function itemsFor(d: string) {
     eve: members.filter((m) => m.birthday.slice(5) === new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(5, 10)),
   }
 }
+// openings: a timed one (a ticket pre-sale at 15:00) links to the official page; a date-only one (a goods sale that
+// starts that day) to this site's own guide when it has one
+type NewsItem = (typeof news)[number]
+const opTimed = (n: NewsItem) => n.opens!.length > 10
+const opWord = (n: NewsItem) => n.openWord ?? '접수'
+const opOwn = (n: NewsItem) => !opTimed(n) && !!n.internal
 const count = (x: ReturnType<typeof itemsFor>) => x.feats.length + x.videos.length + x.aps.length + x.news.length + x.events.length + x.bdays.length + x.closing.length + x.opening.length + x.eve.length
 const data = computed(() => (day.value ? itemsFor(day.value) : null))
 // when the site last re-checked the official sources (updated every ~6 h by the loop)
@@ -237,8 +243,8 @@ function pickDay(now: number) {
               <span><b>내일은 {{ m.ko }}의 생일</b><small lang="ja">{{ m.ja }} · {{ m.birthday.slice(5).replace('-', '/') }}<template v-if="eveShow(m.id)"> · <span lang="ko">{{ eveShow(m.id) }}</span></template></small></span><i class="pill">D-1</i></a>
           </li>
           <li v-for="n in data.opening" :key="'op-' + n.url">
-            <a :href="n.url" target="_blank" rel="noopener" class="opening"><span class="ic" aria-hidden="true"><Ico n="ticket" duo size="16" /></span>
-              <span><b>{{ n.dl }} · {{ n.opens!.slice(11) }} 접수 시작</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? '접수 시작' : nowMs < Date.parse(`${n.opens}:00+09:00`) ? '오늘 시작' : '접수 중' }}</i></a>
+            <a :href="opOwn(n) ? withBase(n.internal!) : n.url" :target="opOwn(n) ? undefined : '_blank'" :rel="opOwn(n) ? undefined : 'noopener'" class="opening"><span class="ic" aria-hidden="true"><Ico :n="opTimed(n) ? 'ticket' : 'gift'" duo size="16" /></span>
+              <span><b>{{ n.dl }} · {{ opTimed(n) ? `${n.opens!.slice(11)} ${opWord(n)} 시작` : isToday ? `오늘부터 ${opWord(n)}` : `${opWord(n)} 시작` }}</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? `${opWord(n)} 시작` : !opTimed(n) || nowMs < Date.parse(`${n.opens}:00+09:00`) ? '오늘 시작' : `${opWord(n)} 중` }}</i></a>
           </li>
           <li v-for="n in data.closing" :key="'dl-' + n.url">
             <a :href="n.url" target="_blank" rel="noopener" class="closing"><span class="ic" aria-hidden="true"><Ico n="clock" duo size="16" /></span>

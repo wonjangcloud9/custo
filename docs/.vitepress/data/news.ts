@@ -13,6 +13,8 @@ export interface News {
   opens?: string
   /** short name for that action, e.g. '하루카 생탄제 FC 선행' */
   dl?: string
+  /** what opens — '접수' (default) or e.g. '판매'. A date-only `opens` ('YYYY-MM-DD', a sale that starts that day) reads '오늘부터 판매' and links to `internal` */
+  openWord?: string
 }
 
 const O = 'https://cutiestreet.asobisystem.com'
@@ -29,6 +31,9 @@ export const news: News[] = [
   // schedule-only item (official schedule detail 47809; no INFORMATION post as of 11/30 04:30). Dated by the host's announcement (GENERATIONS official notice 251192, 2026-11-21).
   // The group's page gives the FC pre-sale start only ('11/30(月)15:00よりFC先行受付スタート') — no closing time there, so no `deadline`; the rest of the sale steps are in events.ts.
   { date: '2026-11-21', tag: 'ticket', ja: 'GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda（3/17）', ko: '2027.3.17 GENERATIONS(제너레이션스)의 투맨 라이브에 게스트 출연 (도쿄 Zepp Haneda · 개장 17:30 / 개연 18:30 · 전석 자유 12,100엔+드링크) · FC 선행 접수 11/30 15:00 시작 · 일반 발매 2027.2.13', url: `${O}/live_information/detail/47809`, internal: '/schedule/', opens: '2026-11-30T15:00', dl: 'GENERATIONS 투맨 라이브(3/17) FC 선행' },
+  // ASOBISYSTEM press release (PR TIMES 000000958, 2026-11-20 17:00) — not on the group's own site (news pages 1–3 checked 11/30); found 11/30 while looking for set lists.
+  // Lineup, prices and the store list are on /korea/#goods (components/KoreaGoods.vue). The release gives no time of day and says '順次販売予定'.
+  { date: '2026-11-20', tag: 'info', ja: 'KAWAII LAB. 5グループの「パジャマ」イラストLINEスタンプが配信開始 12月1日よりオリジナルイラストのクリスマス限定グッズも発売（アソビシステム プレスリリース）', ko: 'KAWAII LAB. 5그룹 「파자마」 일러스트 LINE 스탬프 배포 · 12/1부터 애니메이트에서 일러스트 굿즈 판매 — 한국 애니메이트(홍대·부산·잠실 롯데·수원·온라인숍)에서도 · 크리스마스 한정 굿즈는 12/31까지, 해외는 큐스트만 한국에서', url: 'https://prtimes.jp/main/html/rd/p/000000958.000017258.html', internal: '/korea/#goods', opens: '2026-12-01', openWord: '판매', dl: '애니메이트 일러스트 굿즈 (한국 매장 포함)' },
   { date: '2026-11-21', tag: 'info', ja: 'CUTIE STREETが「第68回 輝く！日本レコード大賞」特別国際音楽賞を受賞（TBS 各賞発表）', ko: '제68회 일본 레코드대상 특별국제음악상 수상 (작년 신인상에 이어 2년 연속 수상 · 시상식은 12/30 17:30 TBS 생방송)', url: 'https://www.tbs.co.jp/recordaward/', internal: '/about' },
   { date: '2026-11-21', tag: 'event', ja: 'CUTIE STREET JAPAN ARENA TOUR 2026 -AUTUMN- CUTIE LAND ＠愛知県 IGアリーナにて特別抽選会開催が決定！', ko: '아레나 투어 FINAL 아이치 IG아레나(11/28·29) 현장 특별 추첨회 결정 (CD 예약자 대상 · 전원 체키 촬영회·배웅회 참가권 등)', url: `${O}/news/detail/96912`, internal: '/schedule/' },
   { date: '2026-11-21', tag: 'event', ja: '11/26（木）佐野愛花 生誕祭 2026 物販情報', ko: '11/26 아이카 생탄제 물판(굿즈 판매) 정보 · 선행 판매 14:00–17:00 예정 (SGC홀 아리아케)', url: `${O}/news/detail/96840`, internal: '/members/aika' },

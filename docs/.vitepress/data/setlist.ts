@@ -65,6 +65,15 @@ export const FINAL_SET = {
   },
 }
 
+// One verified line for the set-list songs that have no page on this site (#298), from two other ASOBISYSTEM releases:
+// 000000451 (2025-02-03, the first one-man at 豊洲PIT on 2025-02-02 — its set list has 'M03 解 / M04 daylight') and
+// 000000945 (2026-11-11, album details — 'アリーナツアーで初披露した新曲「PARTY TIME」'; the limited editions' video disc opens with 'daylight').
+export const SONG_NOTES: Record<string, string> = {
+  'daylight': '2025.2.2 첫 단독 공연 세트리스트에도 있던 곡 · 라이브 영상이 앨범 초회한정반 영상 1번에 수록',
+  '解': '2025.2.2 첫 단독 공연 세트리스트에도 있던 곡',
+  'PARTY TIME': '이번 아레나 투어에서 처음 선보인 신곡 · 앨범 8번 트랙',
+}
+
 export const finalSongs = FINAL_SET.blocks.flatMap((b) => b.songs)
 /** Positions of a song in the final's set list (two for the songs repeated in the encore). */
 export const finalSlots = (title: string) => finalSongs.filter((x) => x.title === title).map((x) => x.n)

@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { withBase } from 'vitepress'
 import { jaLang } from '../theme/lang'
-import { FINAL_SET, finalSongs } from '../data/setlist'
+import { FINAL_SET, finalSongs, SONG_NOTES } from '../data/setlist'
 import { songs } from '../data/songs'
 import { cutieLand } from '../data/discography'
 import { memberById } from '../data/members'
@@ -20,7 +20,7 @@ const blocks = FINAL_SET.blocks.map((b) => ({
   ...b,
   color: COLORS[b.id],
   range: `${pad(b.songs[0].n)}–${pad(b.songs[b.songs.length - 1].n)}`,
-  rows: b.songs.map((x) => ({ ...x, page: byTitle[x.title]?.id, read: byTitle[x.title]?.read, album: album.has(x.title) })),
+  rows: b.songs.map((x) => ({ ...x, page: byTitle[x.title]?.id, read: byTitle[x.title]?.read, note: SONG_NOTES[x.title], album: album.has(x.title) })),
 }))
 const total = finalSongs.length
 const encore = FINAL_SET.blocks.find((b) => b.id === 'encore')!.songs.length
@@ -62,6 +62,7 @@ const announce = { ...FINAL_SET.announce, m: memberById[FINAL_SET.announce.membe
               <span class="tt">
                 <b :lang="jaLang(r.title)">{{ r.title }}</b>
                 <small v-if="r.read">{{ r.read }}</small>
+                <small v-else-if="r.note" class="memo">{{ r.note }}</small>
                 <span v-if="r.unit || r.album || r.again" class="chips">
                   <span v-if="r.unit" class="chip"><i v-for="id in r.unit" :key="id" class="dot" :style="{ background: memberById[id].color }" aria-hidden="true" />{{ r.unit.map(short).join(' · ') }}</span>
                   <span v-if="r.again" class="chip">한 번 더</span>
@@ -138,6 +139,7 @@ a.row:hover, a.row:focus-visible { background: color-mix(in srgb, var(--bc) 8%, 
 .tt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
 .tt b { font-size: 15px; font-weight: 800; line-height: 1.4; color: #2f1c36; overflow-wrap: anywhere; }
 .tt small { font-size: 12px; font-weight: 600; color: #735779; }
+.tt small.memo { flex-basis: 100%; line-height: 1.55; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; flex-basis: 100%; }
 .chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.6; background: color-mix(in srgb, var(--bc) 9%, white); color: color-mix(in srgb, var(--bc) 78%, #201028); }
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(40, 16, 48, 0.2); }
