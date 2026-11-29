@@ -108,7 +108,7 @@ function clap() {
 @keyframes thunk { from { scale: 1.7; opacity: 0; } to { scale: 1; opacity: 1; } }
 .tc-clap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .tc-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer;
-  background: linear-gradient(100deg, #ff6b9d, #c2185b); color: #fff; font-size: 15px; font-weight: 800; box-shadow: 0 6px 18px -8px rgba(194, 24, 91, 0.7); }
+  background: linear-gradient(100deg, #d81b60, #a3154d); color: #fff; font-size: 15px; font-weight: 800; box-shadow: 0 6px 18px -8px rgba(194, 24, 91, 0.7); } /* white text needs 4.5:1 — the lighter pink start was 3.5 */
 .tc-btn:active { scale: 0.96; }
 .tc-btn b { min-width: 2ch; font-variant-numeric: tabular-nums; }
 .tc-btn .pop { position: absolute; bottom: 70%; color: #ff6b9d; font-size: 18px; pointer-events: none; animation: rise 0.9s ease-out forwards; }

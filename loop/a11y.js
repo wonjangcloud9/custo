@@ -6,7 +6,9 @@
 async (page) => {
   const browser = page.context().browser()
   const pages = ['', 'about.html', 'schedule/', 'members/', 'members/aika.html', 'cutie-land/', 'kohaku/', 'korea/', 'appearances/', 'videos/',
-    'which-member/', 'mv-quiz/', 'news/', 'stages/', 'units/', 'world/', 'live-guide/', 'start/', 'likes/', 'discography/', 'discography/kyuutai.html', 'journey/', 'year-end/', 'wrapped/']
+    'which-member/', 'mv-quiz/', 'news/', 'stages/', 'units/', 'world/', 'live-guide/', 'start/', 'likes/', 'discography/', 'discography/kyuutai.html', 'journey/', 'year-end/', 'wrapped/', 'asia-tour/']
+  // about:blank#…&only=home,asia-tour/ → just those pages ('home' = the front page)
+  { const only = decodeURIComponent(page.url().match(/only=([^&]+)/)?.[1] || ''); if (only) pages.splice(0, pages.length, ...only.split(',').map((x) => (x === 'home' ? '' : x))) }
   const out = {}
   for (const w of [390, 1440]) {
     const c = await browser.newContext({ viewport: { width: w, height: 900 }, timezoneId: 'Asia/Seoul' })

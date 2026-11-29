@@ -7,7 +7,9 @@
 async (page) => {
   const pages = ['', 'about.html', 'appearances/', 'cutie-land/', 'discography/', 'discography/kawaii-dake.html', 'journey/', 'kohaku/', 'korea/',
     'likes/', 'live-guide/', 'members/', 'members/aika.html', 'mv-quiz/', 'news/', 'schedule/', 'stages/', 'start/', 'units/', 'videos/',
-    'videos/stats/', 'which-member/', 'world/']
+    'videos/stats/', 'which-member/', 'world/', 'year-end/', 'wrapped/', 'asia-tour/']
+  // about:blank#…&only=home,asia-tour/ → just those pages ('home' = the front page)
+  { const only = decodeURIComponent(page.url().match(/only=([^&]+)/)?.[1] || ''); if (only) pages.splice(0, pages.length, ...only.split(',').map((x) => (x === 'home' ? '' : x))) }
   const browser = page.context().browser()
   const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', timezoneId: 'Asia/Seoul' })
   const p = await c.newPage()

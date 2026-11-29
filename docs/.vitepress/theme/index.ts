@@ -55,6 +55,7 @@ const lazy = {
   YearEndStages: () => import('../components/YearEndStages.vue'),
   Wrapped2026: () => import('../components/Wrapped2026.vue'),
   AlbumCharts: () => import('../components/AlbumCharts.vue'),
+  AsiaTour: () => import('../components/AsiaTour.vue'),
 }
 
 export default {

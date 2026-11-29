@@ -9,7 +9,9 @@ async (page) => {
   const pages = ['', 'about.html', 'appearances/', 'cutie-land/', 'discography/', 'discography/kawaii-dake.html', 'discography/hello-hello-mirai.html',
     'discography/happy-sekai.html', 'journey/', 'kohaku/', 'korea/', 'likes/', 'live-guide/', 'members/', 'members/risa.html', 'members/aika.html',
     'members/kana.html', 'members/ayano.html', 'members/emiru.html', 'members/miyu.html', 'members/nagisa.html', 'members/haruka.html', 'mv-quiz/',
-    'news/', 'schedule/', 'stages/', 'start/', 'units/', 'videos/', 'videos/stats/', 'which-member/', 'world/', 'year-end/', 'wrapped/']
+    'news/', 'schedule/', 'stages/', 'start/', 'units/', 'videos/', 'videos/stats/', 'which-member/', 'world/', 'year-end/', 'wrapped/', 'asia-tour/']
+  // about:blank#…&only=home,asia-tour/ → just those pages ('home' = the front page)
+  { const only = decodeURIComponent(page.url().match(/only=([^&]+)/)?.[1] || ''); if (only) pages.splice(0, pages.length, ...only.split(',').map((x) => (x === 'home' ? '' : x))) }
   const browser = page.context().browser()
   const report = {}, errs = []
   // widths: navigate the MCP tab to about:blank#w=320 first for the reflow check (#198) — globals don't carry between runs

@@ -6,7 +6,9 @@
 async (page) => {
   const browser = page.context().browser()
   const pages = ['', 'about.html', 'schedule/', 'members/', 'members/risa.html', 'korea/', 'appearances/', 'videos/', 'mv-quiz/', 'units/', 'world/',
-    'live-guide/', 'likes/', 'discography/', 'cutie-land/', 'kohaku/', 'journey/', 'start/', 'which-member/', 'year-end/', 'wrapped/']
+    'live-guide/', 'likes/', 'discography/', 'cutie-land/', 'kohaku/', 'journey/', 'start/', 'which-member/', 'year-end/', 'wrapped/', 'asia-tour/']
+  // about:blank#…&only=home,asia-tour/ → just those pages ('home' = the front page)
+  { const only = decodeURIComponent(page.url().match(/only=([^&]+)/)?.[1] || ''); if (only) pages.splice(0, pages.length, ...only.split(',').map((x) => (x === 'home' ? '' : x))) }
   // about:blank#w=390&set=members → the eight member pages instead (each has its own colour, #199)
   if (/set=members/.test(page.url())) pages.splice(0, pages.length, ...['risa', 'aika', 'kana', 'ayano', 'emiru', 'miyu', 'nagisa', 'haruka'].map((m) => `members/${m}.html`))
   const out = {}

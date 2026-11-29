@@ -51,7 +51,7 @@ export const CHAPTERS: Chapter[] = [
   { date: '2027.01.23', iso: '2027-01-23', country: 'KR', title: 'Live in Korea 2027 WINTER', sub: '고양 킨텍스 Hall 9A', pins: [{ name: '고양 (킨텍스)', ll: [126.75, 37.67] }], link: '/korea/' },
   { date: '2027.03.08', iso: '2027-03-08', country: 'US', title: '첫 하와이 — ASOBIEXPO HAWAII 2027', sub: 'TOM MOFFATT WAIKIKI SHELL · 호놀룰루', pins: [{ name: '호놀룰루', ll: [-157.82, 21.27] }], link: '/schedule/' },
   // 1st ASIA TOUR 2027 (official news 98036, 2026-11-29): three stops so far, 'and more…' to come. Hong Kong venue is TBA → city-level pin.
-  { date: '2027.04.24', iso: '2027-04-24', country: 'JP', title: '1st ASIA TOUR 2027 개막', sub: 'ぴあアリーナMM · 요코하마', pins: [{ name: '요코하마 (ぴあアリーナMM)', ll: [139.63, 35.46] }], link: '/schedule/' },
-  { date: '2027.05.09', iso: '2027-05-09', country: 'TW', title: '1st ASIA TOUR 2027 타이베이', sub: 'Zepp New Taipei · 타이베이', pins: [{ name: '타이베이', ll: [121.45, 25.06] }], link: '/schedule/' },
-  { date: '2027.05.22', iso: '2027-05-22', country: 'HK', title: '1st ASIA TOUR 2027 홍콩', sub: '공연장 미정 · 홍콩', pins: [{ name: '홍콩', ll: [114.17, 22.3] }], link: '/schedule/' },
+  { date: '2027.04.24', iso: '2027-04-24', country: 'JP', title: '1st ASIA TOUR 2027 개막', sub: 'ぴあアリーナMM · 요코하마', pins: [{ name: '요코하마 (ぴあアリーナMM)', ll: [139.63, 35.46] }], link: '/asia-tour/' },
+  { date: '2027.05.09', iso: '2027-05-09', country: 'TW', title: '1st ASIA TOUR 2027 타이베이', sub: 'Zepp New Taipei · 타이베이', pins: [{ name: '타이베이', ll: [121.45, 25.06] }], link: '/asia-tour/' },
+  { date: '2027.05.22', iso: '2027-05-22', country: 'HK', title: '1st ASIA TOUR 2027 홍콩', sub: '공연장 미정 · 홍콩', pins: [{ name: '홍콩', ll: [114.17, 22.3] }], link: '/asia-tour/' },
 ]

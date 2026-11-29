@@ -61,7 +61,7 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
         <li><b>한국 일정은 이번 공지에 없어요.</b> 추가 공연이 어디인지, 티켓 예매일도 아직 나오지 않았어요.</li>
         <li><b>1/23 킨텍스 공연은 별개예요.</b> 「Live in Korea 2027 WINTER」는 투어 일정표에 없는 단독 공연이라 예매와 시간은 그대로예요.</li>
       </ul>
-      <p class="kh-asia-l"><a :href="withBase('/world/')">월드맵에서 투어 경로 보기 →</a><a href="https://cutiestreet.asobisystem.com/news/detail/98036" target="_blank" rel="noopener">공식 공지 <span lang="ja">(日本語)</span></a></p>
+      <p class="kh-asia-l"><a :href="withBase('/asia-tour/')">아시아 투어 페이지 →</a><a href="https://cutiestreet.asobisystem.com/news/detail/98036" target="_blank" rel="noopener">공식 공지 <span lang="ja">(日本語)</span></a></p>
     </aside>
 
     <KoreaConcertGuide />

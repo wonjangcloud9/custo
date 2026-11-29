@@ -8,6 +8,7 @@ import { members, daysToBirthday, ageOn, onColor } from '../data/members'
 import BirthdayParty from './BirthdayParty.vue'
 import BirthdayEvent from './BirthdayEvent.vue'
 import TourClear from './TourClear.vue'
+import AsiaTourBanner from './AsiaTourBanner.vue'
 import homeVideos from '../data/home-videos.json'
 import { events, startMs } from '../data/events'
 import LegendOfDay from './LegendOfDay.vue'
@@ -23,7 +24,7 @@ const dated = ref<{ id: string; title: string; date: string }[]>([]) // otd-vide
 // Featured milestones come from the shared, source-verified schedule data
 const ICO: Record<string, string> = { event: 'gift', live: 'ferris', release: 'disc', tv: 'tv' } // Ico glyphs; per-event `icon` overrides
 // featured events that have an in-site special page
-const INTERNAL: Record<string, string> = { '2026-12-02': '/cutie-land/', '2026-12-31': '/kohaku/', '2027-01-23': '/korea/' }
+const INTERNAL: Record<string, string> = { '2026-12-02': '/cutie-land/', '2026-12-31': '/kohaku/', '2027-01-23': '/korea/', '2027-04-24': '/asia-tour/' }
 const EVENTS = events.filter((e) => e.featured).map((e) => ({
   id: e.date + e.cat, at: new Date(startMs(e)).toISOString(), pin: !!e.pin,
   // shown until it ends: the published end time, otherwise the end of its Japan date
@@ -167,6 +168,7 @@ function cleanTitle(t: string) {
     <TodayDigest />
     <BirthdayEvent v-if="bdayToday" :m="bdayToday" :age="today ? ageOn(bdayToday.birthday, today) + (daysToBirthday(bdayToday.birthday, today) === 0 ? 0 : 1) : null" home />
     <TourClear />
+    <AsiaTourBanner />
     <!-- HERO -->
     <section id="top" ref="hero" class="hero" @pointermove="sparkle">
       <div class="hero-copy">
@@ -284,8 +286,9 @@ function cleanTitle(t: string) {
         <a class="b b-wide b-ye" :href="withBase('/year-end/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="tv" duo /></span><b>연말 무대 가이드</b><span>12/25 M스테 · 12/30 레코드대상 · 12/31 紅白 — 방송 시간과 가창곡 발표를 한곳에</span></a>
         <a class="b b-wide b-wr" :href="withBase('/wrapped/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="sparkle" duo /></span><b>2026 연말결산</b><span>올해 오른 고도, 발매곡, 13공연 — 카드 7장으로 보는 큐스트의 1년 · 나의 올해의 곡 고르기</span></a>
         <a class="b b-quiz" :href="withBase('/mv-quiz/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="target" duo /></span><b>MV 장면 퀴즈</b><span>흐릿한 한 장면, 무슨 곡일까? · 오늘의 5문제</span></a>
-        <a class="b" :href="withBase('/appearances/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="tv" duo /></span><b>출연 아카이브</b><span>다른 채널에 나온 큐스트</span></a>
-        <a class="b b-cl" :href="withBase('/cutie-land/')"><span class="b-emoji"><Ico n="disc" duo /></span><b>CUTIE LAND</b><span>{{ albumD === null ? '1st ALBUM 12.02' : albumD > 0 ? `1st ALBUM 발매 D-${albumD}` : albumD === 0 ? '오늘 발매!' : '1st ALBUM 발매 중' }}</span></a>
+        <a class="b b-wide b-at" :href="withBase('/asia-tour/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="plane" duo /></span><b>첫 아시아 투어 2027</b><span>4/24 요코하마 · 5/9 타이베이 · 5/22 홍콩 — 발표된 것과 아직 안 나온 것</span></a>
+        <a class="b b-wide" :href="withBase('/appearances/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="tv" duo /></span><b>출연 아카이브</b><span>다른 채널에 나온 큐스트</span></a>
+        <a class="b b-wide b-cl" :href="withBase('/cutie-land/')"><span class="b-emoji"><Ico n="disc" duo /></span><b>CUTIE LAND</b><span>{{ albumD === null ? '1st ALBUM 12.02' : albumD > 0 ? `1st ALBUM 발매 D-${albumD}` : albumD === 0 ? '오늘 발매!' : '1st ALBUM 발매 중' }}</span></a>
       </div>
     </section>
   </div>
@@ -522,6 +525,7 @@ function cleanTitle(t: string) {
 .b-ye { background: linear-gradient(120deg, #fff 30%, #e8f0ff); }
 .b-wr { background: linear-gradient(120deg, #ffe7f1, #f1e6ff 60%, #fff3cf); }
 .b-cl { background: linear-gradient(150deg, #fff 35%, #fff1d6); }
+.b-at { background: linear-gradient(120deg, #fff 25%, #ffe9f2 65%, #ece2ff); }
 @media (prefers-reduced-motion: reduce) { .b-quiz::before { transition: none; } }
 .b-lg { grid-column: span 2; grid-row: span 2; background: linear-gradient(150deg, #ffe3ef, #efe4ff); }
 .b-emoji { display: inline-flex; font-size: 30px; margin-bottom: auto; color: #c92f69; --ico-fill: #ffd3e4; transition: transform 0.6s var(--spring); }
