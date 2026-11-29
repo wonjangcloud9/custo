@@ -1,0 +1,115 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { withBase } from 'vitepress'
+import { events, startMs, endMs, isOnNow, byDayTime, googleCalUrl, type CsEvent } from '../data/events'
+import { useClock, BUILD_TIME } from '../theme/today'
+
+// December 2026 'year-end stages' (#283): the TV specials and the big shows, straight from events.ts (official
+// schedule + broadcaster pages), so a new booking or an announced song shows up here with the next today update.
+// Verified 11/29: FNS歌謡祭 2026 lineup (5th round, 11/24) does not include CUTIE STREET — not listed.
+const Y = '2026-12'
+const SPECIAL = /SUPERLIVE|レコード大賞|紅白|FNS|CDTV|ベストアーティスト|音楽祭/
+const list = events.filter((e) => e.date.startsWith(Y) && ((e.cat === 'tv' && SPECIAL.test(e.ja)) || e.cat === 'live')).sort(byDayTime)
+const tv = list.filter((e) => e.cat === 'tv')
+const lives = list.filter((e) => e.cat === 'live')
+
+// extra context per show (each line has its source in the comment)
+const NOTES: Record<string, { t: string; src: string }[]> = {
+  '2026-12-25': [{ t: '작년에 이어 SUPERLIVE 출연 · KAWAII LAB. 5개 그룹이 함께 나와요', src: 'https://cutiestreet.asobisystem.com/news/detail/97775' }],
+  '2026-12-30': [{ t: '특별국제음악상 수상 (CORTIS · Number_i와 함께, 11/21 발표). 무대 출연은 아직 공지 전', src: 'https://www.oricon.co.jp/news/2494363/full/' }],
+  '2026-12-31': [{ t: '紅組 · 첫 출장 (같은 KAWAII LAB.의 FRUITS ZIPPER도 紅組). 곡 순서·전후반은 보통 12월 하순 발표', src: 'https://mdpr.jp/music/detail/4875525' }],
+}
+
+const clock = useClock()
+const now = computed(() => clock.value ?? BUILD_TIME)
+function state(e: CsEvent) {
+  const t = now.value
+  if (isOnNow(e, t)) return { k: 'now', l: e.cat === 'tv' ? 'ON AIR' : 'NOW' }
+  if (endMs(e) <= t) return { k: 'done', l: e.cat === 'tv' ? '방송 종료' : '공연 종료' }
+  const d = Math.ceil((Date.parse(`${e.date}T00:00:00+09:00`) - Date.parse(new Date(t + 9 * 3600e3).toISOString().slice(0, 10) + 'T00:00:00+09:00')) / 86400e3)
+  return { k: d === 0 ? 'today' : 'soon', l: d === 0 ? '오늘' : `D-${d}` }
+}
+const WD = ['日', '月', '火', '水', '木', '金', '土']
+const day = (e: CsEvent) => `${+e.date.slice(5, 7)}/${+e.date.slice(8)} (${WD[new Date(`${e.date}T12:00:00+09:00`).getUTCDay()]})`
+const time = (e: CsEvent) => (e.time ? `${e.time}${e.end ? `–${e.end}` : ''}` : '시간 미발표')
+const channel = (e: CsEvent) => e.ja.match(/^(.+?)『/)?.[1] ?? (e.ja.includes('紅白') ? 'NHK総合' : '')
+const title = (e: CsEvent) => e.ja.match(/『(.+)』/)?.[1] ?? e.ja
+const nextUp = computed(() => list.find((e) => endMs(e) > now.value) ?? null)
+</script>
+
+<template>
+  <section class="ye">
+    <p class="ye-tz"><Ico n="clock" duo size="15" /> 모든 시간은 일본 시간(JST)이에요. 한국과 시차가 없어서 <b>한국 시간과 같아요</b>.</p>
+    <p v-if="nextUp" class="ye-next" aria-live="polite"><Ico n="next" size="14" /> 다음 무대 · <b>{{ day(nextUp) }}</b> <span lang="ja">{{ title(nextUp) }}</span></p>
+
+    <h2 id="tv">TV 연말 특집 <small>{{ tv.length }}개</small></h2>
+    <ol class="ye-list">
+      <li v-for="e in tv" :key="e.date + e.ja" class="ye-card" :class="[state(e).k, { pin: e.pin }]">
+        <div class="ye-when"><b>{{ day(e) }}</b><span>{{ time(e) }}</span><i class="st">{{ state(e).l }}</i></div>
+        <div class="ye-body">
+          <p class="ye-ch" lang="ja">{{ channel(e) }}</p>
+          <h3 lang="ja">{{ title(e) }}</h3>
+          <p class="ye-song"><Ico n="music" duo size="14" /> <template v-if="e.song">가창곡 · <b lang="ja">{{ e.song }}</b></template><template v-else>가창곡 아직 미발표 · 발표되면 바로 반영해요</template></p>
+          <ul v-if="NOTES[e.date]" class="ye-notes"><li v-for="n in NOTES[e.date]" :key="n.t">{{ n.t }} <a :href="n.src" target="_blank" rel="noopener">출처 ↗</a></li></ul>
+          <p class="ye-acts">
+            <a :href="e.url" target="_blank" rel="noopener">공식 정보 ↗</a>
+            <a v-if="state(e).k !== 'done'" :href="googleCalUrl(e)" target="_blank" rel="noopener"><Ico n="calendar" duo size="13" /> 구글 캘린더에 추가</a>
+            <a v-if="e.ja.includes('紅白')" :href="withBase('/kohaku/')">紅白 특집 페이지 →</a>
+            <a v-if="state(e).k === 'done'" :href="withBase('/appearances/')">방송 클립은 출연 아카이브에 →</a>
+          </p>
+        </div>
+      </li>
+    </ol>
+
+    <h2 id="live">연말 라이브 <small>{{ lives.length }}개</small></h2>
+    <ol class="ye-list compact">
+      <li v-for="e in lives" :key="e.date + e.ja" class="ye-card" :class="state(e).k">
+        <div class="ye-when"><b>{{ day(e) }}</b><span>{{ time(e) }}</span><i class="st">{{ state(e).l }}</i></div>
+        <div class="ye-body">
+          <h3 lang="ja">{{ e.ja }}</h3>
+          <p class="ye-ko">{{ e.ko }}<template v-if="e.venue"> · <span lang="ja">{{ e.venue }}</span></template></p>
+          <p class="ye-acts"><a :href="e.url" target="_blank" rel="noopener">공식 정보 ↗</a></p>
+        </div>
+      </li>
+    </ol>
+    <p class="ye-foot">이 목록은 공식 스케줄과 방송국 발표로 채워요. 6시간마다 다시 확인하고, 새 출연이 나오면 여기에 추가돼요. <a :href="withBase('/schedule/')">전체 스케줄 →</a></p>
+  </section>
+</template>
+
+<style scoped>
+.ye-tz, .ye-next { margin: 0 0 10px !important; padding: 10px 14px; border-radius: 14px; font-size: 14px; color: #4a2a50; background: #fff6fa; box-shadow: inset 0 0 0 1.5px #f3d6e4; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ye-next { background: linear-gradient(100deg, #fff3cf, #ffe1ee); }
+.ye h2 small { font-size: 0.6em; color: #735779; font-weight: 700; margin-left: 4px; }
+.ye-list { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 12px; }
+.ye-card { margin: 0 !important; display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px 18px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1.5px #f1d4e1; }
+.ye-card.pin { background: linear-gradient(120deg, #fff 60%, #ffeef5); box-shadow: inset 0 0 0 2px #e98bb2; }
+.ye-card.done { opacity: 0.72; }
+.ye-when { display: flex; flex-direction: column; gap: 2px; }
+.ye-when b { font-family: 'Zen Maru Gothic', sans-serif; font-size: 21px; color: #3a2340; font-variant-numeric: tabular-nums; }
+.ye-when span { font-size: 13px; font-weight: 700; color: #5a4060; font-variant-numeric: tabular-nums; }
+.st { align-self: flex-start; margin-top: 6px; padding: 2px 10px; border-radius: 999px; font-style: normal; font-size: 12px; font-weight: 800; background: #f4e6ee; color: #8a2a5a; }
+.today .st { background: #c2185b; color: #fff; }
+.now .st { background: #d6336c; color: #fff; animation: blink 1.4s ease-in-out infinite; }
+.done .st { background: #eee; color: #555; }
+@keyframes blink { 50% { opacity: 0.6; } }
+.ye-body > * { margin: 0 !important; }
+.ye-ch { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: #a33366; }
+.ye-body h3 { margin: 2px 0 6px !important; padding: 0 !important; font-size: 17px !important; line-height: 1.4; color: #3a2340; }
+.ye-song { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #5a4060; }
+.ye-song b { color: #c2185b; }
+.ye-notes { margin: 6px 0 0 !important; padding-left: 18px !important; font-size: 13.5px; color: #4a3050; }
+.ye-notes li { margin: 2px 0 !important; }
+.ye-notes a, .ye-acts a, .ye-foot a { color: #a33366 !important; font-weight: 700; }
+.ye-ko { font-size: 13.5px; color: #5a4060; }
+.ye-acts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px !important; font-size: 13px; }
+.ye-acts a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; }
+.compact .ye-card { padding: 12px 16px; }
+.compact h3 { font-size: 15.5px !important; }
+.ye-foot { margin-top: 14px !important; font-size: 13px; color: #735779; }
+@media (max-width: 640px) {
+  .ye-card { grid-template-columns: 1fr; gap: 6px; padding: 14px; }
+  .ye-when { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+  .st { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .now .st { animation: none; } }
+</style>

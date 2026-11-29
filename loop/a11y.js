@@ -6,7 +6,7 @@
 async (page) => {
   const browser = page.context().browser()
   const pages = ['', 'about.html', 'schedule/', 'members/', 'members/aika.html', 'cutie-land/', 'kohaku/', 'korea/', 'appearances/', 'videos/',
-    'which-member/', 'mv-quiz/', 'news/', 'stages/', 'units/', 'world/', 'live-guide/', 'start/', 'likes/', 'discography/', 'discography/kyuutai.html', 'journey/']
+    'which-member/', 'mv-quiz/', 'news/', 'stages/', 'units/', 'world/', 'live-guide/', 'start/', 'likes/', 'discography/', 'discography/kyuutai.html', 'journey/', 'year-end/', 'wrapped/']
   const out = {}
   for (const w of [390, 1440]) {
     const c = await browser.newContext({ viewport: { width: w, height: 900 }, timezoneId: 'Asia/Seoul' })

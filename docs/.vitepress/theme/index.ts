@@ -52,6 +52,9 @@ const lazy = {
   AlbumGuide: () => import('../components/AlbumGuide.vue'),
   MvSceneQuiz: () => import('../components/MvSceneQuiz.vue'),
   OfflineReady: () => import('../components/OfflineReady.vue'),
+  YearEndStages: () => import('../components/YearEndStages.vue'),
+  Wrapped2026: () => import('../components/Wrapped2026.vue'),
+  AlbumCharts: () => import('../components/AlbumCharts.vue'),
 }
 
 export default {

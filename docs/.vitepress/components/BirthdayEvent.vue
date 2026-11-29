@@ -130,10 +130,11 @@ onBeforeUnmount(() => clearInterval(timer))
         <p class="c-ttl"><Ico n="cake" duo size="16" /> 촛불 불기</p>
         <div class="cake" aria-hidden="true">
           <div class="candles">
-            <button v-for="(d, i) in digits" :key="i" type="button" class="candle" tabindex="-1" @click="blowOne(i)">
+            <!-- pointer-only shortcut (the cake is aria-hidden); keyboard and screen readers use the button below -->
+            <span v-for="(d, i) in digits" :key="i" class="candle" @click="blowOne(i)">
               <span class="flame" :class="{ out: !lit[i] }" /><span class="smoke" :class="{ on: !lit[i] }" />
               <span class="num">{{ d }}</span>
-            </button>
+            </span>
           </div>
           <div class="tier t1"><span class="drip" /></div>
           <div class="tier t2"><span class="drip" /></div>

@@ -5,7 +5,7 @@
 async (page) => {
   const pages = ['', 'about.html', 'appearances/', 'cutie-land/', 'discography/', 'discography/kawaii-dake.html', 'journey/', 'kohaku/', 'korea/',
     'likes/', 'live-guide/', 'members/', 'members/aika.html', 'mv-quiz/', 'news/', 'schedule/', 'stages/', 'start/', 'units/', 'videos/',
-    'videos/stats/', 'which-member/', 'world/']
+    'videos/stats/', 'which-member/', 'world/', 'year-end/', 'wrapped/']
   const browser = page.context().browser()
   const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block', timezoneId: 'Asia/Seoul' })
   const p = await c.newPage()

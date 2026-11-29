@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import KoreaConcertGuide from './KoreaConcertGuide.vue'
 import { ref, computed } from 'vue'
 import { useClock } from '../theme/today'
 import { withBase } from 'vitepress'
@@ -46,10 +47,12 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
       <ul>
         <li>135,000원 (VAT 포함) · 예매처 <a href="https://tkglobal.melon.com/" target="_blank" rel="noopener">멜론티켓</a> (한국·글로벌 페이지 별도)</li>
         <li>팬클럽 선예매 2026.08.21–23 · 일반 예매 <b>2026.08.24 20:00부터</b> — 잔여석은 예매처에서 확인해 주세요</li>
-        <li>1인 최대 3매 (팬클럽 선예매는 1매) · 입장 시간은 아직 공지 없음</li>
+        <li>1인 최대 3매 (팬클럽 선예매는 1매) · 입장 17:00 · 공연 약 90분 · 8세 이상 · 당일 시간표와 수령 방법은 <a href="#guide">아래 원정 가이드</a></li>
       </ul>
-      <small>출처: KAWAII LAB. 위버스 공지 <a href="https://weverse.io/kawaii_lab/notice/37857" target="_blank" rel="noopener">선예매 안내</a> · <a href="https://weverse.io/kawaii_lab/notice/37858" target="_blank" rel="noopener">티켓 구매 방법</a></small>
+      <small>출처: <a href="https://ticket.melon.com/performance/index.htm?prodId=213705" target="_blank" rel="noopener">멜론티켓 공연 안내</a> · KAWAII LAB. 위버스 공지 <a href="https://weverse.io/kawaii_lab/notice/37857" target="_blank" rel="noopener">선예매 안내</a> · <a href="https://weverse.io/kawaii_lab/notice/37858" target="_blank" rel="noopener">티켓 구매 방법</a></small>
     </div>
+
+    <KoreaConcertGuide />
 
     <h2 id="songs">한국어 버전 곡 <Ico class="h-ico" n="mic" duo size="0.85em" /></h2>
     <div class="songs">

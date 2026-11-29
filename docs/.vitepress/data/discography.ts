@@ -1,4 +1,4 @@
-// Official discography (verified 2026-11-17 from https://cutiestreet.asobisystem.com/discography/ pages 1–4)
+// Official discography (verified 2026-11-17 from https://cutiestreet.asobisystem.com/discography/ pages 1–4; 8629 Korean ver added 2026-11-29)
 // CUTIE LAND tracklist/editions: https://cutiestreet.asobisystem.com/news/detail/95941
 // mv: official MV video IDs (KAWAII LAB. / CUTIE STREET channels, verified via oEmbed — see loop/mvs.tsv)
 
@@ -38,6 +38,7 @@ const r = (id: number, type: RelType, date: string, title: string, song = title,
 
 export const releases: Release[] = [
   r(8458, 'ALBUM', '2026-12-02', 'CUTIE LAND', 'CUTIE LAND', { note: '1st ALBUM · 16曲' }),
+  r(8629, 'DIGITAL', '2026-10-21', '동글동글 동글이（キュートなキューたい）Korean ver', 'キュートなキューたい', { mv: 'J7osyzGsxZs', mvKind: 'MV', note: '韓国版MV' }),
   r(8211, 'DIGITAL', '2026-09-23', 'ご褒美しよっ！'),
   r(8047, 'DIGITAL', '2026-08-25', 'Top of the top', 'Top of the top', { mv: 'KGFOrSUL-uc', mvKind: 'LIVE', note: '武道館 LIVE 영상' }),
   r(8049, 'DIGITAL', '2026-07-26', '큐스토의 노래（きゅーすとのうた）Korean ver', 'きゅーすとのうた'),
@@ -84,5 +85,19 @@ export const cutieLand = {
     { name: '通常盤', spec: 'CD', code: 'KLC_90016', price: '¥3,300' },
   ],
 }
+
+/** First-week chart watch for CUTIE LAND (#286). `at` = when each chart is usually published (JST), from each chart's
+ *  regular schedule (Oricon daily: next day; weekly CD album: Tuesday; digital/合算: Wednesday; Billboard JAPAN
+ *  先ヨミ: Thursday, Top Albums Sales article Monday evening, charts Wednesday) — not an announcement for this album.
+ *  Fill `result` (+ `src`) during the today updates once each one is out. */
+export interface ChartSlot { id: string; name: string; covers: string; at: string; result?: string; src?: string }
+export const albumCharts: ChartSlot[] = [
+  { id: 'oricon-daily', name: 'オリコン デイリーアルバム', covers: '12/2 (수) 하루 판매', at: '2026-12-03T15:00' },
+  { id: 'bb-sakiyomi', name: 'Billboard JAPAN 先ヨミ (앨범 판매)', covers: '11/30–12/2 집계 중간', at: '2026-12-03T18:00' },
+  { id: 'bb-sales', name: 'Billboard JAPAN Top Albums Sales', covers: '11/30–12/6 주간', at: '2026-12-07T19:00' },
+  { id: 'oricon-weekly', name: 'オリコン 週間アルバム (CD)', covers: '11/30–12/6 주간 · 12/14付', at: '2026-12-08T15:00' },
+  { id: 'oricon-combined', name: 'オリコン 週間合算アルバム', covers: '11/30–12/6 주간 (CD+디지털)', at: '2026-12-09T15:00' },
+  { id: 'bb-hot', name: 'Billboard JAPAN Hot Albums', covers: '11/30–12/6 주간 (판매+스트리밍 등)', at: '2026-12-09T17:00' },
+]
 
 export const officialUrl = (id: number) => `https://cutiestreet.asobisystem.com/discography/detail/${id}/`

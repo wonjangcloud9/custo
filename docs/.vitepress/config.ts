@@ -3,7 +3,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { members } from './data/members'
 import { songs } from './data/songs'
-import { events, toIcs, endMs } from './data/events'
+import { events, toIcs, endMs, startMs } from './data/events'
+import { cutieLand, officialUrl, releases } from './data/discography'
 
 // Hosting: Vercel, at the domain root (moved from GitHub Pages' /custo/ on 2026-11-22 — gh-pages-redirect/ forwards
 // old links). The public address is set here (SITE_HOST in the Vercel project overrides it); the project's first
@@ -18,14 +19,56 @@ const group = {
   '@type': 'MusicGroup', name: 'CUTIE STREET', alternateName: ['きゅーすと', 'キューティーストリート', '큐티스트리트', '큐스트', '큐스토'], url: OFFICIAL, sameAs: SAME_AS, genre: 'J-pop',
   member: members.map((m) => ({ '@type': 'Person', name: m.ja, alternateName: [m.ko, m.en] })),
 }
-function jsonLd(path: string, title: string): object | null {
+const GROUP_REF = { '@type': 'MusicGroup', name: 'CUTIE STREET', url: OFFICIAL }
+const crumbs = (items: [string, string][]) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + p })),
+})
+const isoDate = (v: string) => v.match(/(\d{4})\.(\d{2})\.(\d{2})/)?.slice(1).join('-')
+const BUILD_MS = Date.now()
+/** Song spotlight pages: the recording (+ its official MV), its place on the album, and the page's breadcrumb. */
+function songLd(path: string, title: string): object[] | null {
+  const s = songs.find((x) => path === `discography/${x.id}`)
+  if (!s) return null
+  const out = s.facts.find((f) => f.k === '발매')?.v
+  const pos = cutieLand.tracks.indexOf(s.title)
+  const mv = s.videos.find((v) => v.label.includes('MV'))
+  return [{
+    '@context': 'https://schema.org', '@type': 'MusicRecording', name: s.title, alternateName: s.meaning, url: SITE + path, byArtist: GROUP_REF,
+    ...(out && isoDate(out) ? { datePublished: isoDate(out) } : {}),
+    ...(pos >= 0 ? { inAlbum: { '@type': 'MusicAlbum', name: 'CUTIE LAND', url: SITE + 'cutie-land/' } } : {}),
+    ...(mv ? { subjectOf: { '@type': 'VideoObject', name: `${s.title} — ${mv.label}`, embedUrl: `https://www.youtube.com/embed/${mv.id}`, contentUrl: `https://www.youtube.com/watch?v=${mv.id}`, thumbnailUrl: `https://i.ytimg.com/vi/${mv.id}/hqdefault.jpg` } } : {}),
+  }, crumbs([['홈', ''], ['디스코그래피', 'discography/'], [s.title, path]])]
+}
+function jsonLd(path: string, title: string): object | object[] | null {
+  const song = songLd(path, title)
+  if (song) return song
+  if (path === 'cutie-land/') return {
+    '@context': 'https://schema.org', '@type': 'MusicAlbum', name: 'CUTIE LAND', albumProductionType: 'https://schema.org/StudioAlbum', albumReleaseType: 'https://schema.org/AlbumRelease',
+    byArtist: GROUP_REF, datePublished: cutieLand.date, numTracks: cutieLand.tracks.length, url: SITE + path, sameAs: [cutieLand.url, officialUrl(releases[0].id)],
+    track: { '@type': 'ItemList', numberOfItems: cutieLand.tracks.length, itemListElement: cutieLand.tracks.map((t, i) => {
+      const s = songs.find((x) => x.title === t)
+      return { '@type': 'ListItem', position: i + 1, item: { '@type': 'MusicRecording', name: t, ...(s ? { url: `${SITE}discography/${s.id}` } : {}) } }
+    }) },
+  }
+  if (path === 'schedule/') {
+    // upcoming concerts at a real venue (as of the build; the site is rebuilt at least every 6 h)
+    const lives = events.filter((e) => e.cat === 'live' && e.venue && !/YouTube/.test(e.venue) && endMs(e) > BUILD_MS).slice(0, 20)
+    return lives.map((e) => ({
+      '@context': 'https://schema.org', '@type': 'MusicEvent', name: e.ja, url: e.url,
+      startDate: e.time ? new Date(startMs(e) + 9 * 3600e3).toISOString().slice(0, 16) + ':00+09:00' : e.date,
+      eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: e.venue, address: e.venue },
+      performer: GROUP_REF, organizer: { '@type': 'Organization', name: 'ASOBISYSTEM', url: OFFICIAL },
+    }))
+  }
   if (path === '') return { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Custo · 큐티스트리트(CUTIE STREET) 팬허브', alternateName: ['Custo', '큐티스트리트 팬사이트', 'CUTIE STREET Fan Hub'], url: SITE, inLanguage: ['ko', 'ja'], about: group }
   if (path === 'about') return { '@context': 'https://schema.org', ...group }
   const m = members.find((x) => path === `members/${x.id}`)
-  if (m) return {
+  if (m) return [{
     '@context': 'https://schema.org', '@type': 'ProfilePage', name: title, url: SITE + path,
     mainEntity: { '@type': 'Person', name: m.ja, alternateName: [m.ko, m.en, m.nickname], birthDate: m.birthday, birthPlace: { '@type': 'Place', name: m.birthplace }, height: { '@type': 'QuantitativeValue', value: m.height, unitCode: 'CMT' }, memberOf: { '@type': 'MusicGroup', name: 'CUTIE STREET', url: OFFICIAL } },
-  }
+  }, crumbs([['홈', ''], ['멤버', 'members/'], [m.ja, path]])]
   return null
 }
 
@@ -135,7 +178,7 @@ export default defineConfig({
     const alt = mem ? `${pageData.title} — CUTIE STREET 멤버 카드` : sec ? `${pageData.title} — CUTIE STREET 팬허브` : 'CUTIE STREET 팬허브 — 귀여움으로 세계까지'
     const ld = jsonLd(path, title)
     return [
-      ...(ld ? [['script', { type: 'application/ld+json' }, JSON.stringify(ld)] as [string, Record<string, string>, string]] : []),
+      ...(ld ? (Array.isArray(ld) ? ld : [ld]).map((x) => ['script', { type: 'application/ld+json' }, JSON.stringify(x)] as [string, Record<string, string>, string]) : []),
       ['meta', { property: 'og:image', content: img }],
       ['meta', { property: 'og:image:alt', content: alt }],
       ['meta', { name: 'twitter:image', content: img }],
@@ -152,7 +195,7 @@ export default defineConfig({
       { text: '홈', link: '/' },
       { text: '소개', link: '/about' },
       { text: '여정', items: [{ text: '정상까지의 여정 (3D)', link: '/journey/' }, { text: '큐스트 월드맵', link: '/world/' }] },
-      { text: '紅白', link: '/kohaku/' },
+      { text: '연말', items: [{ text: '紅白 특집', link: '/kohaku/' }, { text: '연말 무대 가이드', link: '/year-end/' }, { text: '2026 큐스트 연말결산', link: '/wrapped/' }] },
       { text: '멤버', link: '/members/' },
       { text: '디스코그래피', link: '/discography/' },
       { text: '영상', items: [ { text: '영상 아카이브 (공식 채널)', link: '/videos/' }, { text: '출연 아카이브 (다른 채널)', link: '/appearances/' }, { text: 'MV 장면 퀴즈', link: '/mv-quiz/' } ] },

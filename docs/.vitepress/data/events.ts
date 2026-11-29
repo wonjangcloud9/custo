@@ -24,6 +24,7 @@ export interface CsEvent {
   with?: string[] // member ids when only some members appear (e.g. runway)
   featured?: boolean // shown in the home countdown
   short?: string // compact label for the home countdown
+  song?: string // announced song(s) for a TV special (/year-end/ shows '가창곡 미발표' until set)
 }
 
 const O = 'https://cutiestreet.asobisystem.com'
@@ -89,12 +90,12 @@ export const events: CsEvent[] = [
   { date: '2026-12-25', time: '16:30', end: '23:10', cat: 'tv', ja: 'テレビ朝日『ミュージックステーション SUPERLIVE 2026』', ko: 'TV 출연 · M스테 크리스마스 SUPERLIVE (작년에 이어 출연 · KAWAII LAB. 5개 그룹 총출동 · 출연 시각은 미발표)', url: `${O}/news/detail/97775` },
   // CDJ slot: official timetable image countdownjapan.s3.amazonaws.com/2627/img/timetable/1111_hz8dnswxxn/tt_1227.png (checked 2026-11-25)
   { date: '2026-12-27', time: '13:10', cat: 'live', ja: 'COUNTDOWN JAPAN 26/27', ko: '카운트다운 재팬 26/27 · GALAXY STAGE 13:10~ (공식 타임테이블)', venue: '幕張メッセ', url: `${O}/live_information/detail/46324`, featured: true, icon: 'firework' },
-  { date: '2026-12-30', time: '17:30', end: '22:00', cat: 'tv', ja: 'TBS『第68回 輝く！日本レコード大賞』', ko: '일본 레코드대상 생방송 · 특별국제음악상 수상 (출연·가창곡은 아직 미발표)', url: 'https://www.tbs.co.jp/recordaward/' },
+  { date: '2026-12-30', time: '17:30', end: '22:00', cat: 'tv', ja: 'TBS『第68回 輝く！日本レコード大賞』', ko: '일본 레코드대상 생방송 · 특별국제음악상 수상 (CORTIS·Number_i와 함께 · 우수작품상 후보는 아님 · 무대 출연·가창곡은 아직 미발표)', url: 'https://www.tbs.co.jp/recordaward/' }, // award list 11/21: https://www.oricon.co.jp/news/2494363/full/ · realsound.jp/2026/11/post-2590886.html
   { date: '2026-12-31', time: '19:20', end: '23:45', cat: 'tv', ja: '第77回 NHK紅白歌合戦', ko: '홍백가합전 첫 출장 (NHK 종합 생방송)', url: `${O}/news/detail/96337`, featured: true, pin: true, icon: 'fan' },
   // January 2027 — official schedule month page (year=2027&month=1), each detail page checked 2026-11-17
   { date: '2027-01-09', time: '14:00', end: '18:30', cat: 'other', ja: 'SDGs推進 TGC しずおか 2027', ko: 'TGC 시즈오카 런웨이 (카나·나기사 출연 · 개장 12:30, 종연 18:30 예정 · 출연 시각 미발표)', venue: 'ツインメッセ静岡', url: `${O}/live_information/detail/47476`, with: ['kana', 'nagisa'] },
   { date: '2027-01-10', time: '14:00', cat: 'event', ja: 'KAWAII LAB. COLLECTION SHIZUOKA 2027 produced by TGC', ko: '카와이랩 컬렉션 시즈오카 (합동 · OPEN 12:00 / 종연 17:00 예정 · 유료 FC 선행 11/29 23:59까지)', venue: 'ツインメッセ静岡 北館大展示場', end: '17:00', url: `${O}/live_information/detail/47607`, featured: true, short: 'KAWAII LAB. COLLECTION', icon: 'sparkle' },
-  { date: '2027-01-23', cat: 'live', time: '18:00', ja: 'CUTIE STREET Live in Korea 2027 WINTER', ko: '한국 공연 · 킨텍스 · 멜론티켓 예매 (135,000원)', venue: 'KINTEX Hall 9A', url: `${O}/live_information/detail/42855`, featured: true, short: 'Live in Korea 2027' },
+  { date: '2027-01-23', cat: 'live', time: '18:00', ja: 'CUTIE STREET Live in Korea 2027 WINTER', ko: '한국 공연 · 킨텍스 · 멜론티켓 예매 (135,000원) · 입장 17:00 · 약 90분', venue: 'KINTEX Hall 9A', url: `${O}/live_information/detail/42855`, featured: true, short: 'Live in Korea 2027' },
   { date: '2027-01-29', time: '19:00', cat: 'live', ja: '桜庭遥花 生誕祭 2027', ko: '사쿠라바 하루카 생탄제 (지정석 6,500엔)', venue: 'SGCホール有明', url: `${O}/live_information/detail/46962`, member: 'haruka', featured: true, short: '桜庭遥花 生誕祭', icon: 'cake' },
   { date: '2027-01-30', time: '17:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 미야기 DAY1 (합동)', venue: 'セキスイハイムスーパーアリーナ', url: `${O}/live_information/detail/46247`, featured: true, short: 'KAWAII LAB. 5th ANNIV.', through: '2027-01-31', icon: 'ferris' },
   { date: '2027-01-31', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 미야기 DAY2 (합동)', venue: 'セキスイハイムスーパーアリーナ', url: `${O}/live_information/detail/46315` },
@@ -122,6 +123,10 @@ export const catMeta: Record<EventCat, { ko: string; emoji: string; ico: string;
 /** Epoch ms of the event start in JST (00:00 JST when no time). */
 /** Day order for lists: by date, then timed events by start time, then all-day ones (a release with no time
  *  no longer sits above a 02:35 broadcast on the same day). Countdowns keep using startMs. */
+/** City of an arena-tour show: the second '·' part of its Korean line ('아레나 투어 FINAL · 아이치 DAY1 · 당일권 …' → '아이치'),
+ *  so notes added after it (same-day tickets etc.) never turn into a city name. */
+export const tourCity = (e: CsEvent) => (e.ko.split('·')[1] ?? '').replace(/DAY\s*\d+/, '').trim()
+
 export function byDayTime(a: CsEvent, b: CsEvent): number {
   return a.date.localeCompare(b.date) || (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time ?? '').localeCompare(b.time ?? '')
 }

@@ -655,5 +655,104 @@ export const songs: Song[] = [
       { q: '이 곡의 라이브 음원이 실린 싱글은?', options: ['2nd 싱글 CUTIE STREET盤', '1st 싱글 초회반', '3rd 싱글 통상반', '3rd 싱글 STREET盤'], answer: 0 },
     ],
   },
+  // 2026-11-29 (#285): CUTIE LAND new songs. Credits from the official CUTIE STREET live-video descriptions
+  // (9MkHcqsXvHI / v8_ulAC-Ucw / z4LR0FoTKxk); release + lineups + blurbs from ASOBISYSTEM's PR TIMES release
+  // https://prtimes.jp/main/html/rd/p/000000945.000017258.html (some press copies still swap the two 3-member lineups —
+  // the PR text and the official video titles agree on the lineups below). TREASURES: Oricon news 2475133 + official clip.
+  {
+    id: 'oyasumi-siren-night', title: 'おやすみサイレンナイト', read: '오야스미 사이렌 나이토', meaning: '잘 자, 사이렌 나이트 (Goodnight Siren Night)',
+    tagline: '나기사 · 하루카 유닛 コットンキャンディー의 곡', grad: ['#A06CD5', '#FF6B9D', '#5DC8F5'],
+    facts: [
+      { k: '발매', v: '2026.11.11 디지털 (앨범 선행 배신)' },
+      { k: '유닛', v: 'コットンキャンディー — 나기사 · 하루카' },
+      { k: '작사·작곡', v: 'ひろせひろせ' },
+      { k: '편곡', v: '大石捷人 (YCM)' },
+      { k: '수록', v: '1st ALBUM 「CUTIE LAND」 11번 트랙' },
+    ],
+    badges: ['2인 유닛곡', '아레나 투어에서 첫 공개', '앨범 선행 배신 3곡 중 하나'],
+    story: [
+      '마나베 나기사와 사쿠라바 하루카, 두 사람의 유닛 コットンキャンディー(코튼캔디)의 곡이에요. 아레나 투어 「CUTIE LAND」에서 처음 공개됐고, 앨범 발매 전인 11월 11일에 먼저 배신됐어요.',
+      '공식 소개로는 묵직하고 힘 있는 사운드에 달콤하고 중독성 있는 멜로디를 더해, 귀여움 속에 단단함과 미스터리한 매력이 느껴지는 곡이에요. 작사·작곡은 ひろせひろせ, 편곡은 大石捷人(YCM).',
+    ],
+    videos: [
+      { id: '9MkHcqsXvHI', label: '첫 공개 LIVE 영상' },
+      { id: '5bt7_XlD1VQ', label: '새 유닛 밀착 ③' },
+    ],
+    quiz: [
+      { q: 'コットンキャンディー의 두 멤버는?', options: ['리사 · 미유', '나기사 · 하루카', '카나 · 아야노', '아이카 · 에미루'], answer: 1 },
+      { q: '이 곡이 처음 공개된 무대는?', options: ['日本武道館', '아레나 투어 「CUTIE LAND」', 'TIF 2026', '紅白'], answer: 1 },
+    ],
+  },
+  {
+    id: 'don-don-don', title: 'どんどんどん！', read: '돈돈돈!', meaning: '쭉쭉 앞으로! (DON DON DON!)',
+    tagline: '리사 · 아이카 · 미유 유닛 チーム占い의 곡', grad: ['#FFC93C', '#FF4757', '#5DC8F5'],
+    facts: [
+      { k: '발매', v: '2026.11.11 디지털 (앨범 선행 배신)' },
+      { k: '유닛', v: 'チーム占い — 리사 · 아이카 · 미유' },
+      { k: '작사·작곡', v: 'ひろせひろせ' },
+      { k: '편곡', v: '大石捷人 (YCM)' },
+      { k: '수록', v: '1st ALBUM 「CUTIE LAND」 12번 트랙' },
+    ],
+    badges: ['3인 유닛곡', '아레나 투어에서 첫 공개', '앨범 선행 배신 3곡 중 하나'],
+    story: [
+      '후루사와 리사, 사노 아이카, 우메다 미유 3명의 유닛 チーム占い(팀 점술)의 곡이에요. 아레나 투어에서 처음 공개됐고, 11월 11일에 앨범보다 먼저 배신됐어요.',
+      '반짝반짝한 행복감이 넘치는 곡으로, 긍정적인 가사와 멜로디가 듣는 사람의 일상에 다가가 자연스럽게 힘을 준다는 소개예요. 「おやすみサイレンナイト」와 같은 ひろせひろせ 작사·작곡, 大石捷人(YCM) 편곡이에요.',
+    ],
+    videos: [
+      { id: 'v8_ulAC-Ucw', label: '첫 공개 LIVE 영상' },
+      { id: 'dF1w4o1V1UQ', label: '새 유닛 밀착 ①' },
+    ],
+    quiz: [
+      { q: 'チーム占い에 속하지 않는 멤버는?', options: ['리사', '아이카', '에미루', '미유'], answer: 2 },
+      { q: '이 곡의 작사·작곡가는?', options: ['ひろせひろせ', '早川博隆', 'Yuki.KT', '板垣祐介'], answer: 0 },
+    ],
+  },
+  {
+    id: 'kimi-nanda', title: '君なんだ', read: '키미난다', meaning: '바로 너야 (You\'re the One.)',
+    tagline: '카나 · 아야노 · 에미루 유닛 自然의 곡', grad: ['#3CCFA8', '#4A90D9', '#FF9F43'],
+    facts: [
+      { k: '발매', v: '2026.11.11 디지털 (앨범 선행 배신)' },
+      { k: '유닛', v: '自然 — 카나 · 아야노 · 에미루' },
+      { k: '작사', v: '安部大希 (amazuti)' },
+      { k: '작곡', v: '安部大希 · 宮崎諒 (amazuti)' },
+      { k: '편곡', v: '宮崎諒 (amazuti)' },
+      { k: '수록', v: '1st ALBUM 「CUTIE LAND」 13번 트랙' },
+    ],
+    badges: ['3인 유닛곡', '아레나 투어에서 첫 공개', '앨범 선행 배신 3곡 중 하나'],
+    story: [
+      '이타쿠라 카나, 마스다 아야노, 카와모토 에미루 3명의 유닛 自然(자연)의 곡이에요. 아레나 투어에서 처음 공개됐고, 11월 11일에 앨범보다 먼저 배신됐어요.',
+      '곧은 메시지를 담은 정통 아이돌 송으로, 열심히 하는 모든 사람의 등을 밀어 주는 용기가 되는 곡이라는 소개예요. 작사 安部大希, 작곡 安部大希·宮崎諒, 편곡 宮崎諒 (amazuti).',
+    ],
+    videos: [
+      { id: 'z4LR0FoTKxk', label: '첫 공개 LIVE 영상' },
+      { id: 'megDg5UnaKI', label: '새 유닛 밀착 ②' },
+    ],
+    quiz: [
+      { q: '유닛 自然의 멤버가 아닌 사람은?', options: ['카나', '아야노', '에미루', '나기사'], answer: 3 },
+      { q: '「君なんだ」는 앨범 몇 번 트랙?', options: ['8번', '11번', '13번', '15번'], answer: 2 },
+    ],
+  },
+  {
+    id: 'treasures', title: 'TREASURES', read: '트레저스', meaning: '보물들',
+    tagline: '데뷔 2주년 기념곡 · 부도칸에서 깜짝 첫 공개', grad: ['#FFC93C', '#FF6B9D', '#A06CD5'],
+    facts: [
+      { k: '첫 공개', v: '2026.08.26 日本武道館 「8TREASURES」 (2주년 공연)' },
+      { k: '발매', v: '2026.12.02 1st ALBUM 「CUTIE LAND」 15번 트랙' },
+      { k: '멤버', v: '8명 전원' },
+      { k: '크레딧', v: '아직 공식 발표 전 (앨범 발매 때 확인 예정)' },
+    ],
+    badges: ['2주년 기념곡', '부도칸 깜짝 첫 공개', '공연 제목 「8TREASURES」에서 온 곡'],
+    story: [
+      '데뷔 2주년을 기념해 만든 곡으로, 첫 日本武道館 공연 「8TREASURES」에서 깜짝 첫 공개됐어요. 공연 제목처럼 8명의 보물 같은 추억을 가사에 담아, 크게 성장해 온 지금까지와 앞으로를 노래한다는 소개예요.',
+      '정식 음원은 1st 앨범 「CUTIE LAND」(12/2)에 15번 트랙으로 처음 실려요. 공식 영상은 부도칸 라이브의 짧은 버전이 있어요.',
+    ],
+    videos: [
+      { id: 'n_-qi2cyToA', label: '日本武道館 LIVE (짧은 버전)' },
+    ],
+    quiz: [
+      { q: '「TREASURES」가 처음 공개된 곳은?', options: ['横浜アリーナ', '日本武道館', '豊洲PIT', 'IGアリーナ'], answer: 1 },
+      { q: '이 곡은 데뷔 몇 주년 기념곡?', options: ['1주년', '2주년', '3주년', '5주년'], answer: 1 },
+    ],
+  },
 ]
 export const songById = Object.fromEntries(songs.map((s) => [s.id, s]))

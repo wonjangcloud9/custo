@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useClock } from '../theme/today'
-import { events, startMs } from '../data/events'
+import { events, startMs, tourCity } from '../data/events'
 
 // Arena tour 'CUTIE LAND' as a stamp rally — stops come straight from events.ts (official schedule)
 const COLORS = ['#FFC93C', '#FF4757', '#3CCFA8', '#4A90D9', '#FF9F43', '#5DC8F5', '#A06CD5', '#FF6B9D']
@@ -10,7 +10,7 @@ const stops = (() => {
   const out: { venue: string; city: string; dates: string[]; url: string; final: boolean }[] = []
   for (const e of shows) {
     let s = out.find((x) => x.venue === e.venue)
-    const city = (e.ko.split('·').pop() || '').replace(/DAY\d/, '').trim()
+    const city = tourCity(e)
     if (!s) { s = { venue: e.venue || '', city, dates: [], url: e.url, final: e.ko.includes('FINAL') }; out.push(s) }
     s.dates.push(e.date)
   }
@@ -43,7 +43,7 @@ const fmt = (ds: string[]) => ds.map((d, i) => (i > 0 && d.slice(5, 7) === ds[0]
 </script>
 
 <template>
-  <section class="ts" aria-labelledby="ts-h">
+  <section id="stamps" class="ts" aria-labelledby="ts-h">
     <header class="ts-head">
       <div>
         <p class="ts-kicker">JAPAN ARENA TOUR 2026 -AUTUMN-</p>
