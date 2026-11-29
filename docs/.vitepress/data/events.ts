@@ -110,6 +110,11 @@ export const events: CsEvent[] = [
   { date: '2027-03-21', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 고베 DAY2 (합동)', venue: 'GLION ARENA KOBE', url: `${O}/live_information/detail/46321` },
   { date: '2027-04-03', time: '17:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 후쿠오카 DAY1 (합동)', venue: 'マリンメッセ福岡A館', url: `${O}/live_information/detail/46322` },
   { date: '2027-04-04', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 후쿠오카 DAY2 (합동)', venue: 'マリンメッセ福岡A館', url: `${O}/live_information/detail/46323` },
+  // 1st ASIA TOUR 2027 — news/detail/98036 (2026-11-29) + the three schedule details below (April/May month pages, checked 2026-11-29):
+  // dates, cities and two venues only. No start times or tickets yet, Hong Kong venue 'TBA', 'and more…' = further dates later. No Korea date in the post.
+  { date: '2027-04-24', cat: 'live', ja: 'CUTIE STREET 1st ASIA TOUR 2027', ko: '첫 아시아 투어 · 요코하마 (개막 · 시간·티켓 미발표)', venue: 'ぴあアリーナMM', url: `${O}/live_information/detail/48079`, featured: true, short: '1st ASIA TOUR 2027', icon: 'globe' },
+  { date: '2027-05-09', cat: 'live', ja: 'CUTIE STREET 1st ASIA TOUR 2027', ko: '첫 아시아 투어 · 타이베이 (시간·티켓 미발표)', venue: 'Zepp New Taipei', url: `${O}/live_information/detail/48080` },
+  { date: '2027-05-22', cat: 'live', ja: 'CUTIE STREET 1st ASIA TOUR 2027', ko: '첫 아시아 투어 · 홍콩 (공연장·시간·티켓 미발표)', url: `${O}/live_information/detail/48081` },
 ]
 
 export const catMeta: Record<EventCat, { ko: string; emoji: string; ico: string; color: string }> = {

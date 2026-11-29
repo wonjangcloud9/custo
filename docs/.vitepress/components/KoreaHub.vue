@@ -52,6 +52,18 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
       <small>출처: <a href="https://ticket.melon.com/performance/index.htm?prodId=213705" target="_blank" rel="noopener">멜론티켓 공연 안내</a> · KAWAII LAB. 위버스 공지 <a href="https://weverse.io/kawaii_lab/notice/37857" target="_blank" rel="noopener">선예매 안내</a> · <a href="https://weverse.io/kawaii_lab/notice/37858" target="_blank" rel="noopener">티켓 구매 방법</a></small>
     </div>
 
+    <!-- 1st ASIA TOUR 2027 (official news 98036, 2026-11-29): no Korea date in the post; the 1/23 KINTEX show has its own title and is not on the tour list -->
+    <aside class="kh-asia" aria-labelledby="kh-asia-h">
+      <p class="kh-asia-eb"><i>NEW</i> 2026.11.29 발표</p>
+      <h2 id="kh-asia-h">첫 아시아 투어, 한국은요? <Ico class="h-ico" n="globe" duo size="0.85em" /></h2>
+      <ul>
+        <li><b>「1st ASIA TOUR 2027」</b> 4/24 요코하마 · 5/9 타이베이 · 5/22 홍콩이 먼저 공개됐고, 추가 공연은 추후 발표예요.</li>
+        <li><b>한국 일정은 이번 공지에 없어요.</b> 추가 공연이 어디인지, 티켓 예매일도 아직 나오지 않았어요.</li>
+        <li><b>1/23 킨텍스 공연은 별개예요.</b> 「Live in Korea 2027 WINTER」는 투어 일정표에 없는 단독 공연이라 예매와 시간은 그대로예요.</li>
+      </ul>
+      <p class="kh-asia-l"><a :href="withBase('/world/')">월드맵에서 투어 경로 보기 →</a><a href="https://cutiestreet.asobisystem.com/news/detail/98036" target="_blank" rel="noopener">공식 공지 <span lang="ja">(日本語)</span></a></p>
+    </aside>
+
     <KoreaConcertGuide />
 
     <h2 id="songs">한국어 버전 곡 <Ico class="h-ico" n="mic" duo size="0.85em" /></h2>
@@ -142,6 +154,14 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
   .tl li { animation: none; }
   .kh-hero, .vid img { transition: none; }
 }
+.kh-asia { margin: 16px 0 6px; padding: 18px 20px; border-radius: 24px; background: linear-gradient(120deg, #fff6ec 0%, #fff 45%, #f3ecff 100%); box-shadow: inset 0 0 0 1.5px #f1d9c4; }
+.kh-asia-eb { margin: 0 !important; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #8a4a12; }
+.kh-asia-eb i { font-style: normal; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.12em; color: #fff; background: #c2185b; }
+.kh-asia h2 { margin: 6px 0 0 !important; padding: 0 !important; border: 0 !important; font-family: 'Zen Maru Gothic', sans-serif; font-size: clamp(19px, 2.4vw, 23px) !important; }
+.kh-asia ul { margin: 8px 0 0 !important; padding-left: 18px !important; }
+.kh-asia li { margin: 4px 0 !important; font-size: 14px; line-height: 1.65; }
+.kh-asia-l { margin: 10px 0 0 !important; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; font-weight: 800; }
+.kh-asia-l a { color: #a33366 !important; }
 .kh-tix { margin: 14px 0 6px; padding: 14px 18px; border-radius: 20px; background: #fff; border: 1.5px dashed #f1c6d8; }
 .kh-tix > b { font-size: 15px; }
 .kh-tix ul { margin: 6px 0 8px !important; padding-left: 18px !important; }

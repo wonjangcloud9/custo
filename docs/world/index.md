@@ -1,6 +1,6 @@
 ---
 title: 큐스트 월드맵
-description: CUTIE STREET가 공연한 곳을 지구본에 하나씩 칠해 가는 월드맵 — 도쿄 데뷔부터 대만·한국, 그리고 하와이까지
+description: CUTIE STREET가 공연한 곳을 지구본에 하나씩 칠해 가는 월드맵 — 도쿄 데뷔부터 대만·한국·하와이, 그리고 2027 첫 아시아 투어(요코하마·타이베이·홍콩)까지
 pageClass: wide-page world-page
 aside: false
 ---

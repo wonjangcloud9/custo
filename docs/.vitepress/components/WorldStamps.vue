@@ -4,7 +4,7 @@ import { CHAPTERS, COUNTRY, type Chapter } from '../data/world'
 import { jaLang } from '../theme/lang'
 
 // Passport page under the /world/ globe: one ink stamp per stop, the frame shape follows the country
-// (JP round, KR rectangle, TW octagon, US oval). Upcoming stops are a dashed pencil outline with a D-day.
+// (JP round, KR rectangle, TW octagon, HK hexagon, US oval). Upcoming stops are a dashed pencil outline with a D-day.
 // Clicking a stamp scrolls up and flies the globe there (WorldMap listens for `wm:jump`).
 const today = ref('') // client-only, so the build date never decides what is stamped
 const nowMs = ref(0)
@@ -14,6 +14,8 @@ const done = (c: Chapter) => !!today.value && c.iso <= today.value
 const OCT = Array.from({ length: 8 }, (_, k) => { const a = Math.PI / 8 + (k * Math.PI) / 4; return [70 + 62 * Math.cos(a), 70 + 62 * Math.sin(a)] })
 const octPts = (s: number) => OCT.map(([x, y]) => `${(70 + (x - 70) * s).toFixed(1)},${(70 + (y - 70) * s).toFixed(1)}`).join(' ')
 const OCT_OUT = octPts(1), OCT_IN = octPts(0.86)
+const hexPts = (r: number) => Array.from({ length: 6 }, (_, k) => { const a = (k * Math.PI) / 3; return `${(70 + r * Math.cos(a)).toFixed(1)},${(70 + r * 0.9 * Math.sin(a)).toFixed(1)}` }).join(' ')
+const HEX_OUT = hexPts(66), HEX_IN = hexPts(57)
 
 const cityOf = (c: Chapter) => {
   if (c.pins.length > 3) { const m = c.sub.match(/(\d+)도시/); return `${m ? m[1] : c.pins.length}도시 투어` }
@@ -61,6 +63,7 @@ function go(i: number) {
               <template v-if="s.c.country === 'JP'"><circle cx="70" cy="70" r="62" class="f" /><circle cx="70" cy="70" r="54" class="f thin" /></template>
               <template v-else-if="s.c.country === 'KR'"><rect x="10" y="22" width="120" height="96" rx="12" class="f" /><rect x="17" y="29" width="106" height="82" rx="7" class="f thin" /></template>
               <template v-else-if="s.c.country === 'TW'"><polygon :points="OCT_OUT" class="f" /><polygon :points="OCT_IN" class="f thin" /></template>
+              <template v-else-if="s.c.country === 'HK'"><polygon :points="HEX_OUT" class="f" /><polygon :points="HEX_IN" class="f thin" /></template>
               <template v-else><ellipse cx="70" cy="70" rx="64" ry="50" class="f" /><ellipse cx="70" cy="70" rx="56" ry="42" class="f thin" /></template>
               <text x="70" y="48" class="t-top" :lang="s.d ? 'ja' : undefined">{{ s.c.country }} · {{ s.d ? '入国' : 'NEXT' }}</text>
               <text x="70" y="76" class="t-city" :lang="jaLang(s.city)" :textLength="s.city.length > 6 ? 92 : undefined" lengthAdjust="spacingAndGlyphs">{{ s.city }}</text>

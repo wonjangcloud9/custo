@@ -6,7 +6,7 @@ import { jaLang } from '../theme/lang'
 // 'Next flights' on /world/: every upcoming stop as a boarding pass. The plane on each pass sits where the
 // group is between the previous stop and that one (today's share of the gap), so the first pass is mid-air
 // and later ones wait at the gate. Clicking a pass flies the globe there (WorldMap listens for `wm:jump`).
-const CODE: Record<string, string> = { 도쿄: 'TYO', NHK홀: 'TYO', 日本武道館: 'TYO', 서울: 'SEL', 고양: 'SEL', 호놀룰루: 'HNL', 타이난: 'TNN', 요코하마: 'YOK', 아이치: 'NGO' }
+const CODE: Record<string, string> = { 도쿄: 'TYO', NHK홀: 'TYO', 日本武道館: 'TYO', 서울: 'SEL', 고양: 'SEL', 호놀룰루: 'HNL', 타이난: 'TNN', 요코하마: 'YOK', 아이치: 'NGO', 타이베이: 'TPE', 홍콩: 'HKG' }
 const cityName = (n: string) => n.replace(/ \(.*\)/, '')
 const code = (n: string, c: Chapter['country']) => CODE[cityName(n)] ?? CODE[n] ?? c
 const rad = Math.PI / 180

@@ -276,7 +276,7 @@ function cleanTitle(t: string) {
         <a class="b b-kr" :href="withBase('/korea/')"><span class="b-emoji b-cc">KR</span><b>큐스트 in KOREA</b><span>한국 공연·한국어 버전 곡</span></a>
         <a class="b" :href="withBase('/discography/')"><span class="b-emoji"><Ico n="disc" duo /></span><b>디스코그래피</b><span>싱글 & 앨범</span></a>
         <a class="b" :href="withBase('/stages/')"><span class="b-emoji"><Ico n="film" duo /></span><b>레전드 무대</b><span>엠카·THE FIRST TAKE</span></a>
-        <a class="b b-lg b-wm" :href="withBase('/world/')"><WorldMini /><b>큐스트 월드맵</b><span>도쿄에서 서울, 하와이까지 — 공연지를 하나씩 칠해 가는 지구본</span></a>
+        <a class="b b-lg b-wm" :href="withBase('/world/')"><WorldMini /><b>큐스트 월드맵</b><span>도쿄에서 서울, 하와이, 2027 아시아 투어까지 — 공연지를 하나씩 칠해 가는 지구본</span></a>
         <a class="b" :href="withBase('/schedule/')"><span class="b-emoji"><Ico n="calendar" duo /></span><b>스케줄</b><span>투어·방송·이벤트</span></a>
         <a class="b" :href="withBase('/which-member/')"><span class="b-emoji"><Ico n="orb" duo /></span><b>나와 닮은 멤버</b><span>6문항 테스트</span></a>
         <a class="b" :href="withBase('/live-guide/')"><span class="b-emoji"><Ico n="penlight" duo /></span><b>펜라이트 가이드</b><span>라이브 준비</span></a>
