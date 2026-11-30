@@ -21,6 +21,8 @@ const STEPS = [
   { s: '2026-11-25T00:00+09:00', e: '2026-11-26T23:59+09:00', d: '~ 11.26 (木) 23:59', t: '발매일 온라인 사인회 추첨 신청', sub: 'SUKISUKI 추첨 판매 · 사인 상품은 유료 FC 한정 · 2L 생사진(이름·사인·한마디) 등 + 디지털 빙고권', url: 'https://sukisuki-shop.com/goods/6500000005846', ico: 'ticket' },
   // news 96912 (2026-11-21, checked 2026-11-25): CD pre-order lottery at the tour final; pre-sale hours are 予定 (planned)
   { s: '2026-11-28T12:00+09:00', e: '2026-11-29T16:30+09:00', d: '11.28 (土) – 11.29 (日)', t: '투어 FINAL IGアリーナ 현장 특별 추첨회', sub: 'CD 예약자 대상 · 선행 판매 11/28 12:00–18:00 · 11/29 11:30–16:30 예정 · SS 전원 체키 촬영회(5명) / S 배웅회 · 촬영 가능(100명) / 사인 OSHI API TOWEL·솔로 체키 등 · 참가상 메시지 포스트카드', url: 'https://cutiestreet.asobisystem.com/news/detail/96912', ico: 'dice' },
+  // news 98056 (2026-11-30): store campaign 12/1–12/7 — the shop finder is components/AlbumStores.vue (#stores, further down the page)
+  { s: '2026-12-01T00:00+09:00', e: '2026-12-07T23:59+09:00', d: '12.01 – 12.07', t: '발매 주간 매장 캠페인', sub: '타워레코드·HMV·애니메이트 · 멤버별 의상 전시 16곳 · 투어 사진 패널전 31곳 · 사인 체키 추첨회 · 매장은 이 페이지 아래 「발매 주간 매장 캠페인」에서 찾기', url: 'https://cutiestreet.asobisystem.com/news/detail/98056', ico: 'pin' },
   { s: '2026-12-01T12:00+09:00', e: '2026-12-13T23:59+09:00', d: '12.01 – 12.13', t: '시리얼 추첨 응모 기간', sub: '「すきトーク」 영상 토크 · 멤버당 70명, 총 560명', url: FEATURE, ico: 'ticket' },
   { s: '2026-12-02T00:00+09:00', e: '2026-12-02T23:59+09:00', d: '12.02 (水)', t: '1st ALBUM 「CUTIE LAND」 발매', sub: '16곡 수록 · 3형태', url: FEATURE, ico: 'disc', key: true },
   { s: '2026-12-02T13:30+09:00', e: '2026-12-02T23:59+09:00', d: '12.02 (水) 13:30', t: '발매 기념 온라인 사인회', sub: '공식 유튜브 생방송 · 빙고 추첨 (1~5등 1분 생전화 등) · 미유는 스케줄로 불참', url: 'https://cutiestreet.asobisystem.com/live_information/detail/47877', ico: 'camera' },

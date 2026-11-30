@@ -159,6 +159,7 @@ const PAGES: [string, string, string, string][] = [
   ['레전드 무대', '/stages/', 'mic', '명무대 무대영상'], ['출연 아카이브 (다른 채널 출연 영상)', '/appearances/', 'tv', '외부 출연 다른채널'], ['MV 장면 퀴즈 (곡 맞히기 게임)', '/mv-quiz/', 'target', '노래 맞히기'],
   // a section, not a page — kept last, and titled so it doesn't start with a tour word: a plain '투어' still lists the Asia tour and the album page first
   ['애니메이트 굿즈 — 한국 매장에서도 판매 (파자마·크리스마스 일러스트)', '/korea/#goods', 'gift', '굿즈 MD 애니메이트 아니메이트 animate 홍대 부산 잠실 수원 온라인숍 아크릴 스탠드 캔배지 키링 스티커 LINE 스탬프 라인 이모티콘 크리스마스 파자마 アニメイト'],
+  ['발매 주간 매장 캠페인 (12/1–12/7 의상 전시·추첨회)', '/cutie-land/#stores', 'pin', '매장 캠페인 의상 전시 패널전 타워레코드 타워레코 HMV 애니메이트 오시 매장 추첨회 사인 체키 영수증 등신대 포스터 일본 매장 店頭 キャンペーン 衣装展示'],
   ['파이널 세트리스트 27곡 (아레나 투어 11/29 아이치)', '/cutie-land/#setlist', 'music', '세트리스트 곡순 공연 순서 부른 곡 IG아레나 아이치 파이널 final 아레나 투어 앙코르'],
 ]
 
