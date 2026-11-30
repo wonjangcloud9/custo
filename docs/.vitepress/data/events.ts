@@ -84,6 +84,7 @@ export const events: CsEvent[] = [
   { date: '2026-12-12', time: '17:00', cat: 'live', ja: 'KAWAII LAB. Christmas SESSION 2026 DAY1', ko: '카와이랩 크리스마스 세션 (합동)', venue: '有明アリーナ', url: `${O}/news/detail/96002`, featured: true, short: 'KAWAII LAB. Christmas SESSION', through: '2026-12-13', icon: 'tree' },
   // official schedule detail 46375 (listed via the news post below)
   { date: '2026-12-13', time: '16:00', cat: 'live', ja: 'KAWAII LAB. Christmas SESSION 2026 DAY2', ko: '카와이랩 크리스마스 세션 (합동)', venue: '有明アリーナ', url: `${O}/news/detail/96002` },
+  { date: '2026-12-14', time: '18:30', end: '21:30', cat: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマスLOVE SONG Fes.』', ko: 'TV 출연 · CDTV 크리스마스 특집 (TEAM KAWAII LAB. · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 · 출연 시각은 미발표)', url: `${O}/news/detail/98170`, song: 'CHU CHU CHU研究中！（지상파 첫 공개）' },
   { date: '2026-12-17', cat: 'event', ja: '1stアルバム発売記念 スペシャル抽選イベント（すきトーク）', ko: '앨범 발매 기념 영상 토크 추첨 이벤트', url: 'https://cutiestreet.asobisystem.com/feature/1stalbumcutieland' },
   { date: '2026-12-19', cat: 'other', ja: '〜KAWAII LAB. 衣装展〜 KAWAII CLOSET 2026（〜1/31）', ko: '의상 전시 · 시부야/사카에/난바 hmv museum', venue: 'hmv museum 渋谷・栄・なんば', url: `${O}/news/detail/96078` },
   // news/detail/97775 (on the Dec list 2026-11-28, dated 12/25): broadcast 16:30–23:10, five KAWAII LAB. groups
