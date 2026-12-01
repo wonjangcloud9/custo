@@ -8,13 +8,14 @@ import { useClock, BUILD_TIME } from '../theme/today'
 // schedule + broadcaster pages), so a new booking or an announced song shows up here with the next today update.
 // Verified 11/29: FNS歌謡祭 2026 lineup (5th round, 11/24) does not include CUTIE STREET — not listed.
 const Y = '2026-12'
-const SPECIAL = /SUPERLIVE|レコード大賞|紅白|FNS|CDTV|ベストアーティスト|音楽祭/
+const SPECIAL = /SUPERLIVE|うたコン|レコード大賞|紅白|FNS|CDTV|ベストアーティスト|音楽祭/
 const list = events.filter((e) => e.date.startsWith(Y) && ((e.cat === 'tv' && SPECIAL.test(e.ja)) || e.cat === 'live')).sort(byDayTime)
 const tv = list.filter((e) => e.cat === 'tv')
 const lives = list.filter((e) => e.cat === 'live')
 
 // extra context per show (each line has its source in the comment)
 const NOTES: Record<string, { t: string; src: string }[]> = {
+  '2026-12-08': [{ t: '이번 회 테마가 홍백 스페셜 · 첫 출장이 정해진 홍백 기자회견의 뒷이야기를 돌아봐요', src: 'https://cutiestreet.asobisystem.com/news/detail/98199' }],
   '2026-12-14': [{ t: 'TEAM KAWAII LAB.으로 출연 · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 무대에 서요', src: 'https://cutiestreet.asobisystem.com/news/detail/98170' }],
   '2026-12-25': [{ t: '작년에 이어 SUPERLIVE 출연 · KAWAII LAB. 5개 그룹이 함께 나와요', src: 'https://cutiestreet.asobisystem.com/news/detail/97775' }],
   '2026-12-30': [{ t: '특별국제음악상 수상 (CORTIS · Number_i와 함께, 11/21 발표). 무대 출연은 아직 공지 전', src: 'https://www.oricon.co.jp/news/2494363/full/' }],
