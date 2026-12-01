@@ -1,7 +1,7 @@
 // Official news digest with Korean summaries.
 // Source: https://cutiestreet.asobisystem.com/news/1 (titles in `ja`, lightly shortened) — refreshed by the loop.
 // The Kohaku item links to 音楽ナタリー because the official post is FC-members-only.
-// The Record Award item links to TBS's own award list (the group's site has no post about it; checked 2026-11-22).
+// The Record Award item links to TBS's own award list; the group's own post came on 2026-12-01 as schedule entry news/detail/98224 (linked from the 12/30 event).
 // Korean text summarizes the official title only; details live on the linked official page.
 
 export type NewsTag = 'ticket' | 'event' | 'release' | 'tv' | 'info'
@@ -19,6 +19,9 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // 98137 (2026-12-01): venue goods for the 12/6 Osaka mega-fansign (the post's title says 12/6（土）, the lineup image says (sun) — 12/6 is a Sunday).
+  // Item list + prices only in the lineup image (cloudfront …/information/1351/9ddd60e92bd0aac4e302e362ececebdb.jpg), read 12/1 20:40: FC-only T-shirt ¥4,500, OSHI API UNIFORM (kids) ¥6,500, 2nd Anniv. member trading-card set ¥2,400, にゃんすと sticker ¥1,200, random badges/cards ¥200–500 … No ticket needed to buy; cash or cashless, lump-sum only.
+  { date: '2026-12-01', tag: 'event', ja: '12/6（日）CUTIE STREET 大特典会 物販情報', ko: '12/6 오사카 대특전회 현장 굿즈 13종 공개 · 판매 9:30–18:00 예정 · 티켓 없어도 구매 가능', url: `${O}/news/detail/98137`, internal: '/schedule/' },
   // 98056 (2026-11-30): release-week store campaign, 12/1–12/7 — costume displays at 16 stores (one member each, two costumes), live-photo panels at 31 stores,
   // TOWER RECORDS '推し店' / HMV / animate lotteries and message receipts; signed-poster entries (TOWER, HMV) until 12/14 23:59. Store lists per member: data/albumCampaign.ts → /cutie-land/#stores
   { date: '2026-11-30', tag: 'release', ja: '12/2発売 1stアルバム『CUTIE LAND』発売記念店頭キャンペーンが決定！', ko: '1st 앨범 「CUTIE LAND」 발매 기념 일본 매장 캠페인 결정 · 12/1–12/7 멤버별 의상 전시(16곳) + 투어 라이브 사진 패널전(31곳) · 타워레코드·HMV·애니메이트 사인 체키 추첨회, 멤버 메시지 영수증 · 사인 포스터 응모 12/14 23:59까지', url: `${O}/news/detail/98056`, internal: '/cutie-land/#stores', opens: '2026-12-01', openWord: '진행', dl: '앨범 발매 기념 매장 캠페인 (일본 타워레코드·HMV·애니메이트)' },
