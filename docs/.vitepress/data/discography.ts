@@ -30,6 +30,7 @@ export const MV: Record<string, string> = {
   'I Amai Me Mind': '6PdFLmbZAjs',
   'Crush on you': '_LbnAnoHOFQ',
   'ひたむきシンデレラ！': 'AtDErGSpfYQ',
+  'PARTY TIME': 'cehi0vYK9hQ', // 2026-12-02 (press release 000000971)
 }
 
 const r = (id: number, type: RelType, date: string, title: string, song = title, extra: Partial<Release> = {}): Release => ({

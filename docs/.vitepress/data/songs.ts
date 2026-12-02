@@ -732,6 +732,35 @@ export const songs: Song[] = [
       { q: '「君なんだ」는 앨범 몇 번 트랙?', options: ['8번', '11번', '13번', '15번'], answer: 2 },
     ],
   },
+  // PARTY TIME (#307): credits from the official MV's description (cehi0vYK9hQ, 2026-12-02); theme and MV notes from ASOBISYSTEM's
+  // press release 000000971 (2026-12-02 21:00); first performed on the arena tour (000000945), 16th song at the 11/29 final (000000966).
+  {
+    id: 'party-time', title: 'PARTY TIME', read: '파티 타임', meaning: '파티 시간!',
+    tagline: '아레나 투어에서 처음 선보인 신곡 · 앨범 발매일에 MV 공개', grad: ['#4b2a8f', '#c2185b', '#1d6fb8'],
+    facts: [
+      { k: '발매', v: '2026.12.02 1st ALBUM 「CUTIE LAND」 8번 트랙 (첫 음원)' },
+      { k: 'MV', v: '2026.12.02 공개 · 촬영지 横浜・八景島シーパラダイス' },
+      { k: '작사', v: 'NATSUKI FUJIKAWA · YouToPure (ARTribe)' },
+      { k: '작곡', v: 'SAKEN ICHIKABE · NATSUKI FUJIKAWA · YouToPure (ARTribe)' },
+      { k: '편곡', v: 'SAKEN ICHIKABE (ARTribe)' },
+      { k: '안무', v: 'GENTA YAMAGUCHI' },
+      { k: 'MV 감독', v: 'YUSUKE OHCHI (Village Inc.)' },
+    ],
+    badges: ['아레나 투어 첫 공개 신곡', '앨범 발매일 MV', '8명 전원'],
+    story: [
+      '첫 아레나 투어 「CUTIE LAND」에서 처음 선보인 신곡이에요. 정식 음원은 12월 2일 발매된 1st 앨범에 8번 트랙으로 처음 실렸고, 같은 날 MV도 공개됐어요. 11/29 아이치 파이널에서는 조금 다크한 \'미스테리어스 랜드\' 구간의 16번째 곡이었어요.',
+      '테마는 \'아양 떨지 않는 영악함(媚びないあざとさ)\'. 자기 매력을 누구보다 잘 알고 귀여움도, 강함도, 여유도 전부 무기로 쓰는 \'죄 많은 여자(罪な女)\'를 그린, 달콤하면서 매운 라이브 곡이라는 소개예요.',
+      'MV의 무대는 밤의 유원지. 레이저가 회전목마를 비추는 가운데 쿨한 모노톤 의상의 8명이 날카로운 댄스를 보여줘요.',
+    ],
+    videos: [
+      { id: 'cehi0vYK9hQ', label: 'MV' },
+    ],
+    quiz: [
+      { q: '「PARTY TIME」 MV의 무대는?', options: ['학교', '밤의 유원지', '바닷가', '우주선'], answer: 1 },
+      { q: '「PARTY TIME」은 앨범 몇 번 트랙?', options: ['6번', '8번', '13번', '16번'], answer: 1 },
+    ],
+  },
+  // TREASURES credits: Melon song 603725252 (album 15085941), read 2026-12-02 21:45 — the same pages match the MV credits of PARTY TIME and the known credits of Shooting Star (早川博隆) and ひたむきシンデレラ！ (Orca / 塩原大貴).
   {
     id: 'treasures', title: 'TREASURES', read: '트레저스', meaning: '보물들',
     tagline: '데뷔 2주년 기념곡 · 부도칸에서 깜짝 첫 공개', grad: ['#FFC93C', '#FF6B9D', '#A06CD5'],
@@ -739,12 +768,12 @@ export const songs: Song[] = [
       { k: '첫 공개', v: '2026.08.26 日本武道館 「8TREASURES」 (2주년 공연)' },
       { k: '발매', v: '2026.12.02 1st ALBUM 「CUTIE LAND」 15번 트랙' },
       { k: '멤버', v: '8명 전원' },
-      { k: '크레딧', v: '아직 공식 발표 전 (앨범 발매 때 확인 예정)' },
+      { k: '작사·작곡·편곡', v: 'Yuki.KT (멜론 곡 정보, 앨범 발매 후 확인)' },
     ],
     badges: ['2주년 기념곡', '부도칸 깜짝 첫 공개', '공연 제목 「8TREASURES」에서 온 곡'],
     story: [
       '데뷔 2주년을 기념해 만든 곡으로, 첫 日本武道館 공연 「8TREASURES」에서 깜짝 첫 공개됐어요. 공연 제목처럼 8명의 보물 같은 추억을 가사에 담아, 크게 성장해 온 지금까지와 앞으로를 노래한다는 소개예요.',
-      '정식 음원은 1st 앨범 「CUTIE LAND」(12/2)에 15번 트랙으로 처음 실려요. 공식 영상은 부도칸 라이브의 짧은 버전이 있어요.',
+      '정식 음원은 1st 앨범 「CUTIE LAND」(12/2)에 15번 트랙으로 처음 실렸어요. 작사·작곡·편곡은 Yuki.KT. 공식 영상은 부도칸 라이브의 짧은 버전이 있어요.',
     ],
     videos: [
       { id: 'n_-qi2cyToA', label: '日本武道館 LIVE (짧은 버전)' },

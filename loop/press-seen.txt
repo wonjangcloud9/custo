@@ -1,2 +1,3 @@
 # ASOBISYSTEM press releases (PR TIMES) that were read and need nothing on the site: one number per line, then a note.
 # loop/schedcheck.py treats these as known. Releases the site uses are found through the number in its data/components.
+000000971
