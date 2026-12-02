@@ -110,6 +110,11 @@ export const events: CsEvent[] = [
   { date: '2027-02-14', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 요코하마 DAY2 (합동)', venue: 'Kアリーナ横浜', url: `${O}/live_information/detail/46317` },
   { date: '2027-02-20', time: '17:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 아이치 DAY1 (합동)', venue: 'IGアリーナ', url: `${O}/live_information/detail/46318` },
   { date: '2027-02-21', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 아이치 DAY2 (합동)', venue: 'IGアリーナ', url: `${O}/live_information/detail/46319` },
+  // official schedule detail 48193 (on the Feb 2027 list 2026-12-02 ~15:40): USJ student campaign live, the group's second year (2026-02-07 too); FC pre-sale 12/23 18:00~.
+  // Times, venue, price and the general sale from the USJ announcement as carried by crank-in (https://www.crank-in.net/trend/trip/195299/1) and
+  // Oricon (https://www.oricon.co.jp/news/2496769/full/), both 2026-12-02 14:00: OPEN 10:00 / START 11:15 (every day), グラマシーパーク特設会場,
+  // ¥11,900 incl. a 1-Day Studio Pass (age 4+), ローチケ, general sale for the CUTIE STREET / CANDY TUNE days 2027-02-06 12:00. Seven acts this year, CANDY TUNE on 2/28.
+  { date: '2027-02-27', time: '11:15', cat: 'live', ja: 'ユニ春！ライブ 2027', ko: 'USJ 학생 응원 캠페인 「유니하루」 스페셜 라이브 · 작년에 이어 두 번째 출연 (개장 10:00 · 11,900엔, 1데이 스튜디오 패스 포함 · 유료 FC 선행 12/23 18:00부터 · 일반 판매 2027.2.6 12:00 로치케)', venue: 'ユニバーサル・スタジオ・ジャパン グラマシーパーク特設会場', url: `${O}/live_information/detail/48193` },
   // March–April 2027 — official schedule month pages (month=3, 4), detail pages checked 2026-11-17
   { date: '2027-03-08', cat: 'live', ja: 'ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience', ko: '첫 하와이 · ASOBIEXPO (시간 미발표 · 공식 FC 투어 3차 추첨 11/20–11/29, 일반 티켓 2026년 12월경 예정)', venue: 'TOM MOFFATT WAIKIKI SHELL', url: `${O}/live_information/detail/43881` },
   // official schedule detail 47809 — on the March 2027 month page since about 11/21 but only found on 11/30: it sat outside schedcheck's old 3-month window (now 8).

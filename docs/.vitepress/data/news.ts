@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // live_information/detail/48193 (schedule entry, 2026-12-02): 『ユニ春！ライブ 2027』 2/27 @ USJ — FC-only pre-sale from 12/23 18:00 (no end time in the post). Details: events.ts.
+  { date: '2026-12-02', tag: 'ticket', ja: '『ユニ春！ライブ 2027』@ユニバーサル・スタジオ・ジャパン 出演決定', ko: '2027.2.27(토) 오사카 USJ 「유니하루! 라이브 2027」 출연 결정 · 작년에 이어 두 번째 · 11:15 시작 · 유료 FC 선행 12/23 18:00부터 · 일반 판매 2027.2.6 12:00', url: `${O}/live_information/detail/48193`, internal: '/schedule/', opens: '2026-12-23T18:00', dl: 'USJ 유니하루 라이브(2/27) FC 선행' },
   // 98137 (2026-12-01): venue goods for the 12/6 Osaka mega-fansign (the post's title says 12/6（土）, the lineup image says (sun) — 12/6 is a Sunday).
   // Item list + prices only in the lineup image (cloudfront …/information/1351/9ddd60e92bd0aac4e302e362ececebdb.jpg), read 12/1 20:40: FC-only T-shirt ¥4,500, OSHI API UNIFORM (kids) ¥6,500, 2nd Anniv. member trading-card set ¥2,400, にゃんすと sticker ¥1,200, random badges/cards ¥200–500 … No ticket needed to buy; cash or cashless, lump-sum only.
   { date: '2026-12-01', tag: 'event', ja: '12/6（日）CUTIE STREET 大特典会 物販情報', ko: '12/6 오사카 대특전회 현장 굿즈 13종 공개 · 판매 9:30–18:00 예정 · 티켓 없어도 구매 가능', url: `${O}/news/detail/98137`, internal: '/schedule/' },
