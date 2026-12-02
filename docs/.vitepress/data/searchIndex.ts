@@ -92,7 +92,33 @@ function within1(a: string, b: string) {
 
 const BOOST: Record<Kind, number> = { member: 4, page: 3, release: 2, event: 1, video: 0 }
 /** Ranked search: every query word must match (via one of its synonyms); better matches score higher. */
+// ── dates (#294) ──────────────────────────────────────────────
+// '3월 17일', '3/17', '12.23', '1-23', '2027.2.27', '2027-02-27', '3月17日' → { y?, m, d }. The rest of the query stays a normal search.
+const DATE_RE = /(?:^|\s)(?:(20\d\d)\s*[.\/\-년年]\s*)?(1[0-2]|0?[1-9])\s*(?:월|月|[.\/\-])\s*(3[01]|[12]\d|0?[1-9])\s*(?:일|日)?(?=\s|$)/
+export function parseDate(q: string): { y?: number; m: number; d: number; rest: string } | null {
+  const m = q.match(DATE_RE)
+  if (!m) return null
+  return { y: m[1] ? +m[1] : undefined, m: +m[2], d: +m[3], rest: (q.slice(0, m.index) + ' ' + q.slice(m.index! + m[0].length)).trim() }
+}
+function searchByDate(index: Hit[], dt: { y?: number; m: number; d: number; rest: string }, kind: 'all' | Kind): Hit[] {
+  const md = `-${String(dt.m).padStart(2, '0')}-${String(dt.d).padStart(2, '0')}`
+  const pool = (dt.rest ? search(index, dt.rest, kind) : index.filter((h) => kind === 'all' || h.kind === kind))
+    .filter((h) => h.date && h.date.slice(4, 10) === md && (!dt.y || +h.date.slice(0, 4) === dt.y))
+  // schedule first, then releases and videos; without a year the nearest year comes first (this year's or next year's date before old ones)
+  const now = Date.now()
+  const rank: Partial<Record<Kind, number>> = { event: 0, release: 1, video: 2 }
+  return pool.sort((a, b) => (rank[a.kind] ?? 3) - (rank[b.kind] ?? 3) || Math.abs(Date.parse(a.date!) - now) - Math.abs(Date.parse(b.date!) - now))
+}
+
 export function search(index: Hit[], q: string, kind: 'all' | Kind = 'all'): Hit[] {
+  const dt = parseDate(q)
+  if (dt) {
+    // '12/6 굿즈': that day's items matching the rest; none → everything on that day (closer to what was meant than a date-less search)
+    const hits = searchByDate(index, dt, kind)
+    if (hits.length || !dt.rest) return hits
+    const day = searchByDate(index, { ...dt, rest: '' }, kind)
+    if (day.length) return day
+  }
   const raw = q.trim().split(/\s+/).filter(Boolean)
   if (!raw.length) return []
   const terms = raw.map((w) => {

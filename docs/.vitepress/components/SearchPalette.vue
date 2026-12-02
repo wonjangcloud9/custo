@@ -86,7 +86,7 @@ onMounted(() => { isMac.value = /Mac|iPhone|iPad/.test(navigator.platform || nav
         <div class="sp" role="dialog" aria-modal="true" aria-label="통합 검색" @keydown.tab="trap">
           <div class="sp-input">
             <Ico n="search" size="18" class="sp-glass" />
-            <input ref="input" v-model="q" type="search" placeholder="멤버·곡·영상·일정 — 한글·일본어·초성 다 돼요" aria-controls="sp-list" @keydown="onKey" />
+            <input ref="input" v-model="q" type="search" placeholder="멤버·곡·일정·날짜(3/17)·초성 검색" aria-controls="sp-list" @keydown="onKey" />
             <kbd @click="hide">esc</kbd>
           </div>
           <div class="sp-filters" role="toolbar" aria-label="범위">
