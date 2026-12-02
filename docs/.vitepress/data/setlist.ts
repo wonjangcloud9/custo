@@ -77,3 +77,34 @@ export const SONG_NOTES: Record<string, string> = {
 export const finalSongs = FINAL_SET.blocks.flatMap((b) => b.songs)
 /** Positions of a song in the final's set list (two for the songs repeated in the encore). */
 export const finalSlots = (title: string) => finalSongs.filter((x) => x.title === title).map((x) => x.n)
+
+// Seoul encore one-man, 2026-07-26 (DAY2 of 'CUTIE STREET Live in Korea 2026 SUMMER', 7/25–26, 世宗大学 大洋ホール, about 4,000 over two days).
+// Source: ASOBISYSTEM's press release 000000838.000017258 (2026-07-26 21:02), section '【SET LIST】' — Overture + 19 lines, read 2026-12-02.
+// Korean-version songs keep the Korean title as printed (`ko`) and point at the original song (`title`) for the song page.
+// The release prints the trio's song as 'I Amai Me Mine'; the official discography (7528) and the MV say 'I Amai Me Mind'.
+// The report's notes (Korean greetings in the MC, the KINTEX announcement before the encore, the walk through the seats) are paraphrased in `note`.
+export interface SeoulSong extends SetSong { ko?: string }
+export const SEOUL_SET = {
+  date: '2026-07-26',
+  venue: '세종대학교 대양홀',
+  src: 'https://prtimes.jp/main/html/rd/p/000000838.000017258.html',
+  songs: [
+    s(1, 'ゆめみるプリマドンナ'),
+    { ...s(2, 'ぷりきゅきゅ'), ko: '프리큐큐' },
+    { ...s(3, 'きゅーすとのうた'), ko: '큐스토의 노래' },
+    s(4, 'Error404♡'), s(5, 'ハロハロミライ'), s(6, 'ラブトレ'), s(7, 'モアベリサマー'),
+    s(8, 'I Amai Me Mind', { unit: ['risa', 'emiru', 'miyu'] }),
+    s(9, 'かわいいさがしてくれますか？'), s(10, 'ナイスだね'),
+    s(11, 'Crush on you', { unit: ['aika', 'kana', 'ayano', 'nagisa', 'haruka'] }),
+    s(12, 'チョットヒトサジ'), s(13, 'キューにストップできません！'), s(14, 'でぃすこみゅーたんと！'),
+    s(15, 'ちきゅーめいくあっぷ計画'), s(16, 'ハッピー世界！'),
+    { ...s(17, 'かわいいだけじゃだめですか？'), ko: '귀엽기만 하면 안 되나요?' },
+  ] as SeoulSong[],
+  encore: [s(18, 'キュートなキューたい'), s(19, 'かわいいだけじゃだめですか？', { again: true })] as SeoulSong[],
+  notes: [
+    'Overture에 맞춰 등장해 「ゆめみるプリマドンナ」로 시작했어요. 이어서 한국어 버전 「프리큐큐」, 그리고 그날 음원이 막 공개된 「큐스토의 노래」 한국어 버전을 이 무대에서 처음 불렀어요.',
+    'MC에서는 멤버 한 명 한 명이 한국어로 인사했어요. 에미루는 손바닥에 적은 한국어를 보면서 감사 인사를 전했대요.',
+    '본편 마지막은 「귀엽기만 하면 안 되나요?」 한국어 버전. 앙코르로 다시 나온 무대에서 1/23 킨텍스 단독 공연이 깜짝 발표됐어요.',
+    '앙코르 마지막 「かわいいだけじゃだめですか？」는 멤버들이 객석을 돌며 촬영도 할 수 있는 특별 연출이었어요.',
+  ],
+}
