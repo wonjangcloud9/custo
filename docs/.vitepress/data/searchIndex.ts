@@ -1,7 +1,7 @@
 // Search index for the ⌘K palette — dynamically imported on first open so the
 // full video dataset isn't part of every page's bundle.
 import { members, memberById } from './members'
-import { releases } from './discography'
+import { releases, melonTitle } from './discography'
 import { events, catMeta } from './events'
 import videosRaw from './videos.json'
 import appearancesRaw from './appearances.json'
@@ -154,7 +154,7 @@ const PAGES: [string, string, string, string][] = [
   ['멤버 전체', '/members/', 'heart', '멤버소개 프로필 생일 나이 키'], ['유닛 & 케미', '/units/', 'sparkle', '조합 케미 콤비'],
   ['영상 아카이브', '/videos/', 'film', '유튜브 youtube 공식채널'], ['디스코그래피', '/discography/', 'disc', '음반 싱글 발매 곡목록 트랙'], ['스케줄', '/schedule/', 'calendar', '이벤트 다음 일정 카운트다운 ics'],
   ['나의 ♡ 앨범', '/likes/', 'heart', '좋아요 저장 즐겨찾기'], ['라이브 가이드 · 펜라이트', '/live-guide/', 'penlight', '응원법 준비물 체크리스트 멤버컬러'], ['나와 닮은 멤버 테스트', '/which-member/', 'target', '심리테스트 성향 결과'],
-  ['공식 소식', '/news/', 'news', '공지 티켓 발표'], ['CUTIE LAND 앨범 특집', '/cutie-land/', 'disc', '1집 정규 트랙리스트 아레나 투어 스탬프 랠리 arena tour'], ['입문 가이드 (처음이에요)', '/start/', 'sparkle', '추천 영상 먼저 볼 것'],
+  ['공식 소식', '/news/', 'news', '공지 티켓 발표'], ['CUTIE LAND 앨범 특집', '/cutie-land/', 'disc', '1집 정규 트랙리스트 아레나 투어 스탬프 랠리 arena tour 멜론 melon 음원 스트리밍 듣기 영어 제목'], ['입문 가이드 (처음이에요)', '/start/', 'sparkle', '추천 영상 먼저 볼 것'],
   ['紅白 특집', '/kohaku/', 'fan', '연말 12월31일 첫출장'], ['연말 무대 가이드 2026', '/year-end/', 'tv', '연말 특집 방송 엠스테 레코드대상 레코대 홍백 카운트다운 12월'], ['2026 큐스트 연말결산', '/wrapped/', 'sparkle', '결산 랩드 wrapped 올해 2026 올해의곡'], ['큐스트 in KOREA (한국 공연·한국어 버전)', '/korea/', 'pin', '내한 서울 한국팬'], ['첫 아시아 투어 2027 (1st ASIA TOUR)', '/asia-tour/', 'globe', '아시아투어 asia tour 요코하마 타이베이 대만 홍콩 해외 투어 티켓 예매 한국 일정'], ['영상 통계', '/videos/stats/', 'trophy', '조회수 차트 그래프'],
   ['레전드 무대', '/stages/', 'mic', '명무대 무대영상'], ['출연 아카이브 (다른 채널 출연 영상)', '/appearances/', 'tv', '외부 출연 다른채널'], ['MV 장면 퀴즈 (곡 맞히기 게임)', '/mv-quiz/', 'target', '노래 맞히기'],
   // a section, not a page — kept last, and titled so it doesn't start with a tour word: a plain '투어' still lists the Asia tour and the album page first
@@ -166,7 +166,7 @@ const PAGES: [string, string, string, string][] = [
 
 
 // songs: Korean reading, meaning and romaji id, so '귀엽기만', '카와이이' or 'kawaii' find the MV too
-const songAlias = songs.map((x) => ({ key: norm(x.title), words: `${x.read} ${x.meaning} ${x.id.replace(/-/g, '')}` }))
+const songAlias = songs.map((x) => ({ key: norm(x.title), words: `${x.read} ${x.meaning} ${x.id.replace(/-/g, '')} ${melonTitle(x.title) ?? ''}` }))
 const songWords = (title: string) => { const t = norm(title); return songAlias.filter((a) => t.includes(a.key)).map((a) => a.words).join(' ') }
 const memWords = (ids: string[] = []) => ids.map((id) => { const m = memberById[id]; return `${m.ko} ${m.nicknameKo} ${m.ja} ${m.en}` }).join(' ')
 
@@ -175,7 +175,7 @@ export function buildIndex(withBase: (p: string) => string): Hit[] {
   ...PAGES.map(([t, h, i, extra]) => ({ kind: 'page' as const, title: t, sub: '페이지', href: withBase(h), icon: '', ico: i, hay: norm(t + ' ' + extra) })),
   ...members.map((m) => ({ kind: 'member' as const, title: `${m.ja} ${m.ko}`, sub: `${m.colorName} · ${m.nickname} · ${m.birthplace}`, href: withBase(`/members/${m.id}`), color: m.color, icon: m.ja.slice(-2, -1),
     hay: norm([m.ja, m.ko, m.ko.split(' ')[1], m.en, m.kana, m.nickname, m.nicknameKo, m.colorName, COLOR_KO[m.colorName] ?? '', m.id, m.birthplace, ...m.hobbies].join(' ')) })),
-  ...songs.map((x) => ({ kind: 'release' as const, title: `${x.title} — 곡 이야기`, sub: `${x.meaning} · ${x.tagline}`, href: withBase(`/discography/${x.id}`), icon: '', ico: 'music', hay: norm(x.title + x.read + x.meaning + x.tagline + x.id + ' 곡 이야기 곡해설 song story') })),
+  ...songs.map((x) => ({ kind: 'release' as const, title: `${x.title} — 곡 이야기`, sub: `${x.meaning} · ${x.tagline}`, href: withBase(`/discography/${x.id}`), icon: '', ico: 'music', hay: norm(x.title + x.read + x.meaning + x.tagline + x.id + (melonTitle(x.title) ?? '') + ' 곡 이야기 곡해설 song story') })),
   ...releases.map((r) => ({ kind: 'release' as const, title: r.title, sub: `${r.type} · ${r.date.replace(/-/g, '.')}`, href: withBase('/discography/'), icon: '', ico: 'disc', date: r.date, hay: norm(r.title + r.song + ' ' + songWords(r.title + r.song)) })),
   ...events.map((e) => ({ kind: 'event' as const, title: e.ja, sub: `${e.date.replace(/-/g, '.')} · ${catMeta[e.cat].ko}${e.venue ? ' · ' + e.venue : ''}`, href: e.url, ext: true, icon: '', ico: 'calendar', date: e.date, hay: norm(e.ja + e.ko + (e.venue ?? '') + ' ' + memWords([...(e.member ? [e.member] : []), ...(e.with ?? [])])) })),
   ...(videosRaw as Video[]).map((v) => ({ kind: 'video' as const, title: v.title.replace(/【CUTIE STREET[^】]*】/g, '').trim(), sub: `${v.duration || 'MV'}${v.date ? ' · ' + v.date.replace(/-/g, '.') : ''}`,

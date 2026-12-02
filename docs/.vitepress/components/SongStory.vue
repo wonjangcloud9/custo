@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { songById } from '../data/songs'
 import { finalSlots } from '../data/setlist'
+import { melonTitle, cutieLand } from '../data/discography'
 import SongList from './SongList.vue'
 
 const props = defineProps<{ id: string }>()
@@ -11,6 +12,8 @@ const vi = ref(0)
 const vid = computed(() => s.value.videos[vi.value])
 // where the song sat in the arena tour final's set list (11/29, the agency's press release) — two places for the encore repeats
 const slots = computed(() => (s.value ? finalSlots(s.value.title) : []))
+// the album track's English title on Melon (#304), shown as one more fact row
+const melon = computed(() => (s.value ? melonTitle(s.value.title) : undefined))
 </script>
 
 <template>
@@ -31,6 +34,7 @@ const slots = computed(() => (s.value ? finalSlots(s.value.title) : []))
         <p v-if="slots.length" class="setlink"><a :href="withBase('/cutie-land/#setlist')"><Ico n="music" duo size="15" /> 아레나 투어 파이널(11/29) 세트리스트 {{ slots.map((n) => `${n}번째`).join(' · ') }} 곡 →</a></p>
         <dl class="facts">
           <div v-for="f in s.facts" :key="f.k"><dt>{{ f.k }}</dt><dd :lang="/[ぁ-んァ-ン一-龯]/.test(f.v) ? 'ja' : undefined">{{ f.v }}</dd></div>
+          <div v-if="melon"><dt>멜론 표기</dt><dd><span lang="en">{{ melon }}</span> · <a :href="cutieLand.melon.url" target="_blank" rel="noopener">앨범 「CUTIE LAND」 ↗</a></dd></div>
         </dl>
       </div>
     </header>

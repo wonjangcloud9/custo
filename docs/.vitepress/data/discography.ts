@@ -79,6 +79,16 @@ export const cutieLand = {
     'かわいいさがしてくれますか？', 'ご褒美しよっ！', 'キュートなキューたい', 'PARTY TIME', 'でぃすこみゅーたんと！',
     'ぷりきゅきゅ', 'おやすみサイレンナイト', 'どんどんどん！', '君なんだ', 'ハロハロミライ', 'TREASURES', 'Shooting Star',
   ],
+  // Melon (Korea's biggest music service) lists the album as album 15085941, released 2026.12.02, with English track titles —
+  // read from the album page on 2026-12-02 12:45 KST, same order as `tracks`. Korean fans search Melon by these.
+  melon: {
+    url: 'https://www.melon.com/album/detail.htm?albumId=15085941',
+    titles: [
+      'Overture -Welcome to CUTIE LAND-', 'Song of CUTIE STREET', 'Devoted Cinderella!', "Can't we just be cute? -Kawaii Dakejya Damedesuka?-",
+      'Can You Find Our Cuteness? -Kawaii Sagashite Kuremasuka?-', 'Time for a Treat!', 'CUTIE SPHERE', 'PARTY TIME', 'Discommutant!',
+      'Pri Kyu Kyu', 'Goodnight Siren Night', 'DON DON DON!', "You're the One.", 'Hello Hello Future', 'TREASURES', 'Shooting Star',
+    ],
+  },
   editions: [
     { name: '初回限定盤A', spec: 'CD + Blu-ray', code: 'KLC_90012/3', price: '¥6,600' },
     { name: '初回限定盤B', spec: 'CD + DVD', code: 'KLC_90014/5', price: '¥6,600' },
@@ -101,3 +111,10 @@ export const albumCharts: ChartSlot[] = [
 ]
 
 export const officialUrl = (id: number) => `https://cutiestreet.asobisystem.com/discography/detail/${id}/`
+
+/** Melon's English title for an album track, when it differs from the Japanese one (#304). */
+export const melonTitle = (title: string): string | undefined => {
+  const i = cutieLand.tracks.indexOf(title)
+  const m = i < 0 ? undefined : cutieLand.melon.titles[i]
+  return m && m !== title ? m : undefined
+}

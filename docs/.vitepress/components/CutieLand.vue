@@ -2,7 +2,7 @@
 import { jaLang } from '../theme/lang'
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
-import { cutieLand, MV, releases } from '../data/discography'
+import { cutieLand, MV, releases, melonTitle } from '../data/discography'
 import { members, memberById } from '../data/members'
 import { units } from '../data/units'
 import { songs } from '../data/songs'
@@ -26,7 +26,7 @@ const tracks = cutieLand.tracks.map((t, i) => {
     .sort((a, b) => (ORDER[a.category] ?? 9) - (ORDER[b.category] ?? 9))
   const unit = units.find((u) => u.song === t)
   return {
-    n: i + 1, title: t, mv: MV[t], unit,
+    n: i + 1, title: t, mv: MV[t], unit, melon: melonTitle(t),
     first: firstRel(t), note: ORIGIN_NOTE[t] || '', premiere: !firstRel(t) && !KNOWN.has(t),
     page: songs.find((s) => norm(s.title) === key)?.id,
     color: members[i % 8].color,
@@ -72,6 +72,7 @@ const clean = (t: string) => t.replace(/【CUTIE STREET[^】]*】/g, '').replace
           <div v-for="e in cutieLand.editions" :key="e.code" class="ed"><b>{{ e.name }}</b><span>{{ e.spec }}</span><small>{{ e.code }} · {{ e.price }}</small></div>
         </div>
         <a class="cta" :href="cutieLand.url" target="_blank" rel="noopener">공식 특설 페이지 ↗</a>
+        <a class="cta melon-cta" :href="cutieLand.melon.url" target="_blank" rel="noopener">멜론에서 앨범 듣기 ↗</a>
       </div>
     </aside>
 
@@ -82,6 +83,7 @@ const clean = (t: string) => t.replace(/【CUTIE STREET[^】]*】/g, '').replace
         <span class="no">{{ String(t.n).padStart(2, '0') }}</span>
         <div class="body">
           <h3 lang="ja">{{ t.title }}</h3>
+          <p v-if="t.melon" class="melon"><span>멜론 표기</span> <span lang="en">{{ t.melon }}</span></p>
           <div class="tags">
             <span v-if="t.mv" class="tag mv"><Ico n="film" /> MV</span>
             <span v-if="t.unit" class="tag unit"><Ico n="hearts" /> <span lang="ja">{{ t.unit.ja }}</span></span>
@@ -120,6 +122,8 @@ const clean = (t: string) => t.replace(/【CUTIE STREET[^】]*】/g, '').replace
 .tag.new { background: linear-gradient(100deg, #ffe1ee, #efe2ff); color: #8a1f55; font-weight: 800; animation: shimmer 2.4s ease-in-out infinite; background-size: 200% 100%; }
 @keyframes shimmer { 50% { background-position: 100% 0; } }
 .tag.rel { background: #f3eef6; color: #4a3550; }
+.melon { margin: 2px 0 0 !important; font-size: 12.5px; color: #4a3550; }
+.melon span:first-child { display: inline-block; padding: 0 6px; margin-right: 2px; border-radius: 6px; background: #e6f8ea; color: #116b2c; font-size: 11px; font-weight: 800; }
 .origin { margin: 4px 0 0 !important; font-size: 12.5px; color: #6a4f70; }
 @media (prefers-reduced-motion: reduce) { .tag.new { animation: none; } }
 .cl-side { position: sticky; top: calc(var(--vp-nav-height, 64px) + 20px); }

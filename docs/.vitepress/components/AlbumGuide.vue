@@ -45,6 +45,7 @@ const ACTS = computed(() => released.value
   ? [
       { url: 'https://lnk.to/CS_CUTIELAND_CD', ico: 'disc', k: 'CD', t: 'CD 구매처 모음', sub: 'Amazon · TOWER RECORDS · HMV · 楽天ブックス 등 공식 링크' },
       { url: 'https://kawaii-lab.lnk.to/CUTIE_LAND', ico: 'music', k: 'STREAM', t: '음원 서비스에서 듣기', sub: 'Spotify · Apple Music 등 공식 링크' },
+      { url: 'https://www.melon.com/album/detail.htm?albumId=15085941', ico: 'music', k: 'MELON', t: '멜론에서 듣기', sub: '한국 음원 서비스 · 곡 제목이 영어로 올라가 있어요 — 위 수록곡 목록에 곡마다 멜론 표기를 적어 뒀어요' },
     ]
   : [
       { url: 'https://lnk.to/CS_CUTIELAND_CD', ico: 'disc', k: 'PRE-ORDER', t: '공식 예약처 모음', sub: 'Amazon · TOWER RECORDS · HMV · TSUTAYA · 楽天ブックス · Sony Music Shop 등' },
