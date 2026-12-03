@@ -13,6 +13,13 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-03', kind: 'press',
+    title: '【先ヨミ】CUTIE STREET『CUTIE LAND』17.4万枚で現在アルバム首位 ONE N\' ONLYが僅差で追う',
+    ko: 'Billboard JAPAN 先ヨミ — 「CUTIE LAND」 발매 첫 3일(11/30–12/2) 174,837장으로 앨범 판매 현재 1위! 최종 주간 결과는 12/7 발표',
+    url: 'https://www.billboard-japan.com/d_news/detail/168037',
+    source: 'Billboard JAPAN 뉴스 2026/12/03 19:30',
+  },
+  {
     date: '2026-11-21', kind: 'web',
     title: '【裏側密着】ランウェイでとんでもないことが起きました…CUTIE STREETとのマル秘コラボも！',
     ko: 'TVQ 규슈 오카다 모모카 아나운서의 KAWAII LAB. COLLECTION(기타큐슈) 무대 뒤 밀착 — 큐티스트리트와의 비밀 콜라보도!',

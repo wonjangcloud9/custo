@@ -103,8 +103,8 @@ export const cutieLand = {
  *  Fill `result` (+ `src`) during the today updates once each one is out. */
 export interface ChartSlot { id: string; name: string; covers: string; at: string; result?: string; src?: string }
 export const albumCharts: ChartSlot[] = [
-  { id: 'oricon-daily', name: 'オリコン デイリーアルバム', covers: '12/2 (수) 하루 판매', at: '2026-12-03T15:00' },
-  { id: 'bb-sakiyomi', name: 'Billboard JAPAN 先ヨミ (앨범 판매)', covers: '11/30–12/2 집계 중간', at: '2026-12-03T18:00' },
+  { id: 'oricon-daily', name: 'オリコン デイリーアルバム', covers: '12/2 (수) 하루 판매', at: '2026-12-03T15:00', result: '6위 (전날 12/1 플라게일 2위)', src: 'https://www.oricon.co.jp/rank/ja/d/2026-12-02/' },
+  { id: 'bb-sakiyomi', name: 'Billboard JAPAN 先ヨミ (앨범 판매)', covers: '11/30–12/2 집계 중간', at: '2026-12-03T18:00', result: '1위 · 174,837장', src: 'https://www.billboard-japan.com/d_news/detail/168037' },
   { id: 'bb-sales', name: 'Billboard JAPAN Top Albums Sales', covers: '11/30–12/6 주간', at: '2026-12-07T19:00' },
   { id: 'oricon-weekly', name: 'オリコン 週間アルバム (CD)', covers: '11/30–12/6 주간 · 12/14付', at: '2026-12-08T15:00' },
   { id: 'oricon-combined', name: 'オリコン 週間合算アルバム', covers: '11/30–12/6 주간 (CD+디지털)', at: '2026-12-09T15:00' },

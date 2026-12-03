@@ -77,6 +77,9 @@ export const events: CsEvent[] = [
   { date: '2026-12-02', cat: 'release', ja: '1st ALBUM「CUTIE LAND」', ko: '첫 정규 앨범 발매', url: `${O}/discography/detail/8458/`, featured: true },
   // live_information/detail/47877 (on the Dec list 2026-11-25): 13:30 on the official YouTube; Miyu absent (schedule); SUKISUKI lottery ~11/26 23:59, signed items paid-FC only
   { date: '2026-12-02', time: '13:30', cat: 'event', ja: '1st アルバム オンラインサイン会 @ CUTIE STREET YouTube', ko: '앨범 발매일 온라인 사인회 · 공식 유튜브 생방송 (빙고 추첨 포함 · 미유는 스케줄로 불참 · 사인 상품 추첨 신청 11/26 23:59 마감·유료 FC 한정)', venue: 'CUTIE STREET YouTube', url: `${O}/live_information/detail/47877` },
+  // news/detail/98469 + 98470 (both on the Dec list 2026-12-03): TBS 『モニタリング』 studio guests Emiru·Risa·Miyu 20:00~; MUSIC ON! TV MV special for the album 22:00–22:30
+  { date: '2026-12-03', time: '20:00', cat: 'tv', ja: 'TBSテレビ『ニンゲン観察バラエティ モニタリング』', ko: 'TV 출연 · 에미루·리사·미유 스튜디오 게스트 (TBS 「모니터링」)', with: ['emiru', 'risa', 'miyu'], url: `${O}/news/detail/98469` },
+  { date: '2026-12-03', time: '22:00', end: '22:30', cat: 'tv', ja: 'MUSIC ON! TV（エムオン!）CUTIE STREET MV特集', ko: 'TV · 엠온! 「CUTIE LAND」 발매 기념 MV 특집 방송 (30분)', url: `${O}/news/detail/98470` },
   { date: '2026-12-05', time: '14:30', cat: 'live', ja: 'HIROSHIMA CONTI-NeW FeS 2026', ko: '히로시마 페스티벌 출연 (DAY1 · 14:30~ 출연 시간 · 물판 10:00–20:00 예정)', venue: '広島グリーンアリーナ', url: `${O}/live_information/detail/42404` },
   // official schedule detail 46743 (listed via the news post below)
   { date: '2026-12-06', time: '10:00', end: '18:50', cat: 'event', ja: '大特典会 in 大阪（1stアルバム発売記念）', ko: '대특전회 · 오사카', venue: 'インテックス大阪 3号館', url: `${O}/news/detail/96353`, featured: true, short: '大特典会 in 大阪', icon: 'gift' },
