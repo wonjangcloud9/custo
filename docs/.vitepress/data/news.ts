@@ -19,6 +19,10 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // 98519 + 98516 (2026-12-04): day-of sales for the 12/6 Osaka mega-fansign. Ticket sale = 通常盤 (KLC-90016) only, parts 2/4/5 (print-cheki), members listed in ko; parts 1/3/6 are FC-only 2-shot (lottery, not sold here).
+  // CD counter 9:00–18:30 (sale ends 20 min before each part's 受付終了 → part 5 = 16:50). Lottery: any of the three editions, 10:00–18:30, max 50 per checkout, 3 scratch cards per CD, no blanks.
+  { date: '2026-12-04', tag: 'ticket', ja: '1stアルバム発売記念！12/6(日) CUTIE STREET大特典会＠インテックス大阪3号館の特典会参加券当日販売が決定！', ko: '12/6 오사카 대특전회 특전회 참가권 현장 당일 판매 결정 · 통상반 CD 구매 시 선착순 · 프린트 체키 전달회 2부(카나·나기사)·4부(미유·나기사)·5부(카나·미유·나기사)만 · CD 판매 9:00–18:30 예정 · 1·3·6부 투샷 체키는 FC 추첨 한정 · 신분증 원본 + SUKISUKI QR 필요', url: `${O}/news/detail/98519`, internal: '/schedule/', opens: '2026-12-06T09:00', openWord: '판매', deadline: '2026-12-06T16:50', dl: '오사카 대특전회 참가권 당일 판매 (현장)' },
+  { date: '2026-12-04', tag: 'event', ja: 'CUTIE STREET大特典会＠インテックス大阪3号館にて特別抽選会開催決定！', ko: '12/6 오사카 대특전회 현장 특별 추첨회 · 「CUTIE LAND」 CD 1장당 스크래치 3장 + 멤버 포스트카드, 꽝 없음 · S상 TikTok 촬영회(80명)·A상 직필 사인 체키(80장)·B상 CUTIE LAND 스티커 · 10:00–18:30 예정 · 특전권 없어도 참여 가능 · 1회 계산 최대 50장', url: `${O}/news/detail/98516`, internal: '/schedule/' },
   // live_information/detail/48193 (schedule entry, 2026-12-02): 『ユニ春！ライブ 2027』 2/27 @ USJ — FC-only pre-sale from 12/23 18:00 (no end time in the post). Details: events.ts.
   { date: '2026-12-02', tag: 'ticket', ja: '『ユニ春！ライブ 2027』@ユニバーサル・スタジオ・ジャパン 出演決定', ko: '2027.2.27(토) 오사카 USJ 「유니하루! 라이브 2027」 출연 결정 · 작년에 이어 두 번째 · 11:15 시작 · 유료 FC 선행 12/23 18:00부터 · 일반 판매 2027.2.6 12:00', url: `${O}/live_information/detail/48193`, internal: '/schedule/', opens: '2026-12-23T18:00', dl: 'USJ 유니하루 라이브(2/27) FC 선행' },
   // 98137 (2026-12-01): venue goods for the 12/6 Osaka mega-fansign (the post's title says 12/6（土）, the lineup image says (sun) — 12/6 is a Sunday).

@@ -80,9 +80,11 @@ export const events: CsEvent[] = [
   // news/detail/98469 + 98470 (both on the Dec list 2026-12-03): TBS 『モニタリング』 studio guests Emiru·Risa·Miyu 20:00~; MUSIC ON! TV MV special for the album 22:00–22:30
   { date: '2026-12-03', time: '20:00', cat: 'tv', ja: 'TBSテレビ『ニンゲン観察バラエティ モニタリング』', ko: 'TV 출연 · 에미루·리사·미유 스튜디오 게스트 (TBS 「모니터링」)', with: ['emiru', 'risa', 'miyu'], url: `${O}/news/detail/98469` },
   { date: '2026-12-03', time: '22:00', end: '22:30', cat: 'tv', ja: 'MUSIC ON! TV（エムオン!）CUTIE STREET MV特集', ko: 'TV · 엠온! 「CUTIE LAND」 발매 기념 MV 특집 방송 (30분)', url: `${O}/news/detail/98470` },
+  // news/detail/98608 (Dec list, 2026-12-05 entry seen 12/4 23:57): comment appearance recorded at MIYAKO ISLAND ROCK FESTIVAL 2026; Okinawa TV only, the show's YouTube (@asobisystemokinawa) streams it 12/12 19:00
+  { date: '2026-12-05', time: '10:50', end: '11:20', cat: 'tv', ja: '沖縄テレビ（OTV）『アソガク！沖縄校』', ko: 'TV · 오키나와TV 「아소가쿠! 오키나와교」 코멘트 출연 (미야코지마 록 페스 때 수록 · 공식 유튜브 12/12 19:00 공개 예정)', url: `${O}/news/detail/98608` },
   { date: '2026-12-05', time: '14:30', cat: 'live', ja: 'HIROSHIMA CONTI-NeW FeS 2026', ko: '히로시마 페스티벌 출연 (DAY1 · 14:30~ 출연 시간 · 물판 10:00–20:00 예정)', venue: '広島グリーンアリーナ', url: `${O}/live_information/detail/42404` },
   // official schedule detail 46743 (listed via the news post below)
-  { date: '2026-12-06', time: '10:00', end: '18:50', cat: 'event', ja: '大特典会 in 大阪（1stアルバム発売記念）', ko: '대특전회 · 오사카', venue: 'インテックス大阪 3号館', url: `${O}/news/detail/96353`, featured: true, short: '大特典会 in 大阪', icon: 'gift' },
+  { date: '2026-12-06', time: '10:00', end: '18:50', cat: 'event', ja: '大特典会 in 大阪（1stアルバム発売記念）', ko: '대특전회 · 오사카 (참가권 당일 판매 2·4·5부 + 현장 추첨회 · 신분증 필수)', venue: 'インテックス大阪 3号館', url: `${O}/news/detail/96353`, featured: true, short: '大特典会 in 大阪', icon: 'gift' },
   // news/detail/98199 (on the Dec list 2026-12-02): NHK『うたコン』 12/8 19:57–20:42, theme 紅白SP — looks back behind the scenes of the 紅白 first-appearance press conference; songs not announced
   { date: '2026-12-08', time: '19:57', end: '20:42', cat: 'tv', ja: 'NHK総合『うたコン』紅白SP', ko: 'TV 출연 · NHK 「우타콘」 홍백 스페셜 (첫 출장 기자회견 뒷이야기를 돌아보는 회 · 가창곡은 미발표)', url: `${O}/news/detail/98199` },
   // official schedule detail 46376 (listed via the news post below)
