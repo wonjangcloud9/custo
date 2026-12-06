@@ -119,6 +119,8 @@ const eveShow = (id: string) => {
 const weekCount = computed(() => week.value.reduce((a, x) => a + x.items.length, 0))
 // '마감 임박': fan actions (lotteries, FC pre-sales, resales) from news.ts whose official deadline is within 7 days
 const dlMs = (d: string) => Date.parse(`${d}:59+09:00`)
+// a deadline that already passed today (e.g. an on-site sale that closed at 16:50) must not still read '판매 중' / '오늘 마감'
+const closed = (n: NewsItem) => !!n.deadline && nowMs.value >= dlMs(n.deadline)
 const deadlines = computed(() => {
   const now = nowMs.value, today = jstDay(now)
   return news
@@ -244,11 +246,11 @@ function pickDay(now: number) {
           </li>
           <li v-for="n in data.opening" :key="'op-' + n.url">
             <a :href="opOwn(n) ? withBase(n.internal!) : n.url" :target="opOwn(n) ? undefined : '_blank'" :rel="opOwn(n) ? undefined : 'noopener'" class="opening"><span class="ic" aria-hidden="true"><Ico :n="opTimed(n) ? 'ticket' : 'gift'" duo size="16" /></span>
-              <span><b>{{ n.dl }} · {{ opTimed(n) ? `${n.opens!.slice(11)} ${opWord(n)} 시작` : isToday ? `오늘부터 ${opWord(n)}` : `${opWord(n)} 시작` }}</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? `${opWord(n)} 시작` : !opTimed(n) || nowMs < Date.parse(`${n.opens}:00+09:00`) ? '오늘 시작' : `${opWord(n)} 중` }}</i></a>
+              <span><b>{{ n.dl }} · {{ opTimed(n) ? `${n.opens!.slice(11)} ${opWord(n)} 시작` : isToday ? `오늘부터 ${opWord(n)}` : `${opWord(n)} 시작` }}</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? `${opWord(n)} 시작` : closed(n) ? `${opWord(n)} 종료` : !opTimed(n) || nowMs < Date.parse(`${n.opens}:00+09:00`) ? '오늘 시작' : `${opWord(n)} 중` }}</i></a>
           </li>
           <li v-for="n in data.closing" :key="'dl-' + n.url">
             <a :href="n.url" target="_blank" rel="noopener" class="closing"><span class="ic" aria-hidden="true"><Ico n="clock" duo size="16" /></span>
-              <span><b>{{ n.dl }} · {{ n.deadline!.slice(11) }} 마감</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ isToday ? '오늘 마감' : '마감' }}</i></a>
+              <span><b>{{ n.dl }} · {{ n.deadline!.slice(11) }} 마감</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? '마감' : closed(n) ? '마감됨' : '오늘 마감' }}</i></a>
           </li>
           <li v-if="!data.events.length && !data.news.length && !data.closing.length && !data.opening.length && !data.eve.length" class="empty">오늘은 공식 일정·소식이 아직 없어요. 아래 카운트다운에서 다음 일정을 확인하세요 <Ico n="sparkle" duo size="14" /></li>
         </ul>
