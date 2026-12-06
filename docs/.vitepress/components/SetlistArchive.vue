@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, nextTick } from 'vue'
+import { computed, ref, nextTick, onMounted } from 'vue'
 import { withBase } from 'vitepress'
 import { jaLang } from '../theme/lang'
 import { SET_ARCHIVE, type ArchiveShow, type SetSong } from '../data/setlist'
@@ -30,6 +30,15 @@ const groups = computed(() => [
 const total = (s: ArchiveShow) => s.main.length + s.encore.length
 
 const tabs = ref<HTMLButtonElement[]>([])
+const root = ref<HTMLElement>()
+// deep link from the journey page and elsewhere: /cutie-land/#set-pia opens that show's tab and scrolls here
+onMounted(async () => {
+  const id = location.hash.match(/^#set-([\w-]+)/)?.[1]
+  if (!id || !SET_ARCHIVE.some((x) => x.id === id)) return
+  cur.value = id
+  await nextTick()
+  root.value?.scrollIntoView({ block: 'start' })
+})
 const move = async (d: number) => {
   const i = SET_ARCHIVE.findIndex((x) => x.id === cur.value)
   const n = (i + d + SET_ARCHIVE.length) % SET_ARCHIVE.length
@@ -56,7 +65,7 @@ const visible = computed(() => (showAll.value ? table : table.slice(0, 12)))
 </script>
 
 <template>
-  <section class="sa" aria-labelledby="setlist-archive">
+  <section ref="root" class="sa" aria-labelledby="setlist-archive">
     <h2 id="setlist-archive">세트리스트 아카이브 <Ico class="h-ico" n="music" duo size="0.85em" /></h2>
     <p class="sa-lead">첫 단독부터 아레나 파이널까지, 공식 출처로 확인된 {{ SET_ARCHIVE.length }}개 공연이에요. 공연을 골라 곡순을 보고, 아래 출석부에서 어떤 곡이 매번 돌아왔는지 확인해요.</p>
 
@@ -151,7 +160,7 @@ const visible = computed(() => (showAll.value ? table : table.slice(0, 12)))
 </template>
 
 <style scoped>
-.sa { margin-top: 2.5rem; }
+.sa { margin-top: 2.5rem; scroll-margin-top: calc(var(--vp-nav-height, 64px) + 12px); }
 .sa .h-ico { vertical-align: -0.1em; color: #c92f69; }
 .sa-lead, .sa-lead2 { margin: 0.4rem 0 0.8rem; color: #5a3f5f; }
 .sa-lead2 b { color: #a3245a; }

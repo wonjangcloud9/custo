@@ -518,6 +518,7 @@ onBeforeUnmount(() => cleanup?.())
             <img :src="`https://i.ytimg.com/vi/${m.video}/mqdefault.jpg`" alt="" loading="lazy" width="160" height="90" />
             <span><b>▶&nbsp;<JaText :t="m.videoLabel" /></b><small>YouTube</small></span>
           </a>
+          <a v-if="m.set" class="setl" :href="withBase(`/cutie-land/#set-${m.set}`)"><Ico n="music" duo size="15" /> {{ m.set === 'final' ? '투어 파이널(11/29) 세트리스트' : '이 공연 세트리스트' }} 보기 →</a>
         </article>
       </section>
 
@@ -655,6 +656,8 @@ onBeforeUnmount(() => cleanup?.())
 .desc { margin: 10px 0 0; font-size: 14.5px; line-height: 1.75; color: #5a4060; }
 .vid { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 8px; border-radius: 16px; background: color-mix(in srgb, var(--mc) 12%, white); text-decoration: none !important; color: var(--ink) !important; transition: transform 0.5s var(--spring); }
 .vid:hover { transform: translateY(-3px) rotate(-1deg); }
+.setl { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 10px; font-size: 13px; font-weight: 800; color: color-mix(in srgb, var(--mc) 45%, #3a0f2a) !important; text-decoration: none !important; }
+.setl:hover { text-decoration: underline !important; }
 .vid img { width: 112px; height: 63px; object-fit: cover; border-radius: 10px; flex: none; }
 .vid > span { min-width: 0; }
 /* very narrow phones: thumbnail on top, title underneath, instead of a 3-line squeeze beside it */
