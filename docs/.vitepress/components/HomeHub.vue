@@ -288,7 +288,7 @@ function cleanTitle(t: string) {
         <a class="b b-quiz" :href="withBase('/mv-quiz/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="target" duo /></span><b>MV 장면 퀴즈</b><span>흐릿한 한 장면, 무슨 곡일까? · 오늘의 5문제</span></a>
         <a class="b b-wide b-at" :href="withBase('/asia-tour/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="plane" duo /></span><b>첫 아시아 투어 2027</b><span>4/24 요코하마 · 5/9 타이베이 · 5/22 홍콩 — 발표된 것과 아직 안 나온 것</span></a>
         <a class="b b-wide" :href="withBase('/appearances/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="tv" duo /></span><b>출연 아카이브</b><span>다른 채널에 나온 큐스트</span></a>
-        <a class="b b-wide b-cl" :href="withBase('/cutie-land/')"><span class="b-emoji"><Ico n="disc" duo /></span><b>CUTIE LAND</b><span>{{ albumD === null ? '1st ALBUM 12.02' : albumD > 0 ? `1st ALBUM 발매 D-${albumD}` : albumD === 0 ? '오늘 발매!' : '1st ALBUM 발매 중' }}</span></a>
+        <a class="b b-wide b-cl" :href="withBase('/cutie-land/')"><i v-if="albumD !== null && albumD < 0 && albumD > -30" class="b-new">NEW</i><span class="b-emoji"><Ico n="disc" duo /></span><b>CUTIE LAND</b><span>{{ albumD === null ? '1st ALBUM 12.02' : albumD > 0 ? `1st ALBUM 발매 D-${albumD}` : albumD === 0 ? '오늘 발매!' : '16곡 가이드 · 첫 주 차트 · 첫 단독부터 파이널까지 세트리스트 5공연 · 곡별 출석부' }}</span></a>
       </div>
     </section>
   </div>
