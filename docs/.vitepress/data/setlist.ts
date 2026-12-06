@@ -132,3 +132,74 @@ export const SEOUL_SET = {
     '앙코르 마지막 「かわいいだけじゃだめですか？」는 멤버들이 객석을 돌며 촬영도 할 수 있는 특별 연출이었어요.',
   ],
 }
+
+// The first national tour's final, 『CUTIE STREET 1st ANNIVERSARY JAPAN TOUR 2025「CAN'T STOP CUTIE」-TOUR FINAL-』,
+// 2025-10-12/13, ぴあアリーナMM (12 cities 15 shows, about 48,000 in all; about 18,000 over the two final days).
+// Source: ASOBISYSTEM's press release 000000588.000017258 (2025-10-14 16:00), '【SET LIST】' 01–19 with 'ENCORE' before 17 — read 2026-12-06.
+// The release prints one list for the two days and doesn't say which day. It calls 「Shooting Star」 a new song first performed
+// at this show (out 10/14), 「ぷりきゅきゅ」 a first performance ('初披露') and 「多元幸福論」 the group's first ballad, unveiled on this tour.
+export const PIA_SET = {
+  date: '2025-10-13',
+  dateLabel: '2025.10.12–13',
+  venue: 'ぴあアリーナMM',
+  src: 'https://prtimes.jp/main/html/rd/p/000000588.000017258.html',
+  premiere: ['ぷりきゅきゅ', 'Shooting Star'],
+  songs: [
+    s(1, 'かわいいだけじゃだめですか？'), s(2, 'ひたむきシンデレラ！'), s(3, 'きゅーすとのうた'), s(4, 'ラブトレ'), s(5, 'チョットヒトサジ'),
+    s(6, '解'), s(7, 'daylight'), s(8, 'ちきゅーめいくあっぷ計画'), s(9, 'かわいいさがしてくれますか？'), s(10, 'キューにストップできません！'),
+    s(11, 'ハルフレーク'), s(12, '多元幸福論'), s(13, 'ぷりきゅきゅ'), s(14, 'モアベリサマー'), s(15, 'ハッピー世界！'), s(16, 'ハロハロミライ'),
+  ],
+  encore: [s(17, 'Shooting Star'), s(18, 'かわいいさがしてくれますか？', { again: true }), s(19, 'かわいいだけじゃだめですか？', { again: true })],
+  notes: [
+    '첫 전국 투어(12개 도시 15공연, 약 48,000명)의 파이널이에요. 이틀 동안 약 18,000명이 함께했고, 보도자료는 두 날을 합쳐 세트리스트 하나만 실었어요.',
+    '이 투어에서 처음 공개된 첫 발라드 「多元幸福論」, 이날 첫 무대인 신곡 「ぷりきゅきゅ」를 불렀어요. 본편 마지막 「ハロハロミライ」에서 리사가 눈물을 보였어요.',
+    '앙코르에서 멤버들이 팬에게 쓴 편지를 읽고, 1주년 기념곡 「Shooting Star」를 처음 불렀어요. 이 곡은 다음 날(10/14) 음원으로 나왔어요.',
+  ],
+}
+
+// 『KAWAII LAB. 4th Anniversary Special LIVE ~CUTIE STREET~』, 2026-02-15, Kアリーナ横浜 (the last of five KAWAII LAB. 4th anniversary days).
+// Source: OTOTOY live report https://ototoy.jp/news/128617 (2026-02-15 18:20), 'セットリスト' 01–11 + [ENCORE] EN1–EN3 — read 2026-12-06.
+// ASOBISYSTEM's own release on the show (000000693) prints no set list. 05 「ゆめみるシンデレラ！」 is, per the report, a one-day mashup of
+// 「ひたむきシンデレラ！」 and 「ゆめみるプリマドンナ」; EN1 was picked on stage with a roulette; the Budokan shows were announced after EN2.
+export const KARENA_SET = {
+  date: '2026-02-15',
+  dateLabel: '2026.02.15',
+  venue: 'Kアリーナ横浜',
+  src: 'https://ototoy.jp/news/128617',
+  premiere: [] as string[],
+  mashup: { 'ゆめみるシンデレラ！': ['ひたむきシンデレラ！', 'ゆめみるプリマドンナ'] } as Record<string, string[]>,
+  songs: [
+    s(1, 'ハッピー世界！'), s(2, 'キューにストップできません！'), s(3, 'きゅーすとのうた'), s(4, 'ラブトレ'), s(5, 'ゆめみるシンデレラ！'),
+    s(6, 'チョットヒトサジ'), s(7, '解'), s(8, 'ぷりきゅきゅ'), s(9, 'ひたむきシンデレラ！'), s(10, 'ちきゅーめいくあっぷ計画'), s(11, 'ハロハロミライ'),
+  ],
+  encore: [s(12, 'daylight'), s(13, 'ゆめみるプリマドンナ'), s(14, 'かわいいだけじゃだめですか？')],
+  notes: [
+    'KAWAII LAB. 4주년 기념 5일 공연의 마지막 날 단독 무대예요. 멤버 모두 각자의 생탄제 의상을 입고 나왔어요.',
+    '5번째 곡은 「ひたむきシンデレラ！」와 「ゆめみるプリマドンナ」를 섞은 이날 한정 매시업 「ゆめみるシンデレラ！」였어요.',
+    '앙코르 첫 곡은 무대에서 룰렛을 돌려 「daylight」로 정했어요. 「ゆめみるプリマドンナ」 MV를 다 같이 본 뒤 데뷔 2주년 日本武道館 공연이 깜짝 발표됐어요.',
+  ],
+}
+
+/** Every show with a verified set list, oldest first — the archive on /cutie-land/#setlist-archive and its song × show table. */
+export interface ArchiveShow {
+  id: string; date: string; dateLabel: string; venue: string; name: string; short: string; src: string; srcLabel: string
+  main: SetSong[]; encore: SetSong[]; premiere: string[]; notes: string[]; video?: string; videoTitle?: string; mashup?: Record<string, string[]>
+  more?: { href: string; label: string }
+}
+const finalEncore = FINAL_SET.blocks.find((b) => b.id === 'encore')!.songs
+export const SET_ARCHIVE: ArchiveShow[] = [
+  { id: 'toyosu', date: TOYOSU_SET.date, dateLabel: '2025.02.02', venue: TOYOSU_SET.venue, name: '첫 단독 라이브 「CROSS STREET」', short: '25.02 첫 단독',
+    src: TOYOSU_SET.src, srcLabel: '소속사 ASOBISYSTEM 보도자료 (2025.02.03)', main: TOYOSU_SET.songs, encore: TOYOSU_SET.encore, premiere: TOYOSU_SET.premiere,
+    notes: TOYOSU_SET.notes, video: TOYOSU_SET.video, videoTitle: '【全曲LIVE映像】CUTIE STREET 1stワンマンライブ -CROSS STREET- Live at 豊洲PIT(2025/2/2)' },
+  { id: 'pia', date: PIA_SET.date, dateLabel: PIA_SET.dateLabel, venue: PIA_SET.venue, name: '첫 전국 투어 FINAL · 데뷔 1주년', short: '25.10 1주년',
+    src: PIA_SET.src, srcLabel: '소속사 ASOBISYSTEM 보도자료 (2025.10.14)', main: PIA_SET.songs, encore: PIA_SET.encore, premiere: PIA_SET.premiere, notes: PIA_SET.notes },
+  { id: 'karena', date: KARENA_SET.date, dateLabel: KARENA_SET.dateLabel, venue: KARENA_SET.venue, name: 'KAWAII LAB. 4주년 단독 공연', short: '26.02 K아레나',
+    src: KARENA_SET.src, srcLabel: 'OTOTOY 라이브 리포트 (2026.02.15)', main: KARENA_SET.songs, encore: KARENA_SET.encore, premiere: KARENA_SET.premiere,
+    notes: KARENA_SET.notes, mashup: KARENA_SET.mashup },
+  { id: 'seoul', date: SEOUL_SET.date, dateLabel: '2026.07.26', venue: '세종대 대양홀 (서울)', name: '서울 단독 공연 둘째 날', short: '26.07 서울',
+    src: SEOUL_SET.src, srcLabel: '소속사 ASOBISYSTEM 보도자료 (2026.07.26)', main: SEOUL_SET.songs, encore: SEOUL_SET.encore, premiere: [],
+    notes: SEOUL_SET.notes.slice(0, 1), more: { href: '/korea/#seoul-setlist', label: '한국 페이지에서 자세히' } },
+  { id: 'final', date: FINAL_SET.date, dateLabel: '2026.11.29', venue: FINAL_SET.venue, name: '첫 아레나 투어 FINAL 「CUTIE LAND」', short: '26.11 파이널',
+    src: FINAL_SET.src, srcLabel: '소속사 ASOBISYSTEM 보도자료 (2026.11.29)', main: finalSongs.filter((x) => !finalEncore.includes(x)), encore: finalEncore,
+    premiere: [], notes: [], more: { href: '#setlist', label: '파이널 무대 구성 자세히' } },
+]

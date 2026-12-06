@@ -76,6 +76,8 @@ def main():
         def yt(v):
             return get(f'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={v}')[0], v
         with concurrent.futures.ThreadPoolExecutor(12) as ex:
+            # data keys like 'bb-sakiyomi' (AlbumCharts) are 11 chars too — lowercase words joined by '-' are never a video id
+            ids = {v for v in ids if not re.fullmatch(r'[a-z]+(?:-[a-z]+)+', v)}
             res = list(ex.map(yt, sorted(ids)))
         print(f'{len(ids)} YouTube ids checked:', dict(collections.Counter(str(c) for c, _ in res)))
         problems += [f'youtube {c} {v}' for c, v in res if c != 200]

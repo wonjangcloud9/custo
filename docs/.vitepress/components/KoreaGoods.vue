@@ -8,7 +8,7 @@ import { useClock, BUILD_TIME } from '../theme/today'
 // Prices are the release's Japanese prices (tax included). It gives no won prices and no per-store arrival dates
 // ('順次販売予定'), so the page says so instead of guessing.
 const SRC = 'https://prtimes.jp/main/html/rd/p/000000958.000017258.html'
-const LINE = 'https://line.me/S/sticker/38016818' // the CUTIE STREET set, from the same release
+const LINE = 'https://store.line.me/stickershop/product/38016818' // the CUTIE STREET set, from the same release
 const KR_STORES = ['홍대 (KOREA main store)', '부산', '잠실 롯데', '수원', 'animate KOREA 온라인숍']
 const START = Date.parse('2026-12-01T00:00:00+09:00')
 const XMAS_END = Date.parse('2026-12-31T23:59:59+09:00')
