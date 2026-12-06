@@ -10,7 +10,8 @@ import { memberById } from '../data/members'
 // shows which songs came back show after show. Sources are the agency's press releases, and one OTOTOY report.
 const byTitle = Object.fromEntries(songs.map((x) => [x.title, x]))
 const pad = (n: number) => String(n).padStart(2, '0')
-const parts = (t: string) => t.split(/(「[^」]+」)/).filter(Boolean)
+// 「quoted titles」 and bare Japanese names (ぴあアリーナMM, 日本武道館) become their own spans so they get lang=ja
+const parts = (t: string) => t.split(/(「[^」]+」|[ぁ-ゖァ-ヺー一-龯々]+[A-Za-z]*)/).filter(Boolean)
 const short = (id: string) => memberById[id].ko.split(' ').pop()
 type Row = SetSong & { ko?: string }
 
@@ -106,7 +107,7 @@ const visible = computed(() => (showAll.value ? table : table.slice(0, 12)))
         <div v-if="show.video || show.notes.length" class="sa-side">
           <YtLite v-if="show.video" :key="show.video" :id="show.video" :title="show.videoTitle" />
           <ul class="sa-notes">
-            <li v-for="(n, i) in show.notes" :key="show.id + i"><template v-for="(x, j) in parts(n)" :key="j"><span v-if="x[0] === '「'" :lang="jaLang(x)">{{ x }}</span><template v-else>{{ x }}</template></template></li>
+            <li v-for="(n, i) in show.notes" :key="show.id + i"><template v-for="(x, j) in parts(n)" :key="j"><span v-if="jaLang(x)" lang="ja">{{ x }}</span><template v-else>{{ x }}</template></template></li>
           </ul>
         </div>
       </div>

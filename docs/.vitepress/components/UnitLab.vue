@@ -66,7 +66,7 @@ const clean = (t: string) => t.replace(/【CUTIE STREET[^】]*】/g, '').replace
         <p class="u-ko">{{ u.ko }} · {{ u.members.length }}인</p>
         <p class="u-names">{{ u.members.map((id) => memberById[id].ko.split(' ')[1]).join(' · ') }}</p>
         <div v-if="u.song" class="song">
-          <a v-if="songs.some((x) => x.title === u.song)" class="song-link" :href="withBase(`/discography/${songs.find((x) => x.title === u.song)!.id}`)"><Ico n="music" /> {{ u.song }} <small>곡 이야기 →</small></a>
+          <a v-if="songs.some((x) => x.title === u.song)" class="song-link" :href="withBase(`/discography/${songs.find((x) => x.title === u.song)!.id}`)"><Ico n="music" /> <span lang="ja">{{ u.song }}</span> <small>곡 이야기 →</small></a>
           <span v-else><Ico n="music" /> <span :lang="jaLang(u.song)">{{ u.song }}</span></span>
           <a v-if="u.mv" :href="`https://www.youtube.com/watch?v=${u.mv}`" target="_blank" rel="noopener" class="mv">▶ MV</a>
         </div>
