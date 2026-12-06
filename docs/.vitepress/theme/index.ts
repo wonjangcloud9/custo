@@ -38,6 +38,7 @@ const lazy = {
   KoreaHub: () => import('../components/KoreaHub.vue'),
   TourStamps: () => import('../components/TourStamps.vue'),
   TourSetlist: () => import('../components/TourSetlist.vue'),
+  FirstOneman: () => import('../components/FirstOneman.vue'),
   TourFinalGuide: () => import('../components/TourFinalGuide.vue'),
   AboutHub: () => import('../components/AboutHub.vue'),
   StagesHub: () => import('../components/StagesHub.vue'),

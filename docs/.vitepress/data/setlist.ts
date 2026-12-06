@@ -78,6 +78,30 @@ export const finalSongs = FINAL_SET.blocks.flatMap((b) => b.songs)
 /** Positions of a song in the final's set list (two for the songs repeated in the encore). */
 export const finalSlots = (title: string) => finalSongs.filter((x) => x.title === title).map((x) => x.n)
 
+// The first one-man, 『CUTIE STREET 1stワンマンライブ -CROSS STREET-』 Tokyo, 2025-02-02, 豊洲PIT (#299).
+// Source: ASOBISYSTEM's press release 000000451.000017258 (2025-02-03 09:00), section '＜SET LIST＞' — M01–M12, read 2026-12-06.
+// The release calls チョットヒトサジ, ちきゅーめいくあっぷ計画 and ハルフレーク '新曲' (premiered that day), and says the main set ended
+// with かわいいだけじゃだめですか？ (M10), so M11–M12 are the encore. The surprise before M12 (1st anniversary at ぴあアリーナMM,
+// 2025-10-12/13) and the other notes are paraphrased in `notes`. The official full-song live video is E_WBxfXU1BA (15:31).
+export const TOYOSU_SET = {
+  date: '2025-02-02',
+  venue: '豊洲PIT',
+  src: 'https://prtimes.jp/main/html/rd/p/000000451.000017258.html',
+  video: 'E_WBxfXU1BA',
+  premiere: ['チョットヒトサジ', 'ちきゅーめいくあっぷ計画', 'ハルフレーク'],
+  songs: [
+    s(1, 'ハロハロミライ'), s(2, 'ラブトレ'), s(3, '解'), s(4, 'daylight'), s(5, 'チョットヒトサジ'),
+    s(6, 'ちきゅーめいくあっぷ計画'), s(7, 'ひたむきシンデレラ！'), s(8, 'ハルフレーク'), s(9, 'ハッピー世界！'),
+    s(10, 'かわいいだけじゃだめですか？'),
+  ],
+  encore: [s(11, 'ちきゅーめいくあっぷ計画', { again: true }), s(12, 'かわいいだけじゃだめですか？', { again: true })],
+  notes: [
+    '데뷔 반년 만의 첫 단독. 티켓은 일반 판매 직후 매진됐고, 눈 예보가 나올 만큼 추운 날이었어요.',
+    '새 의상으로 「ハロハロミライ」「ラブトレ」를 이어 부르며 시작했고, 이날 신곡을 세 곡이나 처음 공개했어요.',
+    '앙코르 마지막 곡 직전, 화면에 영상이 흐르며 데뷔 1주년 ぴあアリーナMM 공연(2025.10.12–13)이 깜짝 발표됐어요. 여덟 명 모두 눈물을 참지 못했대요.',
+  ],
+}
+
 // Seoul encore one-man, 2026-07-26 (DAY2 of 'CUTIE STREET Live in Korea 2026 SUMMER', 7/25–26, 世宗大学 大洋ホール, about 4,000 over two days).
 // Source: ASOBISYSTEM's press release 000000838.000017258 (2026-07-26 21:02), section '【SET LIST】' — Overture + 19 lines, read 2026-12-02.
 // Korean-version songs keep the Korean title as printed (`ko`) and point at the original song (`title`) for the song page.
