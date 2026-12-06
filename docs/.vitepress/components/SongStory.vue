@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { songById } from '../data/songs'
-import { finalSlots } from '../data/setlist'
+import { archiveSlots, SET_ARCHIVE } from '../data/setlist'
 import { melonTitle, cutieLand } from '../data/discography'
 import SongList from './SongList.vue'
 
@@ -10,8 +10,10 @@ const props = defineProps<{ id: string }>()
 const s = computed(() => songById[props.id])
 const vi = ref(0)
 const vid = computed(() => s.value.videos[vi.value])
-// where the song sat in the arena tour final's set list (11/29, the agency's press release) — two places for the encore repeats
-const slots = computed(() => (s.value ? finalSlots(s.value.title) : []))
+// where the song came in each show of the set-list archive (#309: 豊洲PIT 2025.2 → Aichi final 2026.11) — two numbers for a repeat
+const slots = computed(() => (s.value ? archiveSlots(s.value.title) : []))
+const sung = computed(() => slots.value.filter((x) => x.at.length).length)
+const pad = (n: number) => String(n).padStart(2, '0')
 // the album track's English title on Melon (#304), shown as one more fact row
 const melon = computed(() => (s.value ? melonTitle(s.value.title) : undefined))
 </script>
@@ -31,7 +33,14 @@ const melon = computed(() => (s.value ? melonTitle(s.value.title) : undefined))
         <p class="read">{{ s.read }} · <b>{{ s.meaning }}</b></p>
         <p class="tagline">{{ s.tagline }}</p>
         <ul class="badges"><li v-for="b in s.badges" :key="b">{{ b }}</li></ul>
-        <p v-if="slots.length" class="setlink"><a :href="withBase('/cutie-land/#setlist')"><Ico n="music" duo size="15" /> 아레나 투어 파이널(11/29) 세트리스트 {{ slots.map((n) => `${n}번째`).join(' · ') }} 곡 →</a></p>
+        <div v-if="sung" class="setlink">
+          <a :href="withBase('/cutie-land/#setlist-archive')"><Ico n="music" duo size="15" /> 공식 세트리스트 {{ SET_ARCHIVE.length }}개 공연 중 {{ sung }}번 →</a>
+          <ul class="att" aria-label="공연별 곡 순서">
+            <li v-for="x in slots" :key="x.id" :class="{ on: x.at.length }" :title="x.label">
+              <small>{{ x.short }}</small><b>{{ x.at.length ? x.at.map(pad).join('·') : '—' }}</b><span v-if="!x.at.length" class="sr">안 부름</span>
+            </li>
+          </ul>
+        </div>
         <dl class="facts">
           <div v-for="f in s.facts" :key="f.k"><dt>{{ f.k }}</dt><dd :lang="/[ぁ-んァ-ン一-龯]/.test(f.v) ? 'ja' : undefined">{{ f.v }}</dd></div>
           <div v-if="melon"><dt>멜론 표기</dt><dd><span lang="en">{{ melon }}</span> · <a :href="cutieLand.melon.url" target="_blank" rel="noopener">앨범 「CUTIE LAND」 ↗</a></dd></div>
@@ -93,6 +102,13 @@ const melon = computed(() => (s.value ? melonTitle(s.value.title) : undefined))
 .setlink { margin: 10px 0 0 !important; }
 .setlink a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13px; font-weight: 800; color: #a33366 !important; text-decoration: none !important; }
 .setlink a:hover { text-decoration: underline !important; }
+.att { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 380px; gap: 4px; list-style: none; padding: 0 !important; margin: 4px 0 0 !important; }
+.att li { margin: 0 !important; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: 3px 4px; border-radius: 10px; background: rgba(255, 255, 255, 0.6); border: 1px dashed #e3bfd0; }
+.att li.on { background: #fde3ee; border: 1px solid #f0b5cd; }
+.att small { font-size: 10px; line-height: 1.25; color: #6d5570; word-break: keep-all; }
+.att b { font: 800 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: #8f1f4f; }
+.att li:not(.on) b { color: #8a7590; font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .facts { margin: 16px 0 0 !important; display: grid; gap: 0; border-top: 1.5px solid #f1dce7; }
 .facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1.5px solid #f6e8ef; }
 .facts dt { font-size: 12.5px; font-weight: 800; color: #a33366; }

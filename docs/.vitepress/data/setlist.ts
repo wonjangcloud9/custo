@@ -203,3 +203,7 @@ export const SET_ARCHIVE: ArchiveShow[] = [
     src: FINAL_SET.src, srcLabel: '소속사 ASOBISYSTEM 보도자료 (2026.11.29)', main: finalSongs.filter((x) => !finalEncore.includes(x)), encore: finalEncore,
     premiere: [], notes: [], more: { href: '#setlist', label: '파이널 무대 구성 자세히' } },
 ]
+
+/** Where a song came in each archived show (empty = not sung there) — the 'set-list attendance' strip on song pages. */
+export const archiveSlots = (title: string) =>
+  SET_ARCHIVE.map((s) => ({ id: s.id, short: s.short, label: `${s.dateLabel} ${s.venue}`, at: [...s.main, ...s.encore].filter((x) => x.title === title).map((x) => x.n) }))

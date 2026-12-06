@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 import { jaLang } from '../theme/lang'
-import { SEOUL_SET, finalSlots, type SeoulSong } from '../data/setlist'
+import { SEOUL_SET, SET_ARCHIVE, finalSlots, type SeoulSong } from '../data/setlist'
 import { songs } from '../data/songs'
 import { memberById } from '../data/members'
 
@@ -19,6 +19,12 @@ const all = [...main, ...encore]
 const koCount = all.filter((x) => x.ko).length
 const unitCount = all.filter((x) => x.unit).length
 const finalCount = new Set(all.filter((x) => x.inFinal).map((x) => x.title)).size
+// KINTEX homework: songs sung at nearly every show in the set-list archive (#309) — a hint from past shows, not a prediction
+const staples = (() => {
+  const n = new Map<string, number>()
+  for (const s of SET_ARCHIVE) for (const t of new Set([...s.main, ...s.encore].map((x) => x.title))) n.set(t, (n.get(t) || 0) + 1)
+  return [...n].filter(([, c]) => c >= SET_ARCHIVE.length - 1).sort((a, b) => b[1] - a[1]).map(([title, c]) => ({ title, c, page: byTitle[title]?.id }))
+})()
 const groups = [
   { id: 'main', name: '본편', rows: main },
   { id: 'encore', name: '앙코르', rows: encore },
@@ -60,6 +66,17 @@ const groups = [
       </section>
     </div>
 
+    <div class="ks-hw" aria-labelledby="ks-hw-h">
+      <h3 id="ks-hw-h">킨텍스 예습 힌트: 거의 매번 부른 곡 {{ staples.length }}곡</h3>
+      <p>2025년 첫 단독부터 11/29 파이널까지, 세트리스트가 공개된 {{ SET_ARCHIVE.length }}개 공연 중 {{ SET_ARCHIVE.length - 1 }}번 이상 부른 곡이에요. 지난 공연 기록일 뿐, 킨텍스 곡 예상은 아니에요.</p>
+      <ul>
+        <li v-for="x in staples" :key="x.title">
+          <component :is="x.page ? 'a' : 'span'" :href="x.page ? withBase('/discography/' + x.page) : undefined"><b :lang="jaLang(x.title)">{{ x.title }}</b><small>{{ x.c }}/{{ SET_ARCHIVE.length }}</small></component>
+        </li>
+      </ul>
+      <a class="ks-hw-more" :href="withBase('/cutie-land/#setlist-archive')">5개 공연 세트리스트·곡별 출석부 보기 →</a>
+    </div>
+
     <ul class="ks-notes">
       <li v-for="(n, i) in SEOUL_SET.notes" :key="i"><template v-for="(x, j) in parts(n)" :key="j"><span v-if="x[0] === '「'" :lang="jaLang(x)">{{ x }}</span><template v-else>{{ x }}</template></template></li>
     </ul>
@@ -97,4 +114,13 @@ a.row:hover, a.row:focus-visible { background: #fdeef4; }
 .ks-notes li { margin: 0.25rem 0; }
 .ks-src { margin: 0.4rem 0 0; font-size: 0.8rem; color: #6d5570; }
 .ks-src a { color: #a3245a; }
+.ks-hw { margin: 1.2rem 0 0.4rem; padding: 0.9rem 1rem; border-radius: 16px; background: #f4f0fb; border: 1px solid #e2d6f3; }
+.ks-hw h3 { margin: 0 0 0.3rem !important; font-size: 0.98rem; color: #3f2a78; }
+.ks-hw p { margin: 0 0 0.6rem; font-size: 0.85rem; color: #4d3f66; }
+.ks-hw ul { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0; }
+.ks-hw li { margin: 0; }
+.ks-hw li > * { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0.3rem 0.7rem; border-radius: 999px; background: #fff; border: 1px solid #d9cbef; color: #2f2350; text-decoration: none; font-size: 0.85rem; }
+.ks-hw li a:hover, .ks-hw li a:focus-visible { border-color: #8a63d2; background: #faf7ff; }
+.ks-hw small { font: 700 0.72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #5b3fa0; }
+.ks-hw-more { display: inline-block; margin-top: 0.6rem; font-size: 0.84rem; font-weight: 700; color: #5b3fa0; }
 </style>
