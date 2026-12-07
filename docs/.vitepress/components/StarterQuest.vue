@@ -111,7 +111,7 @@ onMounted(() => {
           <a :href="withBase('/videos/')"><Ico n="film" duo /> 영상 아카이브</a>
           <a :href="withBase('/cutie-land/')"><Ico n="disc" duo /> CUTIE LAND</a>
           <a :href="withBase('/units/')"><Ico n="hearts" duo /> 유닛 &amp; 케미</a>
-          <a :href="withBase('/live-guide/')"><Ico n="penlight" duo /> 펜라이트 가이드</a>
+          <a :href="withBase('/live-guide/')"><Ico n="penlight" duo /> 라이브 가이드</a>
           <a :href="withBase('/korea/')"><b class="cc">KR</b> 큐스트 in KOREA</a>
           <a :href="withBase('/news/')"><Ico n="news" duo /> 공식 소식</a>
           <a :href="withBase('/mv-quiz/')"><Ico n="target" duo /> MV 장면 퀴즈</a>

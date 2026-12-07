@@ -3,13 +3,17 @@ import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { songById } from '../data/songs'
 import { archiveSlots, SET_ARCHIVE } from '../data/setlist'
+import { cheerFor } from '../data/cheer'
 import { melonTitle, cutieLand } from '../data/discography'
 import SongList from './SongList.vue'
 
 const props = defineProps<{ id: string }>()
 const s = computed(() => songById[props.id])
 const vi = ref(0)
-const vid = computed(() => s.value.videos[vi.value])
+// the song's own videos, then the official cheer / introduction video that covers it (#317)
+const cheer = computed(() => (s.value ? cheerFor(s.value.title) : []))
+const vids = computed<{ id: string; label: string; start?: number }[]>(() => [...s.value.videos, ...cheer.value])
+const vid = computed(() => vids.value[vi.value])
 // where the song came in each show of the set-list archive (#309: 豊洲PIT 2025.2 → Aichi final 2026.11) — two numbers for a repeat
 const slots = computed(() => (s.value ? archiveSlots(s.value.title) : []))
 const sung = computed(() => slots.value.filter((x) => x.at.length).length)
@@ -52,9 +56,10 @@ const melon = computed(() => (s.value ? melonTitle(s.value.title) : undefined))
     <section class="watch" aria-labelledby="w-h">
       <h2 id="w-h">영상으로 보기</h2>
       <div class="tabs" role="tablist" aria-label="영상 선택">
-        <button v-for="(v, i) in s.videos" :key="v.id" type="button" role="tab" :aria-selected="i === vi" @click="vi = i">{{ v.label }}</button>
+        <button v-for="(v, i) in vids" :key="v.id" type="button" role="tab" :aria-selected="i === vi" @click="vi = i">{{ v.label }}</button>
       </div>
-      <div class="player"><YtLite :key="vid.id" :id="vid.id" :title="`${s.title} — ${vid.label}`" /></div>
+      <div class="player"><YtLite :key="vid.id" :id="vid.id" :start="vid.start" :title="`${s.title} — ${vid.label}`" /></div>
+      <p v-if="cheer.length" class="cheer"><Ico n="megaphone" duo size="15" /> 라이브에 가나요? <button type="button" @click="vi = s.videos.length">{{ cheer[0].label }} 보기</button> <a :href="withBase('/live-guide/#cheer')">응원 영상 모두 보기 →</a></p>
     </section>
 
     <!-- STORY + QUIZ -->
@@ -133,4 +138,7 @@ h2 { margin: 26px 0 12px !important; padding: 0 !important; border: 0 !important
   .two { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .cover, .cv-disc { animation: none; } .tabs button { transition: none; } }
+.cheer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 0 !important; font-size: 14px; color: #4d3a55; }
+.cheer button { min-height: 32px; padding: 4px 13px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff; background: #6d3fb0; }
+.cheer a { font-weight: 700; color: #5b2a86 !important; }
 </style>

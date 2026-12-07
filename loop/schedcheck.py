@@ -15,14 +15,20 @@ Press releases: ASOBISYSTEM publishes on PR TIMES (company 17258) and not everyt
 000000958 (2026-11-20: illustration goods at animate, Korean stores included, from 12/1) went unseen for ten days, and
 000000966 carried the arena tour final's set list. The keyword page lists the newest few releases without scripts. A release
 is known once its number appears in the site's data or components, or in loop/press-seen.txt (read, nothing to add).
+
+NHK (since 2026-12-08): NHK WORLD PREMIUM publishes its programme schedule about a week ahead. An episode whose title names the
+group or 紅白 is printed until its number is in events.ts (`nhkwp`) or press-seen.txt (as `nhk 123456`) — 12/12 Venue101 紅白SPECIAL
+was never on the group's own schedule. This is also how the 12/31 紅白 listing for Korea shows up: add `nhkwp` to that event.
 """
-import datetime, html, pathlib, re, sys, urllib.request
+import datetime, html, json, pathlib, re, sys, urllib.request
 
 O = 'https://cutiestreet.asobisystem.com'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = [ROOT / 'docs/.vitepress/data/events.ts', ROOT / 'docs/.vitepress/data/news.ts', ROOT / 'docs/.vitepress/components/AlbumGuide.vue']
 SKIP = {'45377'}  # site-wide banner link, not an item
 PRESS = 'https://prtimes.jp/topics/keywords/CUTIE%20STREET'
+NHK = 'https://nhkworldpremium.com/backend/api/v1/front/episodes?lang=ja'
+NHK_WORDS = re.compile(r'紅白|キュースト|きゅーすと|CUTIE ?STREET', re.I)
 PRESS_SEEN = ROOT / 'loop/press-seen.txt'
 
 
@@ -67,6 +73,7 @@ def main() -> int:
             new.append(i)
             print(f'  NEW {kind}/detail/{i}  {d.group(0) if d else "?"}  {title.group(1).strip() if title else ""}')
     new += press('--forget' in sys.argv and sys.argv[sys.argv.index('--forget') + 1])
+    new += nhk('--forget' in sys.argv and sys.argv[sys.argv.index('--forget') + 1])
     return 1 if new else 0
 
 
@@ -96,6 +103,28 @@ def press(forget) -> list:
         except Exception:
             pass
         print(f'  NEW press {i}  {when}  {found[i][:90]}  https://prtimes.jp/main/html/rd/p/{i}.000017258.html')
+    return miss
+
+
+
+def nhk(forget) -> list:
+    """Episodes on NHK WORLD PREMIUM's schedule that name the group or 紅白 and aren't linked from events.ts yet."""
+    known = DATA[0].read_text() + (PRESS_SEEN.read_text() if PRESS_SEEN.exists() else '')
+    if forget:
+        known = known.replace(forget, '')
+    try:
+        item = json.loads(get(NHK))['item']
+    except Exception as e:
+        print(f'nhk: fetch failed ({e})'); return []
+    hits = {}
+    for x in item['episodes']:
+        t = f"{x.get('programTitle') or ''} {x.get('episodeTitle') or ''}".strip()
+        if x.get('episodeId') and NHK_WORDS.search(t):
+            hits.setdefault(str(x['episodeId']), (t, []))[1].append(x['schedule'][5:16])
+    miss = [i for i in hits if i not in known]
+    print(f"nhk: {item['startDate']}~{item['endDate']}, {len(hits)} episodes, {len(miss)} new")
+    for i in miss:
+        print(f'  NEW nhk {i}  {" / ".join(hits[i][1])}  {hits[i][0][:80]}  https://nhkworldpremium.com/ja/episode/{i}')
     return miss
 
 

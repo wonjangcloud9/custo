@@ -4,6 +4,7 @@ import { withBase } from 'vitepress'
 import { members } from '../data/members'
 import { milestones } from '../data/journey'
 import ShareButton from './ShareButton.vue'
+import WatchInKorea from './WatchInKorea.vue'
 
 // Verified: モデルプレス https://mdpr.jp/music/detail/4875525 (edition, time, channels, quote)
 const START = new Date('2026-12-31T19:20:00+09:00').getTime()
@@ -63,6 +64,7 @@ const xIntent = computed(() => `https://x.com/intent/post?text=${encodeURICompon
         <dl>
           <dt>일시</dt><dd>2026년 12월 31일(목) 19:20 – 23:45 (JST)</dd>
           <dt>채널</dt><dd>NHK 総合 · BSP4K · BS8K · NHK AM(라디오) 생방송</dd>
+          <dt>한국에서</dt><dd>시차 없음 · 한국 TV 편성은 확인 전 · <a class="src-a" href="#watch-korea">TV로 보는 법 ↓</a></dd>
           <dt>歌唱曲</dt><dd>공식 발표 대기 중 — 발표되면 업데이트할게요</dd>
           <dt>함께</dt><dd>같은 소속사 <span lang="ja">きゃりーぱみゅぱみゅ</span> · FRUITS ZIPPER도 출장 <a class="src-a" href="https://www.oricon.co.jp/news/2492591/full/" target="_blank" rel="noopener">(ORICON)</a></dd>
         </dl>
@@ -75,6 +77,8 @@ const xIntent = computed(() => `https://x.com/intent/post?text=${encodeURICompon
         <figcaption>— 増田彩乃 (마스다 아야노), 출장 결정 회견</figcaption>
       </figure>
     </div>
+
+    <WatchInKorea kohaku />
 
     <div class="box road">
       <h3><Ico class="h3-ico" n="mountain" duo /> 紅白까지의 길</h3>

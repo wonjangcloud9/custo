@@ -4,7 +4,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { BUILD_TIME } from '../theme/today'
 import { withBase } from 'vitepress'
 import { news, tagMeta } from '../data/news'
-import { events, catMeta, startMs, isOnNow, nowWord } from '../data/events'
+import { events, catMeta, startMs, endMs, isOnNow, nowWord } from '../data/events'
 import { goingKey, loadGoing } from '../data/going'
 import { members, ageOn, daysToBirthday } from '../data/members'
 import BirthdayCard from './BirthdayCard.vue'
@@ -84,6 +84,15 @@ const nowEv = computed(() => {
   const t = nowMs.value
   if (!t) return null
   return events.filter((e) => isOnNow(e, t)).sort((a, b) => startMs(a) - startMs(b))[0] ?? null
+})
+// a quiet day left the right column empty next to the day's cards (12/7): top the list up to five rows with what comes
+// after the 'next' bar. Three or more items of the day's own → nothing is added.
+const listCount = computed(() => { const x = data.value; return x ? x.events.length + x.news.length + x.eve.length + x.opening.length + x.closing.length : 0 })
+const soon = computed(() => {
+  if (!data.value || listCount.value >= 3) return []
+  const t = nowMs.value, today = jstDay(t)
+  return [...events].filter((e) => e !== nextEv.value && e.date !== day.value && e.date >= today && startMs(e) > t).sort((a, b) => startMs(a) - startMs(b)).slice(0, 5 - listCount.value)
+    .map((e) => ({ e, md: `${+e.date.slice(5, 7)}/${+e.date.slice(8)}`, wd: WD[new Date(`${e.date}T12:00:00+09:00`).getUTCDay()], d: Math.round((Date.parse(`${e.date}T00:00:00+09:00`) - Date.parse(`${today}T00:00:00+09:00`)) / 864e5) }))
 })
 const nowWhen = computed(() => (nowEv.value ? (nowEv.value.end ? `~${nowEv.value.end}까지` : `${nowEv.value.time} 시작 · 진행 중`) : ''))
 // your next marked event (from the schedule's '갈 거예요'); shown only when it isn't already the 'next' bar
@@ -236,6 +245,10 @@ function pickDay(now: number) {
             <a :href="e.url" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><Ico :n="catMeta[e.cat].ico" duo size="16" /></span>
               <span><b lang="ja">{{ e.ja }}</b><small><JaText :t="e.ko" />{{ e.time ? ` · ${e.time}` : '' }}<template v-if="e.venue"> · <JaText :t="e.venue" /></template></small><MemberCoins v-if="e.with" :ids="e.with" class="td-coins" /></span><i class="pill">일정</i></a>
           </li>
+          <li v-if="isToday && data.events.some((e) => e.nhkwp && endMs(e) > nowMs)">
+            <a :href="withBase('/year-end/#watch-korea')" class="kr"><span class="ic" aria-hidden="true"><Ico n="tv" duo size="16" /></span>
+              <span><b>한국에서도 같은 시각에 TV로 볼 수 있어요</b><small>NHK 월드 프리미엄 채널 · 통신사별로 보는 법</small></span><i class="pill">보는 법</i></a>
+          </li>
           <li v-for="n in data.news" :key="n.url">
             <a :href="n.url" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><Ico :n="tagMeta[n.tag].ico" duo size="16" /></span>
               <span><b>{{ n.ko }}</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">공식 소식</i></a>
@@ -252,7 +265,12 @@ function pickDay(now: number) {
             <a :href="n.url" target="_blank" rel="noopener" class="closing"><span class="ic" aria-hidden="true"><Ico n="clock" duo size="16" /></span>
               <span><b>{{ n.dl }} · {{ n.deadline!.slice(11) }} 마감</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? '마감' : closed(n) ? '마감됨' : '오늘 마감' }}</i></a>
           </li>
-          <li v-if="!data.events.length && !data.news.length && !data.closing.length && !data.opening.length && !data.eve.length" class="empty">오늘은 공식 일정·소식이 아직 없어요. 아래 카운트다운에서 다음 일정을 확인하세요 <Ico n="sparkle" duo size="14" /></li>
+          <li v-if="!listCount && !soon.length" class="empty">오늘은 공식 일정·소식이 아직 없어요. 아래 카운트다운에서 다음 일정을 확인하세요 <Ico n="sparkle" duo size="14" /></li>
+          <li v-if="soon.length" class="soon-h"><Ico n="calendar" duo size="14" /> {{ listCount ? '그다음 일정' : '새 공지는 없어요 · 그다음 일정' }}</li>
+          <li v-for="x in soon" :key="'soon-' + x.e.date + x.e.ja" class="soon">
+            <a :href="withBase(`/schedule/#d-${x.e.date}`)"><span class="sd"><b>{{ x.md }}</b><small>{{ x.wd }} · {{ x.d === 0 ? '오늘' : `D-${x.d}` }}</small></span>
+              <span><b lang="ja">{{ x.e.short ?? x.e.ja }}</b><small>{{ x.e.time ? `${x.e.time} · ` : '' }}<JaText :t="x.e.ko" /></small></span><span class="cat" aria-hidden="true"><Ico :n="catMeta[x.e.cat].ico" duo size="16" /></span></a>
+          </li>
         </ul>
       </div>
       <nav v-if="week.length" class="wk7" aria-label="이번 주 일정">
@@ -332,10 +350,17 @@ function pickDay(now: number) {
 .td-list b { font-size: 14.5px; line-height: 1.35; }
 .td-list small { font-size: 12px; color: #5a4060; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .td-list a.eve .ic { color: var(--mc); background: color-mix(in srgb, var(--mc) 14%, white); --ico-fill: color-mix(in srgb, var(--mc) 30%, white); }
+.td-list a.kr .ic { color: #fff; background: #17714f; --ico-fill: rgba(255, 255, 255, 0.3); }
 .td-list a.closing .ic { color: #fff; background: #c2185b; --ico-fill: rgba(255, 255, 255, 0.3); }
 .td-list a.opening .ic { color: #fff; background: #7a3fb5; --ico-fill: rgba(255, 255, 255, 0.3); }
 .pill { flex: none; font-style: normal; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; color: #8a2350; background: #fde3ee; }
 .bd a { background: color-mix(in srgb, var(--mc) 16%, white); }
+.td-list .soon-h { display: flex; align-items: center; gap: 6px; margin-top: 4px !important; font-size: 13px; font-weight: 800; color: #6a4f70; }
+.soon .sd { flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; padding: 5px 0; border-radius: 12px; background: #fff; }
+.soon .sd b { font-family: 'Zen Maru Gothic', sans-serif; font-size: 16px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.soon .sd small { font-size: 11px; font-weight: 700; color: #8a2a55; }
+.soon .cat { flex: none; color: #c92f69; --ico-fill: #ffd3e4; }
+@media (max-width: 860px) { .soon:nth-last-child(-n + 2):not(:nth-child(-n + 4)) { display: none; } } /* one column: the week strip follows right below */
 .empty { padding: 14px; border-radius: 18px; background: #fdf6fa; font-size: 13.5px; color: #5a4060; }
 .td-next { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0 14px; padding: 10px 14px; border-radius: 16px; background: #2f1a35; color: #fff !important; text-decoration: none !important; font-size: 14px; transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1); }
 .td-next:hover { transform: translateY(-2px); }

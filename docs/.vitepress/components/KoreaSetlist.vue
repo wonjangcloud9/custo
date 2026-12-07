@@ -75,6 +75,7 @@ const groups = [
         </li>
       </ul>
       <a class="ks-hw-more" :href="withBase('/cutie-land/#setlist-archive')">5개 공연 세트리스트·곡별 출석부 보기 →</a>
+      <a class="ks-hw-more cheer" href="#cheer">멤버가 알려주는 응원 영상으로 예습하기 ↓</a>
     </div>
 
     <ul class="ks-notes">
@@ -122,5 +123,7 @@ a.row:hover, a.row:focus-visible { background: #fdeef4; }
 .ks-hw li > * { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0.3rem 0.7rem; border-radius: 999px; background: #fff; border: 1px solid #d9cbef; color: #2f2350; text-decoration: none; font-size: 0.85rem; }
 .ks-hw li a:hover, .ks-hw li a:focus-visible { border-color: #8a63d2; background: #faf7ff; }
 .ks-hw small { font: 700 0.72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #5b3fa0; }
+.ks-hw-more.cheer { margin-left: 1rem; }
+@media (max-width: 640px) { .ks-hw-more.cheer { display: block; margin-left: 0; } }
 .ks-hw-more { display: inline-block; margin-top: 0.6rem; font-size: 0.84rem; font-weight: 700; color: #5b3fa0; }
 </style>

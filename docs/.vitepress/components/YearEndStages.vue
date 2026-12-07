@@ -3,19 +3,21 @@ import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import { events, startMs, endMs, isOnNow, byDayTime, googleCalUrl, type CsEvent } from '../data/events'
 import { useClock, BUILD_TIME } from '../theme/today'
+import WatchInKorea from './WatchInKorea.vue'
 
 // December 2026 'year-end stages' (#283): the TV specials and the big shows, straight from events.ts (official
 // schedule + broadcaster pages), so a new booking or an announced song shows up here with the next today update.
 // Verified 11/29: FNS歌謡祭 2026 lineup (5th round, 11/24) does not include CUTIE STREET — not listed.
 const Y = '2026-12'
-const SPECIAL = /SUPERLIVE|うたコン|レコード大賞|紅白|FNS|CDTV|ベストアーティスト|音楽祭/
+const SPECIAL = /SUPERLIVE|うたコン|Venue101|レコード大賞|紅白|FNS|CDTV|ベストアーティスト|音楽祭/
 const list = events.filter((e) => e.date.startsWith(Y) && ((e.cat === 'tv' && SPECIAL.test(e.ja)) || e.cat === 'live')).sort(byDayTime)
 const tv = list.filter((e) => e.cat === 'tv')
 const lives = list.filter((e) => e.cat === 'live')
 
 // extra context per show (each line has its source in the comment)
 const NOTES: Record<string, { t: string; src: string }[]> = {
-  '2026-12-08': [{ t: '이번 회 테마가 홍백 스페셜 · 첫 출장이 정해진 홍백 기자회견의 뒷이야기를 돌아봐요', src: 'https://cutiestreet.asobisystem.com/news/detail/98199' }],
+  '2026-12-08': [{ t: '이번 회 테마가 홍백 스페셜 · 첫 출장이 정해진 홍백 기자회견의 뒷이야기를 돌아봐요', src: 'https://cutiestreet.asobisystem.com/news/detail/98199' }, { t: '스튜디오에도 나와요 · 방송 중 홍백 관련 새 발표가 예고됐어요', src: 'https://www.thefirsttimes.jp/news/0000932999/' }],
+  '2026-12-12': [{ t: '홍백 출장 발표 회견의 뒷모습 영상에 나와요 (Ayumu Imazu · Aぇ! group · マカロニえんぴつ도 함께)', src: 'https://x.com/nhk_venue101/status/2129222511242215861' }],
   '2026-12-14': [{ t: 'TEAM KAWAII LAB.으로 출연 · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 무대에 서요', src: 'https://cutiestreet.asobisystem.com/news/detail/98170' }],
   '2026-12-25': [{ t: '작년에 이어 SUPERLIVE 출연 · KAWAII LAB. 5개 그룹이 함께 나와요', src: 'https://cutiestreet.asobisystem.com/news/detail/97775' }],
   '2026-12-30': [{ t: '특별국제음악상 수상 (CORTIS · Number_i와 함께, 11/21 발표). 무대 출연은 아직 공지 전', src: 'https://www.oricon.co.jp/news/2494363/full/' }],
@@ -51,8 +53,9 @@ const nextUp = computed(() => list.find((e) => endMs(e) > now.value) ?? null)
         <div class="ye-body">
           <p class="ye-ch" lang="ja">{{ channel(e) }}</p>
           <h3 lang="ja">{{ title(e) }}</h3>
-          <p class="ye-song"><Ico n="music" duo size="14" /> <template v-if="e.song">가창곡 · <b lang="ja">{{ e.song }}</b></template><template v-else>가창곡 아직 미발표 · 발표되면 바로 반영해요</template></p>
-          <ul v-if="NOTES[e.date]" class="ye-notes"><li v-for="n in NOTES[e.date]" :key="n.t">{{ n.t }} <a :href="n.src" target="_blank" rel="noopener">출처 ↗</a></li></ul>
+          <p class="ye-song"><Ico n="music" duo size="14" /> <template v-if="e.vtr">VTR 출연이에요 · 노래 무대는 없어요</template><template v-else-if="e.song">가창곡 · <b lang="ja">{{ e.song }}</b></template><template v-else>가창곡 아직 미발표 · 발표되면 바로 반영해요</template></p>
+          <p v-if="e.nhkwp && state(e).k !== 'done'" class="ye-kr"><a href="#watch-korea"><Ico n="tv" duo size="14" /> 한국에서도 같은 시각에 볼 수 있어요 →</a></p>
+          <ul v-if="NOTES[e.date]" class="ye-notes"><li v-for="n in NOTES[e.date]" :key="n.t"><JaText :t="n.t" /> <a :href="n.src" target="_blank" rel="noopener">출처 ↗</a></li></ul>
           <p class="ye-acts">
             <a :href="e.url" target="_blank" rel="noopener">공식 정보 ↗</a>
             <a v-if="state(e).k !== 'done'" :href="googleCalUrl(e)" target="_blank" rel="noopener"><Ico n="calendar" duo size="13" /> 구글 캘린더에 추가</a>
@@ -62,6 +65,8 @@ const nextUp = computed(() => list.find((e) => endMs(e) > now.value) ?? null)
         </div>
       </li>
     </ol>
+
+    <WatchInKorea />
 
     <h2 id="live">연말 라이브 <small>{{ lives.length }}개</small></h2>
     <ol class="ye-list compact">
@@ -102,6 +107,8 @@ const nextUp = computed(() => list.find((e) => endMs(e) > now.value) ?? null)
 .ye-notes { margin: 6px 0 0 !important; padding-left: 18px !important; font-size: 13.5px; color: #4a3050; }
 .ye-notes li { margin: 2px 0 !important; }
 .ye-notes a, .ye-acts a, .ye-foot a { color: #a33366 !important; font-weight: 700; }
+.ye-kr { margin-top: 6px !important; font-size: 13px; }
+.ye-kr a { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 3px 12px; border-radius: 999px; font-weight: 800; color: #17553d !important; background: #e4f6ee; text-decoration: none; }
 .ye-ko { font-size: 13.5px; color: #5a4060; }
 .ye-acts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px !important; font-size: 13px; }
 .ye-acts a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; }

@@ -58,6 +58,7 @@ const lazy = {
   Wrapped2026: () => import('../components/Wrapped2026.vue'),
   AlbumCharts: () => import('../components/AlbumCharts.vue'),
   AlbumStores: () => import('../components/AlbumStores.vue'),
+  CheerGuide: () => import('../components/CheerGuide.vue'),
   AsiaTour: () => import('../components/AsiaTour.vue'),
 }
 

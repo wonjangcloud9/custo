@@ -6,10 +6,16 @@ import { songs } from './data/songs'
 import { events, toIcs, endMs, startMs } from './data/events'
 import { cutieLand, officialUrl, releases } from './data/discography'
 import { ASIA_TOUR, STOPS } from './data/asiaTour'
+import { cheerFor } from './data/cheer'
 
 // Hosting: Vercel, at the domain root (moved from GitHub Pages' /custo/ on 2026-11-22 — gh-pages-redirect/ forwards
 // old links). The public address is set here (SITE_HOST in the Vercel project overrides it); the project's first
 // address custo-xi.vercel.app redirects to it (vercel.json, which also holds clean URLs and caching).
+// when each page's text last changed (loop/lastmod.mjs, run after a build) → <lastmod> in the sitemap, so a crawler can tell
+// new pages from unchanged ones: on 2026-12-04 Google knew 33 of 56 pages only by address and had not fetched them (#319)
+const LASTMOD: Record<string, { d: string }> = JSON.parse(readFileSync(new URL('../../loop/lastmod.json', import.meta.url), 'utf8'))
+// the Korean title of songs released in a Korean version — what fans here type
+const KO_TITLE: Record<string, string> = { 'kawaii-dake': '귀엽기만 하면 안 되나요?', purikyukyu: '프리큐큐', 'cutie-street-no-uta': '큐스토의 노래', kyuutai: '동글동글 동글이' }
 const ON_VERCEL = !!process.env.VERCEL // Web Analytics only exists there (theme/index.ts)
 const SITE = `https://${process.env.SITE_HOST || 'custo-kr.vercel.app'}/`
 
@@ -121,7 +127,7 @@ export default defineConfig({
     ['meta', { property: 'og:locale', content: 'ko_KR' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
-  sitemap: { hostname: SITE },
+  sitemap: { hostname: SITE, transformItems: (items) => items.map((x) => { const d = LASTMOD[x.url.replace(SITE, '').replace(/^\//, '')]?.d; return d ? { ...x, lastmod: d } : x }) },
   // heading anchors: VitePress labels them 'Permalink to "…"' for screen readers; same markup, Korean label (#200)
   markdown: {
     anchor: {
@@ -173,9 +179,14 @@ export default defineConfig({
     const m = members.find((x) => path === `members/${x.id}`)
     if (m) {
       const [y, mo, d] = m.birthday.split('-')
-      pageData.title = `${m.ko} (${m.ja}) 프로필`
-      pageData.description = `큐티스트리트(CUTIE STREET) ${m.ko}(${m.ja}·${m.kana.replace(' ', '')}·${m.en}) 프로필 — ${y}년 ${+mo}월 ${+d}일생, 키 ${m.height}cm, ${PREF_KO[m.birthplace] ?? m.birthplace}(${m.birthplace}) 출신, 멤버 컬러 ${m.colorName}, 애칭 ${m.nicknameKo}. 공식 영상·직캠·SNS·일정 모음.`
+      // titles and snippets answer what people search (Search Console 11/21–12/5: '사노 아이카' 210 views and '에미루 키' without a click)
+      pageData.title = `${m.ko} 프로필 — 나이·키·생일·인스타 (${m.ja})`
+      pageData.description = `${m.ko}(${m.ja}) — 일본 아이돌 큐티스트리트(CUTIE STREET) 멤버. ${y}년 ${+mo}월 ${+d}일생, 키 ${m.height}cm, ${PREF_KO[m.birthplace] ?? m.birthplace} 출신, 멤버 컬러 ${m.colorName}, 인스타 @${m.instagram}. 직캠·공식 영상·출연·일정까지 한국어로 정리했어요. (${m.kana.replace(' ', '')} · ${m.en})`
       return
+    }
+    const song = songs.find((x) => path === `discography/${x.id}`)
+    if (song) {
+      pageData.title = `${song.title} (${KO_TITLE[song.id] ?? song.read}) 곡 정보·MV${cheerFor(song.title).length ? '·응원 영상' : ''}`
     }
     const desc = pageData.frontmatter.description as string | undefined
     if (desc && !desc.includes('큐티스트리트')) pageData.description = desc.replace(/^CUTIE STREET/, '큐티스트리트(CUTIE STREET)').replace(/^(?!큐티스트리트)/, '큐티스트리트 · ')

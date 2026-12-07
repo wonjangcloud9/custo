@@ -2,6 +2,7 @@
 import KoreaConcertGuide from './KoreaConcertGuide.vue'
 import KoreaGoods from './KoreaGoods.vue'
 import KoreaSetlist from './KoreaSetlist.vue'
+import CheerGuide from './CheerGuide.vue'
 import { ref, computed } from 'vue'
 import { useClock } from '../theme/today'
 import { withBase } from 'vitepress'
@@ -90,6 +91,8 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
     </ol>
 
     <KoreaSetlist />
+
+    <CheerGuide kintex />
 
     <h2 id="videos">한국 관련 영상 {{ krVideos.length }}편 <Ico class="h-ico" n="tv" duo size="0.85em" /></h2>
     <div class="vids">

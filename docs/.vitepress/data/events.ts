@@ -24,6 +24,9 @@ export interface CsEvent {
   with?: string[] // member ids when only some members appear (e.g. runway)
   featured?: boolean // shown in the home countdown
   short?: string // compact label for the home countdown
+  vtr?: boolean // TV: the group appears in a recorded segment, no stage (/year-end/ says so instead of '가창곡 미발표')
+  nhkwp?: string // the show's page on NHK WORLD PREMIUM's schedule, once listed → 'same time in Korea' (data/watchKr.ts)
+  nhkwpRe?: string // its reruns there, e.g. '12/9 04:15 · 10:05'
   song?: string // announced song(s) for a TV special (/year-end/ shows '가창곡 미발표' until set)
 }
 
@@ -86,9 +89,12 @@ export const events: CsEvent[] = [
   // official schedule detail 46743 (listed via the news post below)
   { date: '2026-12-06', time: '10:00', end: '18:50', cat: 'event', ja: '大特典会 in 大阪（1stアルバム発売記念）', ko: '대특전회 · 오사카 (참가권 당일 판매 2·4·5부 + 현장 추첨회 · 신분증 필수)', venue: 'インテックス大阪 3号館', url: `${O}/news/detail/96353`, featured: true, short: '大特典会 in 大阪', icon: 'gift' },
   // news/detail/98199 (on the Dec list 2026-12-02): NHK『うたコン』 12/8 19:57–20:42, theme 紅白SP — looks back behind the scenes of the 紅白 first-appearance press conference; songs not announced. 12/7 press (thefirsttimes 0000932999, natalie): live, studio guests CUTIE STREET / 純烈 / 天童よしみ / モナキ, a new 紅白 announcement during the show, NHK ONE catch-up for a week
-  { date: '2026-12-08', time: '19:57', end: '20:42', cat: 'tv', ja: 'NHK総合『うたコン』紅白SP', ko: 'TV 출연 · NHK 「우타콘」 홍백 스페셜 생방송 (스튜디오 출연 · 첫 출장 발표 회견 밀착 · 홍백 관련 새 발표 예고 · 가창곡은 미발표)', url: `${O}/news/detail/98199` },
+  { date: '2026-12-08', time: '19:57', end: '20:42', cat: 'tv', ja: 'NHK総合『うたコン』紅白SP', ko: 'TV 출연 · NHK 「우타콘」 홍백 스페셜 생방송 (스튜디오 출연 · 첫 출장 발표 회견 밀착 · 홍백 관련 새 발표 예고 · 가창곡은 미발표)', url: `${O}/news/detail/98199`, nhkwp: 'https://nhkworldpremium.com/ja/episode/423260', nhkwpRe: '12/9 04:15 · 10:05' },
   // official schedule detail 46376 (listed via the news post below)
   { date: '2026-12-12', time: '17:00', cat: 'live', ja: 'KAWAII LAB. Christmas SESSION 2026 DAY1', ko: '카와이랩 크리스마스 세션 (합동)', venue: '有明アリーナ', url: `${O}/news/detail/96002`, featured: true, short: 'KAWAII LAB. Christmas SESSION', through: '2026-12-13', icon: 'tree' },
+  // not on the group's own schedule (found 2026-12-07): NHK's episode page (23:00–23:30; live stage = =LOVE, EBiDAN, 乃木坂46 only) and the
+  // show's X post https://x.com/nhk_venue101/status/2129222511242215861 — CUTIE STREET is in the recorded part about the 紅白 press conference
+  { date: '2026-12-12', time: '23:00', end: '23:30', cat: 'tv', ja: 'NHK総合『Venue101 紅白SPECIAL』', ko: 'TV · NHK 「Venue101」 홍백 스페셜 VTR 출연 (홍백 출장 발표 회견의 뒷모습 · 스튜디오 무대는 없음)', url: 'https://www.web.nhk/tv/an/venue101/pl/series-tep-WX1N9WR8GY/ep/986UZ7X96D', vtr: true, nhkwp: 'https://nhkworldpremium.com/ja/episode/423396' },
   // official schedule detail 46375 (listed via the news post below)
   { date: '2026-12-13', time: '16:00', cat: 'live', ja: 'KAWAII LAB. Christmas SESSION 2026 DAY2', ko: '카와이랩 크리스마스 세션 (합동)', venue: '有明アリーナ', url: `${O}/news/detail/96002` },
   { date: '2026-12-14', time: '18:30', end: '21:30', cat: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマスLOVE SONG Fes.』', ko: 'TV 출연 · CDTV 크리스마스 특집 (TEAM KAWAII LAB. · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 · 출연 시각은 미발표)', url: `${O}/news/detail/98170`, song: 'CHU CHU CHU研究中！（지상파 첫 공개）' },

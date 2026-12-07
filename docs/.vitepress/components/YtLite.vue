@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 // Lightweight YouTube facade: shows the official thumbnail and only loads the player iframe on click.
-const props = defineProps<{ id: string; title?: string }>()
-const on = ref(false)
+// `start` (seconds) opens at a chapter; `autoplay` skips the poster (the visitor already pressed a chapter button).
+const props = defineProps<{ id: string; title?: string; start?: number; autoplay?: boolean }>()
+const on = ref(!!props.autoplay)
 </script>
 
 <template>
   <div class="yt">
-    <iframe v-if="on" :src="`https://www.youtube-nocookie.com/embed/${props.id}?autoplay=1&rel=0`" :title="props.title || 'YouTube'"
+    <iframe v-if="on" :src="`https://www.youtube-nocookie.com/embed/${props.id}?autoplay=1&rel=0${props.start ? `&start=${props.start}` : ''}`" :title="props.title || 'YouTube'"
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen />
     <button v-else type="button" class="yt-poster" :aria-label="`${props.title || '영상'} 재생`" @click="on = true">
       <img :src="`https://i.ytimg.com/vi/${props.id}/hqdefault.jpg`" alt="" loading="lazy" />

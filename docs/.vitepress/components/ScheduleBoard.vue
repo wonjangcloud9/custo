@@ -325,6 +325,7 @@ onBeforeUnmount(() => { clearInterval(timer); moSpy?.disconnect(); window.remove
                   </button>
                   <button type="button" @click="downloadIcs(e)"><Ico n="calendar" duo size="14" /> .ics</button>
                   <a :href="googleCalUrl(e)" target="_blank" rel="noopener">Google 캘린더</a>
+                  <a v-if="e.nhkwp" class="prep" :href="withBase('/year-end/#watch-korea')"><Ico n="tv" duo size="14" /> 한국에서 보는 법</a>
                   <a v-if="e.cat === 'live'" class="prep" :href="withBase('/live-guide/')"><Ico n="penlight" duo size="14" /> 라이브 준비</a>
                 </template>
               </div>
