@@ -85,8 +85,8 @@ export const events: CsEvent[] = [
   { date: '2026-12-05', time: '14:30', cat: 'live', ja: 'HIROSHIMA CONTI-NeW FeS 2026', ko: '히로시마 페스티벌 출연 (DAY1 · 14:30~ 출연 시간 · 물판 10:00–20:00 예정)', venue: '広島グリーンアリーナ', url: `${O}/live_information/detail/42404` },
   // official schedule detail 46743 (listed via the news post below)
   { date: '2026-12-06', time: '10:00', end: '18:50', cat: 'event', ja: '大特典会 in 大阪（1stアルバム発売記念）', ko: '대특전회 · 오사카 (참가권 당일 판매 2·4·5부 + 현장 추첨회 · 신분증 필수)', venue: 'インテックス大阪 3号館', url: `${O}/news/detail/96353`, featured: true, short: '大特典会 in 大阪', icon: 'gift' },
-  // news/detail/98199 (on the Dec list 2026-12-02): NHK『うたコン』 12/8 19:57–20:42, theme 紅白SP — looks back behind the scenes of the 紅白 first-appearance press conference; songs not announced
-  { date: '2026-12-08', time: '19:57', end: '20:42', cat: 'tv', ja: 'NHK総合『うたコン』紅白SP', ko: 'TV 출연 · NHK 「우타콘」 홍백 스페셜 (첫 출장 기자회견 뒷이야기를 돌아보는 회 · 가창곡은 미발표)', url: `${O}/news/detail/98199` },
+  // news/detail/98199 (on the Dec list 2026-12-02): NHK『うたコン』 12/8 19:57–20:42, theme 紅白SP — looks back behind the scenes of the 紅白 first-appearance press conference; songs not announced. 12/7 press (thefirsttimes 0000932999, natalie): live, studio guests CUTIE STREET / 純烈 / 天童よしみ / モナキ, a new 紅白 announcement during the show, NHK ONE catch-up for a week
+  { date: '2026-12-08', time: '19:57', end: '20:42', cat: 'tv', ja: 'NHK総合『うたコン』紅白SP', ko: 'TV 출연 · NHK 「우타콘」 홍백 스페셜 생방송 (스튜디오 출연 · 첫 출장 발표 회견 밀착 · 홍백 관련 새 발표 예고 · 가창곡은 미발표)', url: `${O}/news/detail/98199` },
   // official schedule detail 46376 (listed via the news post below)
   { date: '2026-12-12', time: '17:00', cat: 'live', ja: 'KAWAII LAB. Christmas SESSION 2026 DAY1', ko: '카와이랩 크리스마스 세션 (합동)', venue: '有明アリーナ', url: `${O}/news/detail/96002`, featured: true, short: 'KAWAII LAB. Christmas SESSION', through: '2026-12-13', icon: 'tree' },
   // official schedule detail 46375 (listed via the news post below)

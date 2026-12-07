@@ -216,7 +216,7 @@ function pickDay(now: number) {
           <div class="b-card"><BirthdayCard :id="m.id" :dday="nowMs ? daysToBirthday(m.birthday, new Date(nowMs)) : null" /></div>
           </div>
           <a v-for="h in data.feats" :key="h.url" class="feat" :href="h.url" target="_blank" rel="noopener">
-            <span class="feat-th"><img v-if="h.video" :src="`https://i.ytimg.com/vi/${h.video}/hqdefault.jpg`" alt="" loading="lazy" /><b class="feat-tag"><Ico :n="kindMeta[h.kind].ico" duo size="12" /> {{ kindMeta[h.kind].ko }}</b></span>
+            <span class="feat-th" :class="{ bare: !h.video }"><img v-if="h.video" :src="`https://i.ytimg.com/vi/${h.video}/hqdefault.jpg`" alt="" loading="lazy" /><b class="feat-tag"><Ico :n="kindMeta[h.kind].ico" duo size="12" /> {{ kindMeta[h.kind].ko }}</b></span>
             <span class="feat-body"><strong><JaText :t="h.ko" /></strong><small :lang="jaLang(h.title)">{{ h.title }}</small><em>출처 · {{ h.source }}</em></span>
           </a>
           <a v-for="v in data.videos" :key="v.id" class="feat vid" :href="`https://www.youtube.com/watch?v=${v.id}`" target="_blank" rel="noopener">
@@ -310,6 +310,9 @@ function pickDay(now: number) {
   text-decoration: none !important; color: #3a2340 !important; transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.3s; animation: rise 0.7s cubic-bezier(.34, 1.56, .64, 1) both; }
 .feat:nth-child(2) { animation-delay: 0.08s; } .feat:nth-child(3) { animation-delay: 0.16s; }
 @keyframes rise { from { opacity: 0; translate: 0 14px; } }
+/* a press article has no thumbnail: only the tag, not an empty 16:9 box */
+.feat .feat-th.bare { aspect-ratio: auto; height: auto; min-height: 0; background: none; overflow: visible; padding: 4px 4px 0; }
+.feat-th.bare .feat-tag { position: static; }
 .feat:hover { transform: translateY(-3px) rotate(-0.4deg); box-shadow: 0 18px 30px -22px rgba(90, 30, 70, 0.5); }
 .feat-th { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #fbe9f1; }
 .feat-th img { width: 100%; height: 100%; object-fit: cover; }
