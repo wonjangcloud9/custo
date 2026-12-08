@@ -19,7 +19,7 @@ const NOTES: Record<string, { t: string; src: string }[]> = {
   '2026-12-08': [{ t: '이번 회 테마가 홍백 스페셜 · 첫 출장이 정해진 홍백 기자회견의 뒷이야기를 돌아봐요', src: 'https://cutiestreet.asobisystem.com/news/detail/98199' }, { t: '스튜디오에도 나와요 · 방송 중 홍백 관련 새 발표가 예고됐어요', src: 'https://www.thefirsttimes.jp/news/0000932999/' }],
   '2026-12-12': [{ t: '홍백 출장 발표 회견의 뒷모습 영상에 나와요 (Ayumu Imazu · Aぇ! group · マカロニえんぴつ도 함께)', src: 'https://x.com/nhk_venue101/status/2129222511242215861' }],
   '2026-12-14': [{ t: 'TEAM KAWAII LAB.으로 출연 · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 무대에 서요', src: 'https://cutiestreet.asobisystem.com/news/detail/98170' }],
-  '2026-12-25': [{ t: '작년에 이어 SUPERLIVE 출연 · KAWAII LAB. 5개 그룹이 함께 나와요', src: 'https://cutiestreet.asobisystem.com/news/detail/97775' }],
+  '2026-12-25': [{ t: '작년에 이어 SUPERLIVE 출연 · KAWAII LAB. 5개 그룹이 함께 나와요', src: 'https://cutiestreet.asobisystem.com/news/detail/97775' }, { t: '마쿠하리 멧세 이벤트홀에서 생방송 · 유료 FC 회원 방청 모집(추첨)은 12/13 23:59까지', src: 'https://cutiestreet.asobisystem.com/news/detail/98742' }],
   '2026-12-30': [{ t: '특별국제음악상 수상 (CORTIS · Number_i와 함께, 11/21 발표). 무대 출연은 아직 공지 전', src: 'https://www.oricon.co.jp/news/2494363/full/' }],
   '2026-12-31': [{ t: '紅組 · 첫 출장 (같은 KAWAII LAB.의 FRUITS ZIPPER도 紅組). 곡 순서·전후반은 보통 12월 하순 발표', src: 'https://mdpr.jp/music/detail/4875525' }],
 }
