@@ -13,6 +13,13 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-09', kind: 'press',
+    title: 'ONE N\u2019 ONLY、週間音楽ランキング2冠 自己最高週間ポイントで合算アルバム1位',
+    ko: '오리콘 주간 차트(12/14付 · 11/30–12/6) — 「CUTIE LAND」 주간 앨범 2위(172,961장) · 합산 앨범 2위(174,174PT)! 합산 앨범 TOP3는 그룹 처음이에요',
+    url: 'https://www.cdjournal.com/news/one-n-only/131829',
+    source: 'CDJournal 뉴스 2026/12/09 13:38 · 오리콘 순위 페이지 rank/ja/w/2026-12-14 · rank/coa/w/2026-12-14 (12/9 19:30 확인)',
+  },
+  {
     date: '2026-12-07', kind: 'press',
     title: '【ビルボード】ONE N\' ONLY『MEGA GOLDEN』23.5万枚でアルバム・セールス首位獲得 CUTIE STREET／&TEAMが続く',
     ko: 'Billboard JAPAN 주간 앨범 판매 — 「CUTIE LAND」 첫 주(11/30–12/6) 198,871장으로 2위! 그룹 첫 앨범의 첫 주 성적이에요',
