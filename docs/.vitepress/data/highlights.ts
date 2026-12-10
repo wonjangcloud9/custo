@@ -13,6 +13,20 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-10', kind: 'web',
+    title: 'Hard Work #増田彩乃 #桜庭遥花 #CUTIESTREET #NEON #A2OLITE',
+    ko: '공식 쇼츠 — 아야노·하루카의 A2O LITE 「NEON」 챌린지 (어제 나기사·카나 편에 이어 두 번째) · 지금까지의 K-pop 챌린지 쇼츠 45편은 「큐스트 in KOREA」 페이지에 모았어요',
+    url: 'https://www.youtube.com/shorts/h75KEuXe9iY', video: 'h75KEuXe9iY',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/10 공개',
+  },
+  {
+    date: '2026-12-09', kind: 'web',
+    title: 'NEON #NEON #真鍋凪咲 #板倉可奈 #CUTIESTREET #A2OLITE ／ 【🟥】#REDRED #CORTIS #CUTIESTREET',
+    ko: '공식 쇼츠 두 편 — 나기사·카나의 A2O LITE 「NEON」 챌린지(이틀 만에 56만 회) + 8명 전원의 CORTIS 「REDRED」 챌린지',
+    url: 'https://www.youtube.com/shorts/1sm6LGAAciU', video: '1sm6LGAAciU',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/9 공개 (REDRED: youtube.com/shorts/OwshuQ0lyUY · 조회수 12/10 기준)',
+  },
+  {
     date: '2026-12-09', kind: 'press',
     title: 'ONE N\u2019 ONLY、週間音楽ランキング2冠 自己最高週間ポイントで合算アルバム1位',
     ko: '오리콘 주간 차트(12/14付 · 11/30–12/6) — 「CUTIE LAND」 주간 앨범 2위(172,961장) · 합산 앨범 2위(174,174PT)! 합산 앨범 TOP3는 그룹 처음이에요',

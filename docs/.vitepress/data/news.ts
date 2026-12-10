@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // live_information/detail/48559 (schedule entry, 2026-12-10): ぴあ 最速先行 lottery w.pia.jp/t/piafes/ until 12/21(月) 23:59; festival site piafes.com/okinawa
+  { date: '2026-12-10', tag: 'ticket', ja: '『ぴあふぇす in OKINAWA 2027〜琉球海遊祭〜』出演決定&最速先行受付開始', ko: '2027.4.17(토) 오키나와 「피아페스 in OKINAWA 2027 ~류큐 카이유사이~」 출연 결정 · 해변 옆 야외 공연장(AEC 오픈에어 시어터 기노완) · 티켓 피아 최속 선행 추첨 12/21(월) 23:59까지', url: `${O}/live_information/detail/48559`, internal: '/schedule/', deadline: '2026-12-21T23:59', dl: '피아페스 오키나와 최속 선행' },
   // 98742 (2026-12-08, FC post): Mステ SUPER LIVE 2026 studio-audience call — live 12/25 16:30–23:10 at 幕張メッセ イベントホール (doors 15:00, seat exchange 11:30–14:30),
   // paid-FC members only, 18+, lottery, entries until 12/13 23:59; winners get a postcard (sent 12/18). One win across the KAWAII LAB. groups' calls.
   { date: '2026-12-08', tag: 'tv', ja: '【CUTIE STREET OFFICIAL FANCLUB】テレビ朝日系「ミュージックステーションSUPER LIVE 2026」出演決定！＆番組観覧募集！', ko: '12/25 M스테 SUPER LIVE 2026 방청 모집 · 마쿠하리 멧세 이벤트홀 생방송 16:30–23:10 (KAWAII LAB. 5개 그룹 출연) · 유료 FC 회원 본인만, 만 18세 이상 · 추첨 응모 12/13 23:59까지 · 당첨은 엽서 발송(12/18 예정)으로 알림 · 당일 좌석 교환 11:30–14:30, 사진 있는 신분증 원본 필요', url: `${O}/news/detail/98742`, internal: '/year-end/', deadline: '2026-12-13T23:59', dl: 'M스테 SUPER LIVE(12/25) 방청 모집 (유료 FC)' },

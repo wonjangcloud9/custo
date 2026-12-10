@@ -91,6 +91,8 @@ export const events: CsEvent[] = [
   // news/detail/98199 (on the Dec list 2026-12-02): NHK『うたコン』 12/8 19:57–20:42, theme 紅白SP — looks back behind the scenes of the 紅白 first-appearance press conference; songs not announced. 12/7 press (thefirsttimes 0000932999, natalie): live, studio guests CUTIE STREET / 純烈 / 天童よしみ / モナキ, a new 紅白 announcement during the show, NHK ONE catch-up for a week
   { date: '2026-12-08', time: '19:57', end: '20:42', cat: 'tv', ja: 'NHK総合『うたコン』紅白SP', ko: 'TV 출연 · NHK 「우타콘」 홍백 스페셜 생방송 (스튜디오 출연 · 홍백 첫 출장 발표 회견 밀착)', url: `${O}/news/detail/98199`, nhkwp: 'https://nhkworldpremium.com/ja/episode/423260', nhkwpRe: '12/9 04:15 · 10:05' },
   // official schedule detail 46376 (listed via the news post below)
+  // news/detail/99064 (Dec list, 2026-12-09): MUSIC ON! TV MV special 12/9 22:00–22:30
+  { date: '2026-12-09', time: '22:00', end: '22:30', cat: 'tv', ja: 'MUSIC ON! TV（エムオン!）CUTIE STREET MV特集', ko: 'TV · 엠온! 큐스트 MV 특집 방송 (30분)', url: `${O}/news/detail/99064` },
   { date: '2026-12-12', time: '17:00', cat: 'live', ja: 'KAWAII LAB. Christmas SESSION 2026 DAY1', ko: '카와이랩 크리스마스 세션 (합동)', venue: '有明アリーナ', url: `${O}/news/detail/96002`, featured: true, short: 'KAWAII LAB. Christmas SESSION', through: '2026-12-13', icon: 'tree' },
   // KAWAII LAB. site news 98812 = PR TIMES 000000975 (2026-12-08): five groups' hit songs in Christmas arrangements, digital only; track 04 is CUTIE STREET's
   { date: '2026-12-12', cat: 'release', ja: '『TEAM KAWAII LAB. HOLIDAY COLLECTION』配信（かわいいだけじゃだめですか？ HOLIDAY ver.）', ko: '음원 공개 · 「귀엽기만 하면 안 되나요?」 크리스마스 편곡 HOLIDAY ver. (KAWAII LAB. 5개 그룹 컴필레이션 4번 트랙)', url: 'https://kawaii-lab.lnk.to/TEAM_KAWAII_LAB_HOLIDAY_COLLECTION' },
@@ -144,6 +146,8 @@ export const events: CsEvent[] = [
   { date: '2027-04-04', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 후쿠오카 DAY2 (합동)', venue: 'マリンメッセ福岡A館', url: `${O}/live_information/detail/46323` },
   // 1st ASIA TOUR 2027 — news/detail/98036 (2026-11-29) + the three schedule details below (April/May month pages, checked 2026-11-29):
   // dates, cities and two venues only. No start times or tickets yet, Hong Kong venue 'TBA', 'and more…' = further dates later. No Korea date in the post.
+  // official schedule detail 48559 (on the Apr 2027 list 2026-12-10): outdoor festival, start time not in the post; ぴあ 最速先行 lottery until 12/21 23:59
+  { date: '2027-04-17', cat: 'live', ja: '『ぴあふぇす in OKINAWA 2027〜琉球海遊祭〜』', ko: '페스 출연 · 오키나와 기노완 야외 공연장 「피아페스 in OKINAWA」 (시간 미발표 · 피아 최속 선행 추첨 12/21 23:59까지)', venue: 'AECオープンエアーシアターぎのわん', url: `${O}/live_information/detail/48559` },
   { date: '2027-04-24', cat: 'live', ja: 'CUTIE STREET 1st ASIA TOUR 2027', ko: '첫 아시아 투어 · 요코하마 (개막 · 시간·티켓 미발표)', venue: 'ぴあアリーナMM', url: `${O}/live_information/detail/48079`, featured: true, short: '1st ASIA TOUR 2027', icon: 'globe' },
   { date: '2027-05-09', cat: 'live', ja: 'CUTIE STREET 1st ASIA TOUR 2027', ko: '첫 아시아 투어 · 타이베이 (시간·티켓 미발표)', venue: 'Zepp New Taipei', url: `${O}/live_information/detail/48080` },
   { date: '2027-05-22', cat: 'live', ja: 'CUTIE STREET 1st ASIA TOUR 2027', ko: '첫 아시아 투어 · 홍콩 (공연장·시간·티켓 미발표)', url: `${O}/live_information/detail/48081` },
