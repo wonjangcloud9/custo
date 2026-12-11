@@ -19,6 +19,9 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // PR TIMES 000000980 (2026-12-11 19:00): KAWAII LAB. 5th project 「5EVER KAWAII」 — site kawaiilab-5th.com; single CD 4/7 with release events (CS: 2/23 ベルサール渋谷ガーデン B1F with SWEET STEADY);
+  // BEST ALBUM vinyl 2/10 (limited); KAWAII LAB. × TOWER RECORDS CAFE in Shibuya/Nagoya/Umeda (dates TBA; pre-ordering at a store gives a cafe lottery serial); KAWAII LAB. MUSEUM in Harajuku, mid-Feb 2027
+  { date: '2026-12-11', tag: 'release', ja: 'TEAM KAWAII LAB. 1stシングルCD『5EVER KAWAII♡』発売決定　KAWAII LAB. 5周年特設サイトもオープン（アソビシステム プレスリリース）', ko: 'KAWAII LAB. 5주년 프로젝트 「5EVER KAWAII」 시작 · 5개 그룹 합동 싱글 CD 2027.4.7 발매 (큐스트 곡도 수록) · 큐스트 대특전회 2/23 시부야 · 베스트 앨범 LP 2/10 한정 발매 · 타워레코드 콜라보 카페(시부야·나고야·우메다) · 하라주쿠 「KAWAII LAB. MUSEUM」 2월 중순 오픈', url: 'https://prtimes.jp/main/html/rd/p/000000980.000017258.html', internal: '/schedule/' },
   // live_information/detail/48559 (schedule entry, 2026-12-10): ぴあ 最速先行 lottery w.pia.jp/t/piafes/ until 12/21(月) 23:59; festival site piafes.com/okinawa
   { date: '2026-12-10', tag: 'ticket', ja: '『ぴあふぇす in OKINAWA 2027〜琉球海遊祭〜』出演決定&最速先行受付開始', ko: '2027.4.17(토) 오키나와 「피아페스 in OKINAWA 2027 ~류큐 카이유사이~」 출연 결정 · 해변 옆 야외 공연장(AEC 오픈에어 시어터 기노완) · 티켓 피아 최속 선행 추첨 12/21(월) 23:59까지', url: `${O}/live_information/detail/48559`, internal: '/schedule/', deadline: '2026-12-21T23:59', dl: '피아페스 오키나와 최속 선행' },
   // 98742 (2026-12-08, FC post): Mステ SUPER LIVE 2026 studio-audience call — live 12/25 16:30–23:10 at 幕張メッセ イベントホール (doors 15:00, seat exchange 11:30–14:30),

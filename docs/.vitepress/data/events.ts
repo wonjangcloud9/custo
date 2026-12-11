@@ -103,6 +103,8 @@ export const events: CsEvent[] = [
   { date: '2026-12-13', time: '16:00', cat: 'live', ja: 'KAWAII LAB. Christmas SESSION 2026 DAY2', ko: '카와이랩 크리스마스 세션 (합동)', venue: '有明アリーナ', url: `${O}/news/detail/96002` },
   { date: '2026-12-14', time: '18:30', end: '21:30', cat: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマスLOVE SONG Fes.』', ko: 'TV 출연 · CDTV 크리스마스 특집 (TEAM KAWAII LAB. · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 · 출연 시각은 미발표)', url: `${O}/news/detail/98170`, song: 'CHU CHU CHU研究中！（지상파 첫 공개）' },
   { date: '2026-12-17', cat: 'event', ja: '1stアルバム発売記念 スペシャル抽選イベント（すきトーク）', ko: '앨범 발매 기념 영상 토크 추첨 이벤트', url: 'https://cutiestreet.asobisystem.com/feature/1stalbumcutieland' },
+  // official schedule detail 99248 (Dec list, 2026-12-11): all eight surprise-appear in the 透明カラオケBOX 年間王者決定戦 corner; Emiru in studio + gets pranked; Risa·Miyu in studio
+  { date: '2026-12-17', time: '18:30', cat: 'tv', ja: 'TBSテレビ『ニンゲン観察バラエティ モニタリング』', ko: 'TV 출연 · TBS 「모니터링」 · 8명 전원 「투명 노래방 BOX 연간 왕자 결정전」 깜짝 등장 + 에미루 스튜디오 출연·몰래카메라 + 리사·미유 스튜디오 출연', with: ['emiru', 'risa', 'miyu'], url: `${O}/news/detail/99248` },
   // KAWAII LAB. site news 98812 = PR TIMES 000000975 (2026-12-08): free entry; 12/18 18:00–21:00, 12/19–20 11:00–21:00, 12/21–25 11:00–20:00. Not on the group's own schedule list.
   // Group trees carry the members' message ornaments; which members visit the Holiday Studio, and when, is not stated. Goods lineup to follow on KAWAII LAB.'s SNS.
   { date: '2026-12-18', time: '18:00', end: '21:00', cat: 'other', ja: 'KAWAII LAB.『Merry KAWAII X\'mas』（〜12/25）', ko: 'KAWAII LAB. 크리스마스 이벤트 · 입장 무료 · 멤버 메시지 오너먼트로 꾸민 그룹별 트리, 포토 스폿, 한정 푸드·굿즈 (첫날 18:00–21:00 · 12/19–20 11:00–21:00 · 12/21–25 11:00–20:00 · 멤버 방문 일정은 발표 없음)', venue: 'MIYASHITA PARK 渋谷区立宮下公園 芝生ひろば', url: 'https://kawaiilab.asobisystem.com/news/detail/98812' },
@@ -112,7 +114,7 @@ export const events: CsEvent[] = [
   // CDJ slot: official timetable image countdownjapan.s3.amazonaws.com/2627/img/timetable/1111_hz8dnswxxn/tt_1227.png (checked 2026-11-25)
   { date: '2026-12-27', time: '13:10', cat: 'live', ja: 'COUNTDOWN JAPAN 26/27', ko: '카운트다운 재팬 26/27 · GALAXY STAGE 13:10~ (공식 타임테이블)', venue: '幕張メッセ', url: `${O}/live_information/detail/46324`, featured: true, icon: 'firework' },
   // official schedule detail 98224 (posted 2026-12-01): the group's thank-you for the award — 5 trips to Korea, 4 solo shows and 4 Korean-version releases since Nov 2025; no stage or song stated.
-  { date: '2026-12-30', time: '17:30', end: '22:00', cat: 'tv', ja: 'TBS『第68回 輝く！日本レコード大賞』', ko: '일본 레코드대상 생방송 · 특별국제음악상 수상 (CORTIS·Number_i와 함께 · 공식 수상 소감: 2025년 11월부터 5번의 방한, 단독 라이브 4회, 한국어 버전 음원 4곡 · 무대 출연·가창곡은 아직 미발표)', url: `${O}/news/detail/98224` }, // award list 11/21: https://www.oricon.co.jp/news/2494363/full/ · realsound.jp/2026/11/post-2590886.html
+  { date: '2026-12-30', time: '17:30', end: '22:00', cat: 'tv', ja: 'TBS『第68回 輝く！日本レコード大賞』', ko: '일본 레코드대상 생방송 · 특별국제음악상 수상 (CORTIS·Number_i와 함께 · 공식 수상 소감: 2025년 11월부터 5번의 방한, 단독 라이브 4회, 한국어 버전 음원 4곡 · 무대에서 「큐트한 큐-타이」 가창 확정 (12/11 공식 쇼츠) · 출연 시각은 미발표)', url: `${O}/news/detail/98224`, song: 'キュートなキューたい' }, // song: official Shorts https://www.youtube.com/shorts/PcU9tS2z_tw (2026-12-11) // award list 11/21: https://www.oricon.co.jp/news/2494363/full/ · realsound.jp/2026/11/post-2590886.html
   { date: '2026-12-31', time: '19:20', end: '23:45', cat: 'tv', ja: '第77回 NHK紅白歌合戦', ko: '홍백가합전 첫 출장 (NHK 종합 생방송)', url: `${O}/news/detail/96337`, featured: true, pin: true, icon: 'fan' },
   // January 2027 — official schedule month page (year=2027&month=1), each detail page checked 2026-11-17
   // KAWAII LAB. site news 97963 = PR TIMES 000000967 (2026-11-30): exhibition 1/9–1/24, 11:00–20:00 (last entry 19:30); all five groups in the photo exhibit; tickets from 12/1 12:00. Not on the group's own schedule list.
@@ -128,6 +130,8 @@ export const events: CsEvent[] = [
   { date: '2027-02-14', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 요코하마 DAY2 (합동)', venue: 'Kアリーナ横浜', url: `${O}/live_information/detail/46317` },
   { date: '2027-02-20', time: '17:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 아이치 DAY1 (합동)', venue: 'IGアリーナ', url: `${O}/live_information/detail/46318` },
   { date: '2027-02-21', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 아이치 DAY2 (합동)', venue: 'IGアリーナ', url: `${O}/live_information/detail/46319` },
+  // PR TIMES 000000980 (2026-12-11): TEAM KAWAII LAB. 1st single CD release events — 2/23 is SWEET STEADY + CUTIE STREET; times and entry rules not posted yet
+  { date: '2027-02-23', cat: 'event', ja: 'TEAM KAWAII LAB.『5EVER KAWAII♡』大特典会（SWEET STEADY／CUTIE STREET）', ko: '대특전회 · TEAM KAWAII LAB. 싱글 발매 기념 (스위트 스테디와 합동 · 시간·참가 방법 미발표)', venue: 'ベルサール渋谷ガーデン B1F', url: 'https://prtimes.jp/main/html/rd/p/000000980.000017258.html' },
   // official schedule detail 48193 (on the Feb 2027 list 2026-12-02 ~15:40): USJ student campaign live, the group's second year (2026-02-07 too); FC pre-sale 12/23 18:00~.
   // Times, venue, price and the general sale from the USJ announcement as carried by crank-in (https://www.crank-in.net/trend/trip/195299/1) and
   // Oricon (https://www.oricon.co.jp/news/2496769/full/), both 2026-12-02 14:00: OPEN 10:00 / START 11:15 (every day), グラマシーパーク特設会場,
@@ -144,6 +148,7 @@ export const events: CsEvent[] = [
   { date: '2027-03-21', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 고베 DAY2 (합동)', venue: 'GLION ARENA KOBE', url: `${O}/live_information/detail/46321` },
   { date: '2027-04-03', time: '17:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 후쿠오카 DAY1 (합동)', venue: 'マリンメッセ福岡A館', url: `${O}/live_information/detail/46322` },
   { date: '2027-04-04', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 후쿠오카 DAY2 (합동)', venue: 'マリンメッセ福岡A館', url: `${O}/live_information/detail/46323` },
+  { date: '2027-04-07', cat: 'release', ja: 'TEAM KAWAII LAB. 1stシングルCD『5EVER KAWAII♡』発売', ko: '발매 · KAWAII LAB. 5개 그룹 합동곡 + 각 그룹 곡 수록 싱글 CD (5주년 기념)', url: 'https://lnk.to/KWL_5EVERKAWAII_CD' },
   // 1st ASIA TOUR 2027 — news/detail/98036 (2026-11-29) + the three schedule details below (April/May month pages, checked 2026-11-29):
   // dates, cities and two venues only. No start times or tickets yet, Hong Kong venue 'TBA', 'and more…' = further dates later. No Korea date in the post.
   // official schedule detail 48559 (on the Apr 2027 list 2026-12-10): outdoor festival, start time not in the post; ぴあ 最速先行 lottery until 12/21 23:59

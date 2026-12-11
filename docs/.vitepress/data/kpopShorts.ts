@@ -3,7 +3,7 @@
 // a CUTIE STREET song with a member (the channel writes those captions in Korean — that is the rule
 // used to pick them; Japanese acts such as aoen / ME:I / INI are left out).
 // Dates = YouTube upload date (yt-dlp `upload_date`), members = names or member-colour hearts in the
-// official title. Read 2026-12-10 from the channel's Shorts tab (newest ~1,200). Add new ones on top.
+// official title. Read 2026-12-10 (+12-11) from the channel's Shorts tab (newest ~1,200). Add new ones on top.
 export interface KpopShort {
   id: string // YouTube Shorts id
   date: string // YYYY-MM-DD upload date
@@ -16,6 +16,7 @@ export interface KpopShort {
 }
 
 export const kpopShorts: KpopShort[] = [
+  { id: 'jsD58RVeGsk', date: '2026-12-11', kind: 'cover', artist: 'A2O LITE', song: 'NEON', members: ['nagisa', 'kana'], note: '"Bright Room" 버전 — 나기사·카나 두 번째 NEON' },
   { id: 'h75KEuXe9iY', date: '2026-12-10', kind: 'cover', artist: 'A2O LITE', song: 'NEON', members: ['ayano', 'haruka'], note: '"Hard Work" — 둘째 NEON 챌린지' },
   { id: '1sm6LGAAciU', date: '2026-12-09', kind: 'cover', artist: 'A2O LITE', song: 'NEON', members: ['nagisa', 'kana'], note: '이틀 만에 56만 회 (12/10 기준)' },
   { id: 'OwshuQ0lyUY', date: '2026-12-09', kind: 'cover', artist: 'CORTIS', song: 'REDRED', members: ['risa', 'aika', 'kana', 'ayano', 'emiru', 'miyu', 'nagisa', 'haruka'] },

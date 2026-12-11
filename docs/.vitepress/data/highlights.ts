@@ -13,6 +13,20 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-11', kind: 'feature',
+    title: '【決定】㊗️🎉日本レコード大賞で #キュートなキューたい 歌唱します🎉㊗️ #CUTIESTREET #きゅーすと',
+    ko: '12/30 일본 레코드대상 무대 확정 — 특별국제음악상 수상과 함께 「큐트한 큐-타이」를 불러요 (TBS 생방송 17:30~, 출연 시각은 미발표)',
+    url: 'https://www.youtube.com/shorts/PcU9tS2z_tw', video: 'PcU9tS2z_tw',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/11 공개',
+  },
+  {
+    date: '2026-12-11', kind: 'web',
+    title: 'Bright Room NEON #NEON #真鍋凪咲 🟪 #板倉可奈 🟩 #CUTIESTREET #A2OLITE',
+    ko: '공식 쇼츠 — 나기사·카나의 A2O LITE 「NEON」 챌린지 \'Bright Room\' 버전 (12/9 편에 이어 두 번째)',
+    url: 'https://www.youtube.com/shorts/jsD58RVeGsk', video: 'jsD58RVeGsk',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/11 공개',
+  },
+  {
     date: '2026-12-10', kind: 'web',
     title: 'Hard Work #増田彩乃 #桜庭遥花 #CUTIESTREET #NEON #A2OLITE',
     ko: '공식 쇼츠 — 아야노·하루카의 A2O LITE 「NEON」 챌린지 (어제 나기사·카나 편에 이어 두 번째) · 지금까지의 K-pop 챌린지 쇼츠 45편은 「큐스트 in KOREA」 페이지에 모았어요',
