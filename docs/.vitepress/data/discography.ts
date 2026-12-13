@@ -108,7 +108,7 @@ export const albumCharts: ChartSlot[] = [
   { id: 'bb-sales', name: 'Billboard JAPAN Top Albums Sales', covers: '11/30–12/6 주간', at: '2026-12-07T19:00', result: '2위 · 198,871장', src: 'https://www.billboard-japan.com/d_news/detail/168164' },
   { id: 'oricon-weekly', name: 'オリコン 週間アルバム (CD)', covers: '11/30–12/6 주간 · 12/14付', at: '2026-12-08T15:00', result: '2위 · 172,961장', src: 'https://www.oricon.co.jp/rank/ja/w/2026-12-14/' },
   { id: 'oricon-combined', name: 'オリコン 週間合算アルバム', covers: '11/30–12/6 주간 (CD+디지털)', at: '2026-12-09T15:00', result: '2위 · 174,174PT', src: 'https://www.oricon.co.jp/rank/coa/w/2026-12-14/' },
-  { id: 'bb-hot', name: 'Billboard JAPAN Hot Albums', covers: '11/30–12/6 주간 (판매+스트리밍 등)', at: '2026-12-09T17:00' },
+  { id: 'bb-hot', name: 'Billboard JAPAN Hot Albums', covers: '11/30–12/6 주간 (판매+스트리밍 등)', at: '2026-12-09T17:00', result: '2위 (1위 ONE N\' ONLY 「MEGA GOLDEN」)', src: 'https://www.billboard-japan.com/charts/detail?a=hot_albums&year=2026&month=12&day=14' },
 ]
 
 export const officialUrl = (id: number) => `https://cutiestreet.asobisystem.com/discography/detail/${id}/`
