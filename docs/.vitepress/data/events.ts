@@ -112,6 +112,8 @@ export const events: CsEvent[] = [
   { date: '2026-12-18', time: '18:00', end: '21:00', cat: 'other', ja: 'KAWAII LAB.『Merry KAWAII X\'mas』（〜12/25）', ko: 'KAWAII LAB. 크리스마스 이벤트 · 입장 무료 · 멤버 메시지 오너먼트로 꾸민 그룹별 트리, 포토 스폿, 한정 푸드·굿즈 (첫날 18:00–21:00 · 12/19–20 11:00–21:00 · 12/21–25 11:00–20:00 · 멤버 방문 일정은 발표 없음)', venue: 'MIYASHITA PARK 渋谷区立宮下公園 芝生ひろば', url: 'https://kawaiilab.asobisystem.com/news/detail/98812' },
   { date: '2026-12-19', cat: 'other', ja: '〜KAWAII LAB. 衣装展〜 KAWAII CLOSET 2026（〜1/31）', ko: '의상 전시 · 시부야/사카에/난바 hmv museum', venue: 'hmv museum 渋谷・栄・なんば', url: `${O}/news/detail/96078` },
   // news/detail/97775 (on the Dec list 2026-11-28, dated 12/25): broadcast 16:30–23:10, five KAWAII LAB. groups
+  // official schedule detail 99590 (Dec list, 2026-12-15): 4-hour live broadcast, song stated in the post
+  { date: '2026-12-21', time: '18:00', end: '22:00', cat: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマス年間ランキングFes.』', ko: 'TV 출연 · CDTV 크리스마스 연간 랭킹 페스 (4시간 생방송 · 「큐트한 큐-타이」 무대 · 출연 시각은 미발표)', url: `${O}/news/detail/99590`, song: 'キュートなキューたい' },
   { date: '2026-12-25', time: '16:30', end: '23:10', cat: 'tv', ja: 'テレビ朝日『ミュージックステーション SUPERLIVE 2026』', ko: 'TV 출연 · M스테 크리스마스 SUPERLIVE (작년에 이어 출연 · KAWAII LAB. 5개 그룹 총출동 · 마쿠하리 멧세 이벤트홀 생방송 · 출연 시각은 미발표)', url: `${O}/news/detail/97775` }, // venue + audience call (paid FC, until 12/13 23:59): news/detail/98742
   // CDJ slot: official timetable image countdownjapan.s3.amazonaws.com/2627/img/timetable/1111_hz8dnswxxn/tt_1227.png (checked 2026-11-25)
   { date: '2026-12-27', time: '13:10', cat: 'live', ja: 'COUNTDOWN JAPAN 26/27', ko: '카운트다운 재팬 26/27 · GALAXY STAGE 13:10~ (공식 타임테이블)', venue: '幕張メッセ', url: `${O}/live_information/detail/46324`, featured: true, icon: 'firework' },

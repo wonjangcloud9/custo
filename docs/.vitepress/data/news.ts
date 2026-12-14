@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // news/detail/99590 (Dec schedule list, 2026-12-15): 12/21(月)18:00〜22:00 live, song キュートなキューたい
+  { date: '2026-12-15', tag: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマス年間ランキングFes.』出演決定', ko: '12/21(월) 18:00~22:00 TBS 「CDTV 라이브! 라이브! 크리스마스 연간 랭킹 페스」 출연 결정 · 4시간 생방송에서 「큐트한 큐-타이」 무대 (12/14 LOVE SONG Fes.에 이어 2주 연속 CDTV)', url: `${O}/news/detail/99590`, internal: '/year-end/' },
   // live_information/detail/48719 (schedule entry, 2026-12-14): YOAKE SPACE member lottery https://x.gd/cTrHk until 12/31(木) 23:59, app sign-up required
   { date: '2026-12-14', tag: 'ticket', ja: '『第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC』出演決定', ko: '2027.3.7(일) 국립 요요기 경기장 제1체육관 「아이돌 런웨이 컬렉션 2027 S/S」 출연 결정 · 라이브와 이날만의 런웨이 · 개장 11:00 / 개연 12:00 · YOAKE SPACE 앱 회원 선행 추첨 12/31(목) 23:59까지 (앱 회원 가입 필요)', url: `${O}/live_information/detail/48719`, internal: '/schedule/', deadline: '2026-12-31T23:59', dl: '아이돌 런웨이 컬렉션(3/7) 앱 회원 선행' },
   // PR TIMES 000000980 (2026-12-11 19:00): KAWAII LAB. 5th project 「5EVER KAWAII」 — site kawaiilab-5th.com; single CD 4/7 with release events (CS: 2/23 ベルサール渋谷ガーデン B1F with SWEET STEADY);

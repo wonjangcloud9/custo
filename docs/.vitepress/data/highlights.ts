@@ -13,6 +13,13 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-14', kind: 'tv',
+    title: '【CDTV⚡️🧪】観てくれましたか👀👀 #CUTIESTREET #きゅーすと #PARTYTIME #カワラボ',
+    ko: 'CDTV 크리스마스 LOVE SONG Fes. 방송 후 공식 쇼츠 — 「CHU CHU CHU 연구중!」 지상파 첫 무대, 다음 주 12/21 CDTV에서는 「큐트한 큐-타이」',
+    url: 'https://www.youtube.com/shorts/HvitG1iyn1o', video: 'HvitG1iyn1o',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/14 공개',
+  },
+  {
     date: '2026-12-11', kind: 'feature',
     title: '【決定】㊗️🎉日本レコード大賞で #キュートなキューたい 歌唱します🎉㊗️ #CUTIESTREET #きゅーすと',
     ko: '12/30 일본 레코드대상 무대 확정 — 특별국제음악상 수상과 함께 「큐트한 큐-타이」를 불러요 (TBS 생방송 17:30~, 출연 시각은 미발표)',
