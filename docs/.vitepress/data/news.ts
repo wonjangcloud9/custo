@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // live_information/detail/48719 (schedule entry, 2026-12-14): YOAKE SPACE member lottery https://x.gd/cTrHk until 12/31(木) 23:59, app sign-up required
+  { date: '2026-12-14', tag: 'ticket', ja: '『第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC』出演決定', ko: '2027.3.7(일) 국립 요요기 경기장 제1체육관 「아이돌 런웨이 컬렉션 2027 S/S」 출연 결정 · 라이브와 이날만의 런웨이 · 개장 11:00 / 개연 12:00 · YOAKE SPACE 앱 회원 선행 추첨 12/31(목) 23:59까지 (앱 회원 가입 필요)', url: `${O}/live_information/detail/48719`, internal: '/schedule/', deadline: '2026-12-31T23:59', dl: '아이돌 런웨이 컬렉션(3/7) 앱 회원 선행' },
   // PR TIMES 000000980 (2026-12-11 19:00): KAWAII LAB. 5th project 「5EVER KAWAII」 — site kawaiilab-5th.com; single CD 4/7 with release events (CS: 2/23 ベルサール渋谷ガーデン B1F with SWEET STEADY);
   // BEST ALBUM vinyl 2/10 (limited); KAWAII LAB. × TOWER RECORDS CAFE in Shibuya/Nagoya/Umeda (dates TBA; pre-ordering at a store gives a cafe lottery serial); KAWAII LAB. MUSEUM in Harajuku, mid-Feb 2027
   { date: '2026-12-11', tag: 'release', ja: 'TEAM KAWAII LAB. 1stシングルCD『5EVER KAWAII♡』発売決定　KAWAII LAB. 5周年特設サイトもオープン（アソビシステム プレスリリース）', ko: 'KAWAII LAB. 5주년 프로젝트 「5EVER KAWAII」 시작 · 5개 그룹 합동 싱글 CD 2027.4.7 발매 (큐스트 곡도 수록) · 큐스트 대특전회 2/23 시부야 · 베스트 앨범 LP 2/10 한정 발매 · 타워레코드 콜라보 카페(시부야·나고야·우메다) · 하라주쿠 「KAWAII LAB. MUSEUM」 2월 중순 오픈', url: 'https://prtimes.jp/main/html/rd/p/000000980.000017258.html', internal: '/schedule/' },

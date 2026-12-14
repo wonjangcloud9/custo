@@ -102,6 +102,8 @@ export const events: CsEvent[] = [
   // official schedule detail 46375 (listed via the news post below)
   { date: '2026-12-13', time: '16:00', cat: 'live', ja: 'KAWAII LAB. Christmas SESSION 2026 DAY2', ko: '카와이랩 크리스마스 세션 (합동)', venue: '有明アリーナ', url: `${O}/news/detail/96002` },
   { date: '2026-12-14', time: '18:30', end: '21:30', cat: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマスLOVE SONG Fes.』', ko: 'TV 출연 · CDTV 크리스마스 특집 (TEAM KAWAII LAB. · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 · 출연 시각은 미발표)', url: `${O}/news/detail/98170`, song: 'CHU CHU CHU研究中！（지상파 첫 공개）' },
+  // official news 99481 (on the Dec 2026 schedule list 2026-12-14): 12/14(月)24:15〜 = 12/15 00:15 JST, KAWAII LAB. 5 groups' fitness-test segment
+  { date: '2026-12-15', time: '00:15', cat: 'tv', ja: 'テレビ朝日『START UP！ドリームエンタ』', ko: 'TV 출연 · 12/14(월) 심야 24:15 「드림엔타」 · KAWAII LAB. 5개 그룹 「체력 측정」 대결 (악력·윗몸 앞으로 굽히기·윗몸 일으키기 3종목, 누가 1등일지 예상하며 보기)', url: `${O}/news/detail/99481` },
   { date: '2026-12-17', cat: 'event', ja: '1stアルバム発売記念 スペシャル抽選イベント（すきトーク）', ko: '앨범 발매 기념 영상 토크 추첨 이벤트', url: 'https://cutiestreet.asobisystem.com/feature/1stalbumcutieland' },
   // official schedule detail 99248 (Dec list, 2026-12-11): all eight surprise-appear in the 透明カラオケBOX 年間王者決定戦 corner; Emiru in studio + gets pranked; Risa·Miyu in studio
   { date: '2026-12-17', time: '18:30', cat: 'tv', ja: 'TBSテレビ『ニンゲン観察バラエティ モニタリング』', ko: 'TV 출연 · TBS 「모니터링」 · 8명 전원 「투명 노래방 BOX 연간 왕자 결정전」 깜짝 등장 + 에미루 스튜디오 출연·몰래카메라 + 리사·미유 스튜디오 출연', with: ['emiru', 'risa', 'miyu'], url: `${O}/news/detail/99248` },
@@ -139,6 +141,8 @@ export const events: CsEvent[] = [
   // Oricon (https://www.oricon.co.jp/news/2496769/full/), both 2026-12-02 14:00: OPEN 10:00 / START 11:15 (every day), グラマシーパーク特設会場,
   // ¥11,900 incl. a 1-Day Studio Pass (age 4+), ローチケ, general sale for the CUTIE STREET / CANDY TUNE days 2027-02-06 12:00. Seven acts this year, CANDY TUNE on 2/28.
   { date: '2027-02-27', time: '11:15', cat: 'live', ja: 'ユニ春！ライブ 2027', ko: 'USJ 학생 응원 캠페인 「유니하루」 스페셜 라이브 · 작년에 이어 두 번째 출연 (개장 10:00 · 11,900엔, 1데이 스튜디오 패스 포함 · 유료 FC 선행 12/23 18:00부터 · 일반 판매 2027.2.6 12:00 로치케)', venue: 'ユニバーサル・スタジオ・ジャパン グラマシーパーク特設会場', url: `${O}/live_information/detail/48193` },
+  // official schedule detail 48719 (on the Mar 2027 list 2026-12-14): OPEN 11:00 / START 12:00 per the detail fields (the post text swaps 開演/開場); YOAKE SPACE member lottery until 12/31 23:59; idolrunwaycollection.jp
+  { date: '2027-03-07', time: '12:00', cat: 'live', ja: '第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC', ko: '아이돌 런웨이 컬렉션(IRC) 2027 S/S 출연 결정 · 라이브와 이날만의 런웨이 (개장 11:00 · YOAKE SPACE 앱 회원 선행 추첨 12/31 23:59까지)', venue: '国立代々木競技場 第一体育館', url: `${O}/live_information/detail/48719` },
   // March–April 2027 — official schedule month pages (month=3, 4), detail pages checked 2026-11-17
   { date: '2027-03-08', cat: 'live', ja: 'ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience', ko: '첫 하와이 · ASOBIEXPO (시간 미발표 · 공식 FC 투어 3차 추첨 11/20–11/29, 일반 티켓 2026년 12월경 예정)', venue: 'TOM MOFFATT WAIKIKI SHELL', url: `${O}/live_information/detail/43881` },
   // official schedule detail 47809 — on the March 2027 month page since about 11/21 but only found on 11/30: it sat outside schedcheck's old 3-month window (now 8).
