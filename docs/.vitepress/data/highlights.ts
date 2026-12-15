@@ -13,6 +13,13 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-15', kind: 'feature',
+    title: '韓国語で歌っています🌈🎤 우리는 한국어로 노래하고 있습니다🌈🎤#キュートなキューたい #CUTIESTREET #きゅーすと#포켓몬스터  #포켓몬애니메이션 #원더보야지',
+    ko: '「큐트한 큐-타이」 한국어 버전 「동글동글 동글이」를 부르는 공식 쇼츠 — 재능TV 「포켓몬스터: 원더보야지」 엔딩 곡이에요',
+    url: 'https://www.youtube.com/shorts/1DrDRKfczD4', video: '1DrDRKfczD4',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/15 공개',
+  },
+  {
     date: '2026-12-14', kind: 'tv',
     title: '【CDTV⚡️🧪】観てくれましたか👀👀 #CUTIESTREET #きゅーすと #PARTYTIME #カワラボ',
     ko: 'CDTV 크리스마스 LOVE SONG Fes. 방송 후 공식 쇼츠 — 「CHU CHU CHU 연구중!」 지상파 첫 무대, 다음 주 12/21 CDTV에서는 「큐트한 큐-타이」',

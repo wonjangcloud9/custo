@@ -104,6 +104,12 @@ export const events: CsEvent[] = [
   { date: '2026-12-14', time: '18:30', end: '21:30', cat: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマスLOVE SONG Fes.』', ko: 'TV 출연 · CDTV 크리스마스 특집 (TEAM KAWAII LAB. · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 · 출연 시각은 미발표)', url: `${O}/news/detail/98170`, song: 'CHU CHU CHU研究中！（지상파 첫 공개）' },
   // official news 99481 (on the Dec 2026 schedule list 2026-12-14): 12/14(月)24:15〜 = 12/15 00:15 JST, KAWAII LAB. 5 groups' fitness-test segment
   { date: '2026-12-15', time: '00:15', cat: 'tv', ja: 'テレビ朝日『START UP！ドリームエンタ』', ko: 'TV 출연 · 12/14(월) 심야 24:15 「드림엔타」 · KAWAII LAB. 5개 그룹 「체력 측정」 대결 (악력·윗몸 앞으로 굽히기·윗몸 일으키기 3종목, 누가 1등일지 예상하며 보기)', url: `${O}/news/detail/99481` },
+  // official schedule detail 48775 (Dec list, 2026-12-15): 12/15(火)15:00〜 on YouTube, birthday costume
+  { date: '2026-12-15', time: '15:00', cat: 'event', ja: '古澤里紗 生誕オンライン特典会', ko: '리사 생탄 기념 온라인 특전회 (생탄 의상 · 빙고 추첨 · CUTIE STREET YouTube)', venue: 'CUTIE STREET YouTube', url: `${O}/live_information/detail/48775`, with: ['risa'] },
+  // official news 99671 (Dec list, 2026-12-15): Ayano's first appearance, 8:00–9:55
+  { date: '2026-12-17', time: '08:00', end: '09:55', cat: 'tv', ja: 'TBSテレビ『ラヴィット！』', ko: 'TV 출연 · TBS 아침 방송 「라빗!」 · 아야노 첫 출연', with: ['ayano'], url: `${O}/news/detail/99671` },
+  // official schedule detail 48776 (Dec list, 2026-12-15): 12/17(木)12:30〜, Christmas costume 2026; signed items paid-FC only, bingo print cheki open to all
+  { date: '2026-12-17', time: '12:30', cat: 'event', ja: 'CUTIE STREET クリスマス オンライン特典会', ko: '크리스마스 온라인 특전회 (2026 크리스마스 의상 · 빙고 추첨 · 사인 상품은 유료 FC 한정, 빙고 프린트 체키는 누구나)', venue: 'CUTIE STREET YouTube', url: `${O}/live_information/detail/48776` },
   { date: '2026-12-17', cat: 'event', ja: '1stアルバム発売記念 スペシャル抽選イベント（すきトーク）', ko: '앨범 발매 기념 영상 토크 추첨 이벤트', url: 'https://cutiestreet.asobisystem.com/feature/1stalbumcutieland' },
   // official schedule detail 99248 (Dec list, 2026-12-11): all eight surprise-appear in the 透明カラオケBOX 年間王者決定戦 corner; Emiru in studio + gets pranked; Risa·Miyu in studio
   { date: '2026-12-17', time: '18:30', cat: 'tv', ja: 'TBSテレビ『ニンゲン観察バラエティ モニタリング』', ko: 'TV 출연 · TBS 「모니터링」 · 8명 전원 「투명 노래방 BOX 연간 왕자 결정전」 깜짝 등장 + 에미루 스튜디오 출연·몰래카메라 + 리사·미유 스튜디오 출연', with: ['emiru', 'risa', 'miyu'], url: `${O}/news/detail/99248` },
@@ -111,6 +117,9 @@ export const events: CsEvent[] = [
   // Group trees carry the members' message ornaments; which members visit the Holiday Studio, and when, is not stated. Goods lineup to follow on KAWAII LAB.'s SNS.
   { date: '2026-12-18', time: '18:00', end: '21:00', cat: 'other', ja: 'KAWAII LAB.『Merry KAWAII X\'mas』（〜12/25）', ko: 'KAWAII LAB. 크리스마스 이벤트 · 입장 무료 · 멤버 메시지 오너먼트로 꾸민 그룹별 트리, 포토 스폿, 한정 푸드·굿즈 (첫날 18:00–21:00 · 12/19–20 11:00–21:00 · 12/21–25 11:00–20:00 · 멤버 방문 일정은 발표 없음)', venue: 'MIYASHITA PARK 渋谷区立宮下公園 芝生ひろば', url: 'https://kawaiilab.asobisystem.com/news/detail/98812' },
   { date: '2026-12-19', cat: 'other', ja: '〜KAWAII LAB. 衣装展〜 KAWAII CLOSET 2026（〜1/31）', ko: '의상 전시 · 시부야/사카에/난바 hmv museum', venue: 'hmv museum 渋谷・栄・なんば', url: `${O}/news/detail/96078` },
+  // official schedule details 48770 / 48771 (Dec list, 2026-12-15): sales at sukisuki-shop until 12/16(水)23:59; Kana's starts 18:00頃
+  { date: '2026-12-22', time: '15:30', cat: 'event', ja: '佐野愛花 生誕オンライン特典会', ko: '아이카 생탄 기념 온라인 특전회 (생탄 의상 · 빙고 추첨 · 상품 접수 12/16 23:59까지)', venue: 'CUTIE STREET YouTube', url: `${O}/live_information/detail/48770`, with: ['aika'] },
+  { date: '2026-12-22', time: '18:00', cat: 'event', ja: '板倉可奈 生誕オンライン特典会', ko: '카나 생탄 기념 온라인 특전회 (18:00경 시작 · 생탄 의상 · 빙고 추첨 · 상품 접수 12/16 23:59까지)', venue: 'CUTIE STREET YouTube', url: `${O}/live_information/detail/48771`, with: ['kana'] },
   // news/detail/97775 (on the Dec list 2026-11-28, dated 12/25): broadcast 16:30–23:10, five KAWAII LAB. groups
   // official schedule detail 99590 (Dec list, 2026-12-15): 4-hour live broadcast, song stated in the post
   { date: '2026-12-21', time: '18:00', end: '22:00', cat: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマス年間ランキングFes.』', ko: 'TV 출연 · CDTV 크리스마스 연간 랭킹 페스 (4시간 생방송 · 「큐트한 큐-타이」 무대 · 출연 시각은 미발표)', url: `${O}/news/detail/99590`, song: 'キュートなキューたい' },

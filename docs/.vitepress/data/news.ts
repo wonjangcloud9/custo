@@ -19,6 +19,10 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // news/detail/99671 (Dec schedule list, 2026-12-15)
+  { date: '2026-12-15', tag: 'tv', ja: '増田彩乃 TBSテレビ『ラヴィット！』出演決定', ko: '12/17(목) 8:00~9:55 TBS 아침 방송 「라빗!」에 아야노 첫 출연', url: `${O}/news/detail/99671`, internal: '/members/ayano' },
+  // live_information/detail/48770 · 48771 · 48776 (Dec schedule list, 2026-12-15); Risa's 48775 was the same day 15:00
+  { date: '2026-12-15', tag: 'event', ja: '佐野愛花・板倉可奈 生誕オンライン特典会／クリスマス オンライン特典会 開催決定', ko: '온라인 특전회 3건 결정 · 12/17(목) 12:30 크리스마스 (2026 크리스마스 의상) · 12/22(화) 15:30 아이카 · 18:00경 카나 생탄 기념 (생탄 의상) · 아이카·카나 상품은 SUKISUKI SHOP에서 12/16(수) 23:59까지 · 리사 생탄 특전회는 12/15 15:00 진행', url: `${O}/live_information/detail/48770`, internal: '/schedule/', deadline: '2026-12-16T23:59', dl: '아이카·카나 생탄 온라인 특전회 상품 접수' },
   // news/detail/99590 (Dec schedule list, 2026-12-15): 12/21(月)18:00〜22:00 live, song キュートなキューたい
   { date: '2026-12-15', tag: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマス年間ランキングFes.』出演決定', ko: '12/21(월) 18:00~22:00 TBS 「CDTV 라이브! 라이브! 크리스마스 연간 랭킹 페스」 출연 결정 · 4시간 생방송에서 「큐트한 큐-타이」 무대 (12/14 LOVE SONG Fes.에 이어 2주 연속 CDTV)', url: `${O}/news/detail/99590`, internal: '/year-end/' },
   // live_information/detail/48719 (schedule entry, 2026-12-14): YOAKE SPACE member lottery https://x.gd/cTrHk until 12/31(木) 23:59, app sign-up required
