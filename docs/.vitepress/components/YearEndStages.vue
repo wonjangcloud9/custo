@@ -9,7 +9,7 @@ import WatchInKorea from './WatchInKorea.vue'
 // schedule + broadcaster pages), so a new booking or an announced song shows up here with the next today update.
 // Verified 11/29: FNS歌謡祭 2026 lineup (5th round, 11/24) does not include CUTIE STREET — not listed.
 const Y = '2026-12'
-const SPECIAL = /SUPERLIVE|うたコン|Venue101|レコード大賞|紅白|FNS|CDTV|ベストアーティスト|音楽祭/
+const SPECIAL = /SUPERLIVE|うたコン|Venue101|レコード大賞|紅白|FNS|CDTV|ベストアーティスト|音楽祭|今年イチバン聴いた歌/
 const list = events.filter((e) => e.date.startsWith(Y) && ((e.cat === 'tv' && SPECIAL.test(e.ja)) || e.cat === 'live')).sort(byDayTime)
 const tv = list.filter((e) => e.cat === 'tv')
 const lives = list.filter((e) => e.cat === 'live')
@@ -20,9 +20,10 @@ const NOTES: Record<string, { t: string; src: string }[]> = {
   '2026-12-12': [{ t: '홍백 출장 발표 회견의 뒷모습 영상에 나와요 (Ayumu Imazu · Aぇ! group · マカロニえんぴつ도 함께)', src: 'https://x.com/nhk_venue101/status/2129222511242215861' }],
   '2026-12-14': [{ t: 'TEAM KAWAII LAB.으로 출연 · FRUITS ZIPPER · CANDY TUNE · SWEET STEADY와 함께 무대에 서요', src: 'https://cutiestreet.asobisystem.com/news/detail/98170' }],
   '2026-12-21': [{ t: '크리스마스 직전 4시간 생방송 · 「キュートなキューたい」 무대 · 12/14에 이어 2주 연속 CDTV', src: 'https://cutiestreet.asobisystem.com/news/detail/99590' }],
-  '2026-12-25': [{ t: '작년에 이어 SUPERLIVE 출연 · KAWAII LAB. 5개 그룹이 함께 나와요', src: 'https://cutiestreet.asobisystem.com/news/detail/97775' }, { t: '마쿠하리 멧세 이벤트홀에서 생방송 · 유료 FC 회원 방청 모집(추첨)은 12/13 23:59까지', src: 'https://cutiestreet.asobisystem.com/news/detail/98742' }],
+  '2026-12-25': [{ t: '작년에 이어 SUPERLIVE 출연 · KAWAII LAB. 5개 그룹이 함께 나와요', src: 'https://cutiestreet.asobisystem.com/news/detail/97775' }, { t: '마쿠하리 멧세 이벤트홀에서 생방송 · 유료 FC 회원 방청 모집(추첨)은 12/13 23:59까지', src: 'https://cutiestreet.asobisystem.com/news/detail/98742' }, { t: '12/18 출연 60팀의 곡 발표 · KAWAII LAB. 5개 그룹이 메들리로 이어 불러요 — 「わたしの一番かわいいところ」 「倍倍FIGHT!」 「SWEET STEP」 「キュートなキューたい」(큐스트) 「もっと、キラッと」', src: 'https://nishispo.nishinippon.co.jp/article/1067252' }],
+  '2026-12-28': [{ t: 'きゃりーぱみゅぱみゅ · FRUITS ZIPPER와 함께 하라주쿠를 무대로 · 상업시설 「ハラカド」 「オモカド」를 통째로 빌린 하루뿐인 스페셜 스테이지', src: 'https://www.thefirsttimes.jp/news/0000940280/' }, { t: '17:30부터 5시간 반 생방송 · 공식 출연 공지', src: 'https://cutiestreet.asobisystem.com/news/detail/99908' }],
   '2026-12-30': [{ t: '특별국제음악상 수상 (CORTIS · Number_i와 함께, 11/21 발표)', src: 'https://www.oricon.co.jp/news/2494363/full/' }, { t: '무대에서 「キュートなキューたい」 가창 확정 (12/11 공식 쇼츠)', src: 'https://www.youtube.com/shorts/PcU9tS2z_tw' }],
-  '2026-12-31': [{ t: '紅組 · 첫 출장 (같은 KAWAII LAB.의 FRUITS ZIPPER도 紅組). 곡 순서·전후반은 보통 12월 하순 발표', src: 'https://mdpr.jp/music/detail/4875525' }],
+  '2026-12-31': [{ t: '紅組 · 첫 출장 (같은 KAWAII LAB.의 FRUITS ZIPPER도 紅組). 곡 순서·전후반은 보통 12월 하순 발표', src: 'https://mdpr.jp/music/detail/4875525' }, { t: '12/18 곡목 발표 · 데뷔곡 「かわいいだけじゃだめですか？」로 첫 紅白 무대 (FRUITS ZIPPER는 「はちゃめちゃわちゃライフ！」)', src: 'https://realsound.jp/2026/12/post-2620473.html' }],
 }
 
 const clock = useClock()
@@ -103,7 +104,8 @@ const nextUp = computed(() => list.find((e) => endMs(e) > now.value) ?? null)
 .ye-body > * { margin: 0 !important; }
 .ye-ch { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: #a33366; }
 .ye-body h3 { margin: 2px 0 6px !important; padding: 0 !important; font-size: 17px !important; line-height: 1.4; color: #3a2340; }
-.ye-song { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: #5a4060; }
+.ye-song { font-size: 13.5px; line-height: 1.6; color: #5a4060; }
+.ye-song :deep(svg) { vertical-align: -2px; margin-right: 4px; }
 .ye-song b { color: #c2185b; }
 .ye-notes { margin: 6px 0 0 !important; padding-left: 18px !important; font-size: 13.5px; color: #4a3050; }
 .ye-notes li { margin: 2px 0 !important; }

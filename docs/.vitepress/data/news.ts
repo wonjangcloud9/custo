@@ -19,6 +19,21 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // NHK announced the 紅白 song list on 2026-12-18 (Real Sound's list read 12/19 01:10; also asahi / mainichi). Order and halves not out yet.
+  { date: '2026-12-18', tag: 'tv', ja: '『第77回NHK紅白歌合戦』曲目決定　CUTIE STREETは「かわいいだけじゃだめですか？」（Real Sound）', ko: '12/31 홍백가합전 곡목 발표 · 큐스트는 데뷔곡 「かわいいだけじゃだめですか？」로 첫 홍백 무대 · 같은 소속사 FRUITS ZIPPER는 「はちゃめちゃわちゃライフ！」, 캬리 파뮤파뮤는 2곡 메들리 · 곡 순서는 미발표', url: 'https://realsound.jp/2026/12/post-2620473.html', internal: '/kohaku/' },
+  // Mステ SUPER LIVE 2026 (12/25): songs for all 60 acts, 2026-12-18 — KAWAII LAB.（FRUITS ZIPPER・CANDY TUNE・SWEET STEADY・CUTIE STREET・MORE STAR）
+  // 「KAWAII LAB.SPメドレー『わたしの一番かわいいところ・倍倍FIGHT!・SWEET STEP・キュートなキューたい・もっと、キラッと』」. Timetable not out.
+  { date: '2026-12-18', tag: 'tv', ja: '『Mステ SUPER LIVE』全60組出演者＆楽曲を一挙解禁　KAWAII LAB.は5組でSPメドレー（西スポWEB OTTO!）', ko: '12/25 M스테 SUPER LIVE 출연 60팀의 곡 발표 · KAWAII LAB. 5개 그룹이 「KAWAII LAB. SP 메들리」로 한 무대 — 큐스트 곡은 「큐트한 큐-타이」 · 출연 시각은 미발표', url: 'https://nishispo.nishinippon.co.jp/article/1067252', internal: '/year-end/' },
+  // news/detail/99908 (Dec schedule list, read 2026-12-19); second line-up round 12/18: thefirsttimes.jp/news/0000940280/ (Harajuku 'jack' with ハラカド・オモカド)
+  { date: '2026-12-18', tag: 'tv', ja: '日本テレビ『発表！今年イチバン聴いた歌〜年間ミュージックアワード 2026〜』出演決定', ko: '12/28(월) 17:30~22:54 니혼TV 「발표! 올해 가장 많이 들은 노래 ~연간 뮤직 어워드 2026~」 출연 결정 · 캬리 파뮤파뮤·FRUITS ZIPPER와 함께 하라주쿠를 점령하는 하루뿐인 스페셜 스테이지 · 가창곡은 미발표', url: `${O}/news/detail/99908`, internal: '/year-end/' },
+  // ASOBISYSTEM press release (PR TIMES 000000984, 2026-12-18 21:50): opening ceremony with seven members of four groups — CUTIE STREET: 板倉可奈・桜庭遥花
+  { date: '2026-12-18', tag: 'event', ja: 'KAWAII LAB.のクリスマスイベント「Merry KAWAII X\'mas」が本日開幕！4グループから7名のメンバーが登壇し、クリスマスツリーの森を点灯！（アソビシステム プレスリリース）', ko: '「Merry KAWAII X\'mas」 12/18 개막 · 오프닝 세리머니에 큐스트 카나·하루카 등 4개 그룹 7명이 올라 크리스마스 트리 숲을 점등 · 시부야 미야시타 파크에서 12/25까지, 입장 무료 · 소원 오너먼트 500엔 · 오너먼트 만들기 1,500엔 · 리스 만들기 2,500엔', url: 'https://prtimes.jp/main/html/rd/p/000000984.000017258.html', internal: '/schedule/' },
+  // live_information/detail/48842 (May 2027 schedule list, read 2026-12-19); the festival's first line-up (26 acts) came on 2026-12-17
+  { date: '2026-12-17', tag: 'event', ja: '『JAPAN JAM 2027』出演決定', ko: '2027.5.1(토) 지바시 소가 스포츠 공원 「JAPAN JAM 2027」 출연 결정 · 3년 연속 출연 · 출연 시각은 미발표', url: `${O}/live_information/detail/48842`, internal: '/schedule/' },
+  // news/detail/99793 (Dec schedule list, read 2026-12-19): MAGAZINE, on sale 12/17(木)
+  { date: '2026-12-17', tag: 'info', ja: '『LARME 071 Winter2027』桜庭遥花 掲載', ko: '12/17 발매 잡지 「LARME 071 Winter2027」에 하루카 등장 · 《SWEET TEXTURES》 기획, 나가하마 히로나와 함께 촬영', url: `${O}/news/detail/99793`, internal: '/members/haruka' },
+  // live_information/detail/48783 (Mar 2027 schedule list, read 2026-12-19); TGC's own announcement 2026-12-16 (girlswalker.com/archives/331985/)
+  { date: '2026-12-16', tag: 'event', ja: '『第44回 マイナビ 東京ガールズコレクション 2027 SPRING/SUMMER』出演決定', ko: '2027.3.6(토) 국립 요요기 경기장 제1체육관 「마이나비 TGC 2027 S/S」 출연 결정 · KAWAII LAB. 5주년 기념, 5개 그룹이 함께 서는 하루뿐인 스페셜 스테이지 · 개장 12:00 / 개연 14:00 · 다음 날 3/7 IRC도 같은 곳', url: `${O}/live_information/detail/48783`, internal: '/schedule/' },
   // news/detail/99671 (Dec schedule list, 2026-12-15)
   { date: '2026-12-15', tag: 'tv', ja: '増田彩乃 TBSテレビ『ラヴィット！』出演決定', ko: '12/17(목) 8:00~9:55 TBS 아침 방송 「라빗!」에 아야노 첫 출연', url: `${O}/news/detail/99671`, internal: '/members/ayano' },
   // live_information/detail/48770 · 48771 · 48776 (Dec schedule list, 2026-12-15); Risa's 48775 was the same day 15:00

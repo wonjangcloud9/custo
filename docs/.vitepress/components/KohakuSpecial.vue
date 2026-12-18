@@ -65,8 +65,8 @@ const xIntent = computed(() => `https://x.com/intent/post?text=${encodeURICompon
           <dt>일시</dt><dd>2026년 12월 31일(목) 19:20 – 23:45 (JST)</dd>
           <dt>채널</dt><dd>NHK 総合 · BSP4K · BS8K · NHK AM(라디오) 생방송</dd>
           <dt>한국에서</dt><dd>시차 없음 · 한국 TV 편성은 확인 전 · <a class="src-a" href="#watch-korea">TV로 보는 법 ↓</a></dd>
-          <dt>歌唱曲</dt><dd>공식 발표 대기 중 — 발표되면 업데이트할게요</dd>
-          <dt>함께</dt><dd>같은 소속사 <span lang="ja">きゃりーぱみゅぱみゅ</span> · FRUITS ZIPPER도 출장 <a class="src-a" href="https://www.oricon.co.jp/news/2492591/full/" target="_blank" rel="noopener">(ORICON)</a></dd>
+          <dt>歌唱曲</dt><dd><a class="song-a" :href="withBase('/discography/kawaii-dake')"><b lang="ja">かわいいだけじゃだめですか？</b></a> · 데뷔곡으로 첫 紅白 무대에 서요 (12/18 발표 · 곡 순서는 아직) <a class="src-a" href="https://realsound.jp/2026/12/post-2620473.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
+          <dt>함께</dt><dd>같은 소속사 <span lang="ja">きゃりーぱみゅぱみゅ</span>(<span lang="ja">Pang Pang Pang・PONPONPON</span>) · FRUITS ZIPPER(<span lang="ja">はちゃめちゃわちゃライフ！</span>)도 출장 <a class="src-a" href="https://www.oricon.co.jp/news/2492591/full/" target="_blank" rel="noopener">(ORICON)</a></dd>
         </dl>
         <a class="src" href="https://mdpr.jp/music/detail/4875525" target="_blank" rel="noopener">출처: 모델프레스 ↗</a>
         <div style="margin-top: 12px"><ShareButton title="CUTIE STREET 紅白 첫 출장 특집" text="12/31 19:20 JST 第77回 NHK紅白歌合戦 카운트다운" label="특집 공유하기" /></div>
@@ -178,5 +178,6 @@ figcaption { margin-top: 8px; font-size: 12.5px; color: #735779; }
 }
 @media (prefers-reduced-motion: reduce) { .digit, .note, .dot { animation: none; } .note { transition: none; } }
 .src-a { font-size: 12px; color: #a33366 !important; }
+.song-a { color: #a50e2a !important; text-decoration: underline; text-underline-offset: 3px; }
 .h3-ico { vertical-align: -0.15em; color: #c92f69; --ico-fill: #ffd3e4; }
 </style>

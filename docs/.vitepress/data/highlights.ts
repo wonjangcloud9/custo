@@ -13,6 +13,48 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-18', kind: 'press',
+    title: '『第77回NHK紅白歌合戦』曲目決定 Ado、Mrs. GREEN APPLE、M!LK、きゃりーぱみゅぱみゅらメドレー披露',
+    ko: '홍백 곡목 발표 — 큐스트는 데뷔곡 「かわいいだけじゃだめですか？」로 12/31 첫 홍백 무대에 서요 (곡 순서는 아직)',
+    url: 'https://realsound.jp/2026/12/post-2620473.html',
+    source: 'Real Sound 2026/12/18 (NHK 발표 곡목 일람)',
+  },
+  {
+    date: '2026-12-18', kind: 'press',
+    title: '『Mステ SUPER LIVE』全60組出演者＆楽曲を一挙解禁　STARTO勢名曲コラボメドレーも【一覧あり】',
+    ko: '12/25 M스테 SUPER LIVE 곡 발표 — KAWAII LAB. 5개 그룹이 SP 메들리로 한 무대, 큐스트 곡은 「큐트한 큐-타이」',
+    url: 'https://nishispo.nishinippon.co.jp/article/1067252',
+    source: '西スポWEB OTTO! 2026/12/18 (출연 60팀 곡 일람)',
+  },
+  {
+    date: '2026-12-18', kind: 'press',
+    title: 'ふるっぱー月足天音 ＆ きゅーすと佐野愛花、サンタ衣装で小池都知事と点灯式',
+    ko: '아이카가 FRUITS ZIPPER 츠키아시 아마네와 산타 의상으로 오다이바 「TokyoBay Light Wish」 오프닝 세리머니 점등식에 참석 (도쿄도지사와 함께)',
+    url: 'https://www.youtube.com/watch?v=mYxoXVO2HYA', video: 'mYxoXVO2HYA',
+    source: 'vois 공식 YouTube 12/18 · WEBザテレビジョン thetv.jp/news/detail/1469628/',
+  },
+  {
+    date: '2026-12-18', kind: 'press',
+    title: 'CUTIE STREET板倉可奈「家ではかわいいデコレーション担当」　FRUITS ZIPPER櫻井優衣らと「KAWAII LAB.」オープニングセレモニーに登場',
+    ko: '카나·하루카가 시부야 미야시타 파크 「Merry KAWAII X\'mas」 오프닝 세리머니에 올라 크리스마스 트리 숲을 점등 — 이벤트는 12/25까지, 입장 무료',
+    url: 'https://www.youtube.com/watch?v=LJ0VMAgDGDg', video: 'LJ0VMAgDGDg',
+    source: 'MANTAN TV 공식 YouTube 12/18 · 아소비시스템 보도자료 PR TIMES 000000984',
+  },
+  {
+    date: '2026-12-17', kind: 'tv',
+    title: '【モニタリング出演中🌈】透明カラオケBOX全国大会にサプライズ登場‼️‼️ どうだった可奈？？👀👀 #かわいいだけじゃだめですか？ #CUTIESTREET #きゅーすと',
+    ko: 'TBS 「모니터링」 방송 중 올라온 공식 쇼츠 — 「투명 노래방 BOX」 전국 대회에 깜짝 등장한 날',
+    url: 'https://www.youtube.com/shorts/QPZI9Coc1bw', video: 'QPZI9Coc1bw',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/17 공개',
+  },
+  {
+    date: '2026-12-16', kind: 'feature',
+    title: '女の子達、撮影の裏側 | 소녀들의 촬영 현장 뒷이야기#キュートなキューたい #CUTIESTREET #きゅーすと#포켓몬스터  #포켓몬애니메이션 #원더보야지',
+    ko: '한국어 자막이 붙은 공식 쇼츠 — 「큐트한 큐-타이」 한국어 버전(재능TV 「포켓몬스터: 원더보야지」 엔딩) 촬영 현장 뒷이야기 · 같은 날 「ご褒美しよっ！」 MV 메이킹(25분)도 공개',
+    url: 'https://www.youtube.com/shorts/FGo2a_-UL3E', video: 'FGo2a_-UL3E',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/16 공개',
+  },
+  {
     date: '2026-12-15', kind: 'feature',
     title: '韓国語で歌っています🌈🎤 우리는 한국어로 노래하고 있습니다🌈🎤#キュートなキューたい #CUTIESTREET #きゅーすと#포켓몬스터  #포켓몬애니메이션 #원더보야지',
     ko: '「큐트한 큐-타이」 한국어 버전 「동글동글 동글이」를 부르는 공식 쇼츠 — 재능TV 「포켓몬스터: 원더보야지」 엔딩 곡이에요',

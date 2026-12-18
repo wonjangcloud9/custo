@@ -2,3 +2,4 @@
 # loop/schedcheck.py treats these as known. Releases the site uses are found through the number in its data/components.
 000000971
 nhk 423223
+nhk 428889  # 12/24 ピンク・レディー紅白スペシャル — not the group
