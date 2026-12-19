@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // news/detail/100021 (news p1, read 2026-12-20 04:00): item list is an image on the post; payment = cash / au PAY·PayPay / cards / IC
+  { date: '2026-12-18', tag: 'event', ja: '12/27（日）「COUNTDOWN JAPAN 26/27」CUTIE STREET 物販情報', ko: '12/27(일) 카운트다운 재팬 26/27 굿즈 판매 안내 · 마쿠하리 멧세 아티스트 굿즈 매장 9:30~20:00 · 큐스트 무대는 GALAXY STAGE 13:10~ · 현금·PayPay·카드·교통계 IC 결제 가능 · 품목·구매 수량 제한은 공식 페이지 이미지 참고', url: `${O}/news/detail/100021`, internal: '/schedule/' },
   // NHK announced the 紅白 song list on 2026-12-18 (Real Sound's list read 12/19 01:10; also asahi / mainichi). Order and halves not out yet.
   { date: '2026-12-18', tag: 'tv', ja: '『第77回NHK紅白歌合戦』曲目決定　CUTIE STREETは「かわいいだけじゃだめですか？」（Real Sound）', ko: '12/31 홍백가합전 곡목 발표 · 큐스트는 데뷔곡 「かわいいだけじゃだめですか？」로 첫 홍백 무대 · 같은 소속사 FRUITS ZIPPER는 「はちゃめちゃわちゃライフ！」, 캬리 파뮤파뮤는 2곡 메들리 · 곡 순서는 미발표', url: 'https://realsound.jp/2026/12/post-2620473.html', internal: '/kohaku/' },
   // Mステ SUPER LIVE 2026 (12/25): songs for all 60 acts, 2026-12-18 — KAWAII LAB.（FRUITS ZIPPER・CANDY TUNE・SWEET STEADY・CUTIE STREET・MORE STAR）
