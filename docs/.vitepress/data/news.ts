@@ -34,6 +34,8 @@ export const news: News[] = [
   { date: '2026-12-17', tag: 'event', ja: '『JAPAN JAM 2027』出演決定', ko: '2027.5.1(토) 지바시 소가 스포츠 공원 「JAPAN JAM 2027」 출연 결정 · 3년 연속 출연 · 출연 시각은 미발표', url: `${O}/live_information/detail/48842`, internal: '/schedule/' },
   // news/detail/99793 (Dec schedule list, read 2026-12-19): MAGAZINE, on sale 12/17(木)
   { date: '2026-12-17', tag: 'info', ja: '『LARME 071 Winter2027』桜庭遥花 掲載', ko: '12/17 발매 잡지 「LARME 071 Winter2027」에 하루카 등장 · 《SWEET TEXTURES》 기획, 나가하마 히로나와 함께 촬영', url: `${O}/news/detail/99793`, internal: '/members/haruka' },
+  // Host-side sale step for the 3/17 two-man (schedule detail 47809): not posted on the group's site — LDH's notice gene.exfamily.jp/s/ldh04/news/detail/251192, re-read 2026-12-20 12:40.
+  { date: '2026-12-16', tag: 'ticket', ja: 'GENERATIONS TWO MAN LIVE 2027 "OFF WE GO!!" ローソンチケット先行・ticketbook先行（主催 LDH 告知）', ko: '3/17(수) GENERATIONS 투맨 라이브(Zepp Haneda) 로손 티켓·ticketbook 선행 추첨 12/16 15:00–12/20 23:00 · 1회 4장까지 · 전석 자유 12,100엔+드링크 · 다음은 일반 선행 12/30, 일반 발매 2027.2.13 (주최 LDH 공지 기준)', url: 'https://gene.exfamily.jp/s/ldh04/news/detail/251192', internal: '/schedule/', deadline: '2026-12-20T23:00', dl: 'GENERATIONS 투맨 라이브(3/17) 로손·ticketbook 선행' },
   // live_information/detail/48783 (Mar 2027 schedule list, read 2026-12-19); TGC's own announcement 2026-12-16 (girlswalker.com/archives/331985/)
   { date: '2026-12-16', tag: 'event', ja: '『第44回 マイナビ 東京ガールズコレクション 2027 SPRING/SUMMER』出演決定', ko: '2027.3.6(토) 국립 요요기 경기장 제1체육관 「마이나비 TGC 2027 S/S」 출연 결정 · KAWAII LAB. 5주년 기념, 5개 그룹이 함께 서는 하루뿐인 스페셜 스테이지 · 개장 12:00 / 개연 14:00 · 다음 날 3/7 IRC도 같은 곳', url: `${O}/live_information/detail/48783`, internal: '/schedule/' },
   // news/detail/99671 (Dec schedule list, 2026-12-15)
