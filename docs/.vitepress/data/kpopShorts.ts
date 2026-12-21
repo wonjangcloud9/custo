@@ -16,6 +16,7 @@ export interface KpopShort {
 }
 
 export const kpopShorts: KpopShort[] = [
+  { id: 'Wacj19tFLW0', date: '2026-12-20', kind: 'cover', artist: 'BOYNEXTDOOR', song: '#12378', members: ['haruka', 'emiru', 'risa'], note: '촬영 중간에 — 두 번째 #12378' },
   { id: 'V5xi2E5DWX8', date: '2026-12-14', kind: 'cover', artist: 'ILLIT', song: "You're Under Arrest", members: ['emiru', 'haruka'], note: '"사악한 미칸이 체포되었습니다" — 제목은 일본어·한국어 둘 다' },
   { id: 'jsD58RVeGsk', date: '2026-12-11', kind: 'cover', artist: 'A2O LITE', song: 'NEON', members: ['nagisa', 'kana'], note: '"Bright Room" 버전 — 나기사·카나 두 번째 NEON' },
   { id: 'h75KEuXe9iY', date: '2026-12-10', kind: 'cover', artist: 'A2O LITE', song: 'NEON', members: ['ayano', 'haruka'], note: '"Hard Work" — 둘째 NEON 챌린지' },

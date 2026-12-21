@@ -13,6 +13,20 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-21', kind: 'press',
+    title: '관광공사, 日 아이돌과 한국여행 캠페인…젊은 관광객 공략',
+    ko: '큐스트가 한국관광공사의 「한국여행 큐티 서포터」가 됐어요 — 경복궁·은평한옥마을을 다닌 한국 Vlog 2편이 캠페인 영상이에요',
+    url: 'https://www.yna.co.kr/view/AKR20261221021200030', video: 'LoM6aR6s71s',
+    source: '연합뉴스 2026/12/21 · VISITKOREA 일본어 특집 페이지',
+  },
+  {
+    date: '2026-12-20', kind: 'feature',
+    title: 'とある撮影の合間〜♪ 🩷桜庭遥花 🧡川本笑瑠 💛古澤里紗 #BOYNEXTDOOR #12378_challenge #CUTIESTREET #きゅーすと',
+    ko: '하루카·에미루·리사가 촬영 중간에 춘 BOYNEXTDOOR 「#12378」 챌린지 — 11/23에 이은 두 번째예요',
+    url: 'https://www.youtube.com/shorts/Wacj19tFLW0', video: 'Wacj19tFLW0',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/20 공개',
+  },
+  {
     date: '2026-12-18', kind: 'press',
     title: '『第77回NHK紅白歌合戦』曲目決定 Ado、Mrs. GREEN APPLE、M!LK、きゃりーぱみゅぱみゅらメドレー披露',
     ko: '홍백 곡목 발표 — 큐스트는 데뷔곡 「かわいいだけじゃだめですか？」로 12/31 첫 홍백 무대에 서요 (곡 순서는 아직)',

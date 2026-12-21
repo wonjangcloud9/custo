@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // KTO campaign page (VISITKOREA Japanese site, vcontsId=1596272) + Yonhap AKR20261221021200030, both read 2026-12-21 20:40. Survey prizes: 日本国内で受け取り可能な方 only.
+  { date: '2026-12-21', tag: 'event', ja: 'CUTIE STREETが「韓旅CUTIEサポーター」に就任　「CUTIEを見つける韓旅キャンペーン」開始（韓国観光公社 VISITKOREA）', ko: '큐스트가 한국관광공사 「한국여행 큐티 서포터」로 임명 · 「큐티를 발견하는 한국여행」 캠페인 12/21 시작, 2027년 3월까지 · 한국 Vlog 전·후편이 캠페인 영상 · 경품 설문은 일본에서 수령 가능한 사람만 응모', url: 'https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=1596272', internal: '/korea/#supporter' },
   // news/detail/100021 (news p1, read 2026-12-20 04:00): item list is an image on the post; payment = cash / au PAY·PayPay / cards / IC
   { date: '2026-12-18', tag: 'event', ja: '12/27（日）「COUNTDOWN JAPAN 26/27」CUTIE STREET 物販情報', ko: '12/27(일) 카운트다운 재팬 26/27 굿즈 판매 안내 · 마쿠하리 멧세 아티스트 굿즈 매장 9:30~20:00 · 큐스트 무대는 GALAXY STAGE 13:10~ · 현금·PayPay·카드·교통계 IC 결제 가능 · 품목·구매 수량 제한은 공식 페이지 이미지 참고', url: `${O}/news/detail/100021`, internal: '/schedule/' },
   // NHK announced the 紅白 song list on 2026-12-18 (Real Sound's list read 12/19 01:10; also asahi / mainichi). Order and halves not out yet.
