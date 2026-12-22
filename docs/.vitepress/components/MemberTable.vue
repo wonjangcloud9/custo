@@ -39,6 +39,12 @@ function sortBy(k: Key) {
   if (key.value === k) dir.value = dir.value === 1 ? -1 : 1
   else { key.value = k; dir.value = 1 }
 }
+const copied = ref('')
+async function copy(c: string) {
+  try { await navigator.clipboard.writeText(c) } catch { return }
+  copied.value = c
+  setTimeout(() => { if (copied.value === c) copied.value = '' }, 1400)
+}
 const COLS: { k: Key; label: string }[] = [
   { k: 'order', label: '#' }, { k: 'name', label: '멤버' }, { k: 'age', label: '나이' }, { k: 'height', label: '키' }, { k: 'bday', label: '생일 (D-day)' }, { k: 'from', label: '출신' },
 ]
@@ -70,11 +76,11 @@ const hMin = Math.min(...members.map((m) => m.height)), hMax = Math.max(...membe
           <td class="ht"><span class="hbar"><i :style="{ width: 30 + ((r.m.height - hMin) / (hMax - hMin)) * 70 + '%' }" /></span><span class="num">{{ r.m.height }}cm</span></td>
           <td class="num">{{ r.m.birthday.slice(5).replace('-', '/') }} <small v-if="r.dd !== null" :class="{ soon: r.dd <= 14 }"><template v-if="r.dd === 0"><Ico n="cake" duo size="1em" /> 오늘</template><template v-else>D-{{ r.dd }}</template></small></td>
           <td><span lang="ja">{{ r.m.birthplace }}</span> <small>{{ prefectureKo[r.m.birthplace] }}</small></td>
-          <td><span class="sw" aria-hidden="true" />{{ colorKo[r.m.colorName] }} <small lang="en">{{ r.m.colorName }}</small></td>
+          <td><span class="sw" aria-hidden="true" />{{ colorKo[r.m.colorName] }} <small lang="en">{{ r.m.colorName }}</small><button type="button" class="hex" :aria-label="`${r.m.ko} 컬러 코드 ${r.m.color} 복사`" @click="copy(r.m.color)">{{ copied === r.m.color ? '복사됨' : r.m.color }}</button></td>
         </tr>
       </TransitionGroup>
     </table>
-    <p class="src">출처: 생일 — <a href="https://cutiestreet.asobisystem.com/news/2" target="_blank" rel="noopener">공식 프로필</a> · 키·출신 — <a href="https://www.ticket.co.jp/entx/?p=5758" target="_blank" rel="noopener">ticket.co.jp</a>·Wikipedia(일본어) 등 비공식 매체(아야노 키는 매체마다 156/157cm) — 나이·D-day는 오늘 날짜 기준 자동 계산</p>
+    <p class="src">출처: 생일 — <a href="https://cutiestreet.asobisystem.com/news/2" target="_blank" rel="noopener">공식 프로필</a> · 키·출신 — <a href="https://www.ticket.co.jp/entx/?p=5758" target="_blank" rel="noopener">ticket.co.jp</a>·Wikipedia(일본어) 등 비공식 매체(아야노 키는 매체마다 156/157cm) — 나이·D-day는 오늘 날짜 기준 자동 계산 — 컬러 코드(#)는 공식 값이 아니라 이 사이트에서 쓰는 값이에요. 누르면 복사돼요</p>
   </div>
 </template>
 
@@ -102,6 +108,8 @@ tbody tr:hover { background: color-mix(in srgb, var(--mc) 8%, white) !important;
 td small { font-size: 11.5px; color: #735779; }
 small.soon { color: #fff; background: #c92f69; padding: 1px 7px; border-radius: 999px; font-weight: 800; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--mc); margin-right: 6px; vertical-align: -1px; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px color-mix(in srgb, var(--mc) 40%, white); }
+.hex { display: block; min-width: 76px; min-height: 28px; margin-top: 3px; padding: 0 8px; border-radius: 8px; background: #f8eef3; color: #5a4060; font-size: 12px; font-weight: 700; text-align: left; font-variant-numeric: tabular-nums; }
+.hex:hover { background: #f3dbe8; }
 .src { margin: 0 !important; padding: 8px 16px 12px; font-size: 11.5px; color: #735779; }
 @media (max-width: 700px) {
   .c-order { display: none; }

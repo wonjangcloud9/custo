@@ -31,7 +31,7 @@ const fmt = (d: string) => d.slice(5).replace('-', '.')
       <div class="tk-row">
         <template v-for="k in 2" :key="k">
           <a v-for="n in news.slice(0, 8)" :key="k + n.url" class="tk-item" :href="n.url" target="_blank" rel="noopener" :aria-hidden="k === 2" :tabindex="k === 2 ? -1 : 0">
-            <Ico :n="tagMeta[n.tag].ico" duo size="14" /><b>{{ fmt(n.date) }}</b>{{ n.ko }}
+            <Ico :n="tagMeta[n.tag].ico" duo size="14" /><b>{{ fmt(n.date) }}</b><JaText :t="n.ko" />
           </a>
         </template>
       </div>
@@ -59,7 +59,7 @@ const fmt = (d: string) => d.slice(5).replace('-', '.')
             <span class="tag"><Ico :n="tagMeta[n.tag].ico" duo size="13" /> {{ tagMeta[n.tag].ko }}</span>
             <span v-if="isNew(n.date)" class="new">NEW</span>
           </div>
-          <h3>{{ n.ko }}</h3>
+          <h3><JaText :t="n.ko" /></h3>
           <p v-if="showJa" class="ja" lang="ja">{{ n.ja }}</p>
           <div class="acts">
             <a :href="n.url" target="_blank" rel="noopener">원문 보기 ↗</a>

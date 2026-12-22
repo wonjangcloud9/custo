@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // Omotesando Hills release (Mori Building, PR TIMES 000000043.000072321 via jiji.com), read 2026-12-23; KAWAII LAB. site news 99661 (12/17) shows the goods
+  { date: '2026-12-22', tag: 'event', ja: '内藤ルネ×KAWAII LAB. 5周年展『DECODING KAWAII』開催（表参道ヒルズ プレスリリース）', ko: 'KAWAII LAB. 5주년 전시(1/9–1/24 오모테산도 힐즈) 굿즈 내용 공개 · 새 촬영 사진을 담은 공식 아트북, 멤버 손글씨를 인쇄한 수량 한정 프로필 노트 등 · 기간 중 힐즈 대상 39개 매장에서 구매하면 한정 스티커나 코스터 증정 · 입장 11:15–19:30', url: 'https://www.jiji.com/jc/article?k=000000043.000072321&g=prt', internal: '/kawaii-lab/' },
   // live_information/detail/48969 + asobiexpo.com, read 2026-12-23: 最速先行 12/22 12:00–1/5 23:59 (チケットぴあ); play-guide and general sales 後日発表
   { date: '2026-12-22', tag: 'ticket', ja: '『ASOBIEXPO OSAKA 2027』開催決定 & 最速先行受付開始', ko: '2027.4.27(화) 오사카성 홀 「ASOBIEXPO OSAKA 2027」 출연 결정 · 오사카 첫 개최 · 개장 15:00 / 개연 17:00 · 지정석 9,500엔 · 최속 선행(티켓피아) 12/22 12:00–1/5 23:59 · 일반 발매는 추후 발표', url: `${O}/live_information/detail/48969`, internal: '/schedule/', deadline: '2027-01-05T23:59', dl: 'ASOBIEXPO 오사카 최속 선행' },
   // news/detail/100340 + 100288 (Jan 2027 schedule list, read 2026-12-23)

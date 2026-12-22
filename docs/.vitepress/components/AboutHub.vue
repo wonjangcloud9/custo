@@ -3,13 +3,13 @@ import { withBase } from 'vitepress'
 import { members } from '../data/members'
 
 // Group introduction — every fact below comes from the official site / Wikipedia JA (see loop/ROADMAP.md).
-const FACTS = [
+const FACTS: { k: string; v: string; sub: string; link?: string }[] = [
   { k: '그룹명', v: 'CUTIE STREET', sub: 'キューティーストリート' },
   { k: '애칭', v: '큐스트', sub: 'きゅーすと' },
-  { k: '팬덤명', v: '큐테스트', sub: 'きゅーてすと' },
+  { k: '팬덤명', v: '큐테스트', sub: 'きゅーてすと · 뜻 보기 →', link: '/fanclub/#name' },
   { k: '데뷔', v: '2024.08.04', sub: 'TOKYO IDOL FESTIVAL 2024' },
   { k: '멤버', v: '8명', sub: '멤버마다 고유 컬러' },
-  { k: '소속', v: 'ASOBISYSTEM', sub: 'KAWAII LAB.' },
+  { k: '소속', v: 'ASOBISYSTEM', sub: 'KAWAII LAB. · 다섯 그룹 보기 →', link: '/kawaii-lab/' },
   { k: '프로듀서', v: '木村ミサ', sub: 'KAWAII LAB. 총괄 프로듀서' },
   { k: '컨셉', v: 'KAWAII MAKER', sub: '하라주쿠에서 세계로 KAWAII를' },
   { k: '데뷔곡', v: 'かわいいだけじゃだめですか？', sub: '2024.09.09 디지털' },
@@ -97,7 +97,7 @@ const QUIZ = [
     <section class="sec">
       <header class="sec-l"><span class="no">01</span><h2>프로필</h2><p>그룹 기본 정보</p></header>
       <div class="facts">
-        <div v-for="f in FACTS" :key="f.k" class="fact"><small>{{ f.k }}</small><b><JaText :t="f.v" /></b><span><JaText :t="f.sub" /></span></div>
+        <component :is="f.link ? 'a' : 'div'" v-for="f in FACTS" :key="f.k" class="fact" :href="f.link ? withBase(f.link) : undefined"><small>{{ f.k }}</small><b><JaText :t="f.v" /></b><span><JaText :t="f.sub" /></span></component>
       </div>
     </section>
 
@@ -179,6 +179,10 @@ const QUIZ = [
 .sec-l a { color: #a33366 !important; font-weight: 700; }
 .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .fact { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 20px; background: #fff; border: 1.5px solid #f6e0ea; animation: rise both linear; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+a.fact { color: inherit; text-decoration: none !important; }
+a.fact b { color: #2f1a35; }
+a.fact span { color: #a33366; font-weight: 700; }
+a.fact:hover { border-color: #c92f69; }
 .fact small { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: #a33366; }
 .fact b { font-size: 19px; line-height: 1.3; word-break: keep-all; }
 .fact b:lang(ja) { font-family: var(--cs-sans); font-size: 16px; }
