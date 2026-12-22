@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { members, colorKo } from './data/members'
+import { lyricsFor } from './data/lyrics'
 import { songs } from './data/songs'
 import { events, toIcs, endMs, startMs } from './data/events'
 import { cutieLand, officialUrl, releases } from './data/discography'
@@ -73,6 +74,7 @@ function jsonLd(path: string, title: string): object | object[] | null {
       offers: { '@type': 'Offer', price: 135000, priceCurrency: 'KRW', url: 'https://ticket.melon.com/performance/index.htm?prodId=213705' },
     })), crumbs([['홈', ''], ['큐스트 in KOREA', path]])]
   }
+  if (path === 'lyrics/') return crumbs([['홈', ''], ['디스코그래피', 'discography/'], ['가사 찾기', path]])
   if (path === 'goods/') return crumbs([['홈', ''], ['굿즈 파는 곳', path]])
   if (path === 'schedule/') {
     // upcoming concerts at a real venue (as of the build; the site is rebuilt at least every 6 h)
@@ -189,8 +191,9 @@ export default defineConfig({
     if (m) {
       const [y, mo, d] = m.birthday.split('-')
       // titles and snippets answer what people search (Search Console 11/21–12/5: '사노 아이카' 210 views and '에미루 키' without a click)
-      pageData.title = `${m.ko} 프로필 — 나이·키·생일·인스타 (${m.ja})`
-      pageData.description = `${m.ko}(${m.ja}) — 일본 아이돌 큐티스트리트(CUTIE STREET) 멤버. ${y}년 ${+mo}월 ${+d}일생, 키 ${m.height}cm, ${PREF_KO[m.birthplace] ?? m.birthplace} 출신, 멤버 컬러 ${colorKo[m.colorName]}(${m.colorName}), 인스타 @${m.instagram}. 직캠·공식 영상·출연·일정까지 한국어로 정리했어요. (${m.kana.replace(' ', '')} · ${m.en})`
+      const nick = ({ risa: '후리', haruka: '파루땅', nagisa: '나베짱' } as Record<string, string>)[m.id]
+      pageData.title = `${m.ko}${nick ? `(${nick})` : ''} 프로필 — 나이·키·생일·인스타 (${m.ja})`
+      pageData.description = `${m.ko}(${m.ja}) — 일본 아이돌 큐티스트리트(CUTIE STREET, 큐스토) 멤버${nick ? `, 별명 ${m.nicknameKo}` : ''}. ${y}년 ${+mo}월 ${+d}일생, 키 ${m.height}cm, ${PREF_KO[m.birthplace] ?? m.birthplace} 출신, 멤버 컬러 ${colorKo[m.colorName]}(${m.colorName}), 인스타 @${m.instagram}. 직캠·공식 영상·출연·일정까지 한국어로 정리했어요. (${m.kana.replace(' ', '')} · ${m.en})`
       return
     }
     const song = songs.find((x) => path === `discography/${x.id}`)
@@ -198,7 +201,7 @@ export default defineConfig({
       // the Korean title first where there is one, and '노래방 번호' where a machine has it: both are what Naver and Google suggest (2026-12-23)
       const kara = karaokeFor(song.id)
       const ko = KO_TITLE[song.id]
-      pageData.title = `${ko ? `${ko} (${song.title})` : `${song.title} (${song.read})`} 곡 정보·MV${kara.length ? '·노래방 번호' : ''}${cheerFor(song.title).length ? '·응원 영상' : ''}`
+      pageData.title = `${ko ? `${ko} (${song.title})` : `${song.title} (${song.read})`} ${song.id === 'kyuutai' ? '포켓몬 엔딩곡 · ' : ''}${lyricsFor(song.id).length ? '가사 링크' : '곡 정보'}${kara.length ? '·노래방 번호' : ''}·MV${cheerFor(song.title).length && !kara.length ? '·응원 영상' : ''}`
       if (kara.length && pageData.frontmatter.description) pageData.frontmatter.description += ` · 노래방 ${kara.map((k) => `${k.ko ? '한국어' : '일본어'} TJ ${k.tj}${k.ky ? `·금영 ${k.ky}` : ''}`).join(', ')}`
     }
     const desc = pageData.frontmatter.description as string | undefined
@@ -214,7 +217,7 @@ export default defineConfig({
     // member pages share a card in that member's colour (rendered from loop/og-member.html)
     const mem = path.match(/^members\/(risa|aika|kana|ayano|emiru|miyu|nagisa|haruka)$/)?.[1]
     // section hubs share their own card too (loop/og-section.html)
-    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke|goods)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
+    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke|goods|lyrics)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
     const img = `${SITE}${mem ? `og/${mem}.png` : sec ? `og/sec-${sec}.png` : 'og.png'}`
     const alt = mem ? `${pageData.title} — CUTIE STREET 멤버 카드` : sec ? `${pageData.title} — CUTIE STREET 팬허브` : 'CUTIE STREET 팬허브 — 귀여움으로 세계까지'
     const ld = jsonLd(path, title)
@@ -238,7 +241,7 @@ export default defineConfig({
       { text: '여정', items: [{ text: '정상까지의 여정 (3D)', link: '/journey/' }, { text: '큐스트 월드맵', link: '/world/' }] },
       { text: '연말', items: [{ text: '紅白 특집', link: '/kohaku/' }, { text: '연말 무대 가이드', link: '/year-end/' }, { text: '2026 큐스트 연말결산', link: '/wrapped/' }] },
       { text: '멤버', link: '/members/' },
-      { text: '음악', items: [{ text: '디스코그래피', link: '/discography/' }, { text: '노래방 번호 (TJ·금영)', link: '/karaoke/' }] },
+      { text: '음악', items: [{ text: '디스코그래피', link: '/discography/' }, { text: '노래방 번호 (TJ·금영)', link: '/karaoke/' }, { text: '가사 찾기', link: '/lyrics/' }] },
       { text: '영상', items: [ { text: '영상 아카이브 (공식 채널)', link: '/videos/' }, { text: '출연 아카이브 (다른 채널)', link: '/appearances/' }, { text: 'MV 장면 퀴즈', link: '/mv-quiz/' } ] },
       { text: '레전드 무대', link: '/stages/' },
       {
@@ -274,6 +277,7 @@ export default defineConfig({
             { text: '전체 목록', link: '/discography/' },
             { text: 'CUTIE LAND 특집', link: '/cutie-land/' },
             { text: '노래방 번호', link: '/karaoke/' },
+            { text: '가사 찾기', link: '/lyrics/' },
           ],
         },
         {

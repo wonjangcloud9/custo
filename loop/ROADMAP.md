@@ -53,6 +53,9 @@ Score = R(1–10) × I(0.25/0.5/1/2/3) × C(0.5/0.8/1) ÷ E(person-iterations). 
 
 | # | Item | R | I | C | E | Score | Status |
 |---|------|---|---|---|---|-------|--------|
+| 333 | 🇰🇷 가사 찾기 /lyrics/ — 자동완성 '큐티스트리트 가사', '프리큐큐 가사', '귀엽기만 하면 안되나요 발음·일본어'. 31개 멜론 곡 링크(한국어 4 · 한글 발음 23 · 발음+번역 1 · 일본어 3), 곡 검색, 곡 페이지 '가사' 줄과 제목 '가사 링크'. 가사 본문은 싣지 않음(저작권) | 10 | 2 | 1 | 0.5 | 40 | ✅ Done #333 |
+| 334 | 🔎 팬이 치는 말: '동글동글 동글이' 제목에 '포켓몬 엔딩곡', 멤버 제목에 별명(후리·파루땅·나베짱), 킨텍스 가이드에 '본인확인'·양도 금지(위버스 37857) | 9 | 1 | 1 | 0.2 | 45 | ✅ Done #334 |
+| 335 | WATCH: 멜론에 가사가 없는 3곡(おやすみサイレンナイト·君なんだ·TREASURES) → 올라오면 data/lyrics.ts에 추가; 신곡도 함께 | 7 | 0.5 | 1 | 0.1 | 35 | 👀 |
 | 322 | 🇰🇷 노래방 번호 페이지 /karaoke/ — 네이버·구글 자동완성 '큐티스트리트' 상위에 '노래방'이 있는데 사이트에 없었음. TJ 9곡·금영 2곡(공식 검색 확인), 번호 복사·전체 복사, 곡 페이지·한국 페이지·메뉴·검색 연결, `loop/karaoke.py`로 신곡 감지 | 9 | 2 | 1 | 0.5 | 36 | ✅ Done #322 |
 | 323 | 🔎 네이버 유입: 12/23 네이버 검색 4개 질의(큐티스트리트·킨텍스·큐스토·팬사이트) 첫 페이지에 우리 주소 없음 → IndexNow(네이버·Bing 공용) 전송은 사용자 허락 후, 서치어드바이저 등록은 사용자 계정 필요 | 10 | 3 | 0.8 | 0.3 | 80 | ⏳ 사용자 확인 |
 | 324 | 🔎 검색 제목 수리: /members/ 제목이 'Custo'로 비어 있었음 → '큐티스트리트 멤버 8명 — 이름·나이·키·생일·멤버 컬러'; /korea/ '내한 2027…예매·가격·굿즈' + MusicEvent JSON-LD; /schedule/·/discography/; 한국어 버전 곡은 한국어 제목 먼저 + '노래방 번호'; 멤버 컬러 한국어(노랑…); 325(ks-note lang) 포함 | 10 | 2 | 1 | 0.3 | 67 | ✅ Done #324 |
@@ -775,3 +778,4 @@ _(append: `#N  YYYY-MM-DD HH:MM — what shipped — commit sha — next`)_
 - #322 2026-12-23 — first run of the hourly loop (user 12/23: '1시간 루프 … 한국에서 제일 유명한 큐스토 커뮤니티'). Demand source: Naver `ac.search.naver.com/nx/ac` and Google `suggestqueries` autocomplete for '큐티스트리트' (내한·노래방·굿즈·콘서트·포켓몬·노랑 …) — re-read it when picking items. /year-end/ NOTES may now be keyed `date|time` (two shows on 12/31). New from the schedule lists: 100207, 100199, 100340, 100288, 48969.
 - #324 2026-12-23 02:00 — hourly run 2: light check (schedcheck, refresh, karaoke: nothing new, checkedAt untouched). Titles compared with Naver/Google suggestions; the home, members, Korea, schedule, discography and song pages now carry the words people type. Rule of thumb: a new page needs a `title` and `description` in its front matter that contain '큐티스트리트' + the query.
 - #327 2026-12-23 03:00 — hourly run 3 (with #329, #331): light check (schedcheck, refresh: nothing new, checkedAt untouched). New /goods/ page from goods-related search suggestions; prices read off the official COUNTDOWN JAPAN lineup image and asobisystem.shop. Full-page screenshots taken in parallel tabs tile the first screen — use a tall viewport instead.
+- #333 2026-12-23 04:00 — hourly run 4 (with #334): light check (schedcheck, refresh: nothing new, checkedAt untouched). /lyrics/ links every song with lyrics on Melon; ids matched by release date and album. Melon's Japanese songs are mostly Hangul readings (checked by counting scripts, no text stored).

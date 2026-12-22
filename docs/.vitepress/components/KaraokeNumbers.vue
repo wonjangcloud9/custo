@@ -63,6 +63,7 @@ const all = computed(() => ['큐티스트리트 노래방 번호', ...GROUPS.fla
         <li>여기 없는 곡은 {{ checked }}에 두 회사 검색에서 나오지 않은 곡이에요. 새로 들어오면 추가할게요.</li>
       </ul>
       <p>직접 확인하기 · <a :href="TJ_SEARCH" target="_blank" rel="noopener">TJ미디어 검색 ↗</a> · <a :href="KY_SEARCH" target="_blank" rel="noopener">금영 검색 ↗</a></p>
+      <p><a :href="withBase('/lyrics/')">한국어 가사·한글 발음 찾기 →</a></p>
       <p><a :href="withBase('/live-guide/#cheer')">공식 응원 영상으로 콜 예습하기 →</a></p>
     </section>
   </div>

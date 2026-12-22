@@ -62,10 +62,11 @@ const past = (d: string) => now.value !== null && now.value > Date.parse(`${d}T2
 
     <div class="cols">
       <div class="col">
-        <p class="ch"><Ico n="ticket" duo /> 티켓 수령 · 입장</p>
+        <p class="ch"><Ico n="ticket" duo /> 티켓 수령 · 본인확인</p>
         <ul>
           <li><b>현장 수령</b>은 배송 마감 뒤 예매분과 <b>글로벌 페이지 예매분</b>만 · 예매 내역(캡처본 불가) + 예매자 본인 신분증 원본 · 대리 수령은 직계 가족만 (가족관계 증명 서류 원본 필요)</li>
           <li><b>신분증</b> 외국인은 만료 전 여권·외국인등록증, 내국인은 주민등록증·운전면허증·여권·모바일 신분증 (학생은 여권·청소년증) · 학생증, 사원증, 신형 여권, 기간 만료, 캡처한 모바일 신분증은 안 돼요</li>
+          <li><b>양도</b> 돈을 받고 넘기는 양도·전매는 금지예요 (<a href="https://weverse.io/kawaii_lab/notice/37857" target="_blank" rel="noopener">KAWAII LAB. 위버스 공지</a>)</li>
           <li><b>1인 1티켓</b> 소지해야 입장 · 분실·훼손 티켓은 재발행 불가</li>
           <li><b>8세 이상</b> 관람가 (티켓이 있어도 미만은 입장 불가) · 전석 지정석</li>
         </ul>

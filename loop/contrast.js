@@ -5,7 +5,7 @@
 // (10th percentile). Phone width: navigate the MCP tab to about:blank#w=390 first. Solid backgrounds are covered by the earlier sweeps (#115/#116/#145). Expect {} back.
 async (page) => {
   const browser = page.context().browser()
-  const pages = ['', 'about.html', 'schedule/', 'members/', 'members/risa.html', 'korea/', 'appearances/', 'videos/', 'mv-quiz/', 'karaoke/', 'goods/', 'units/', 'world/',
+  const pages = ['', 'about.html', 'schedule/', 'members/', 'members/risa.html', 'korea/', 'appearances/', 'videos/', 'mv-quiz/', 'karaoke/', 'goods/', 'lyrics/', 'units/', 'world/',
     'live-guide/', 'likes/', 'discography/', 'cutie-land/', 'kohaku/', 'journey/', 'start/', 'which-member/', 'year-end/', 'wrapped/', 'asia-tour/']
   // about:blank#…&only=home,asia-tour/ → just those pages ('home' = the front page)
   { const only = decodeURIComponent(page.url().match(/only=([^&]+)/)?.[1] || ''); if (only) pages.splice(0, pages.length, ...only.split(',').map((x) => (x === 'home' ? '' : x))) }

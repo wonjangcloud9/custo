@@ -6,6 +6,7 @@ import { archiveSlots, SET_ARCHIVE } from '../data/setlist'
 import { cheerFor } from '../data/cheer'
 import { melonTitle, cutieLand } from '../data/discography'
 import { karaokeFor } from '../data/karaoke'
+import { lyricsFor, melonSong, KIND } from '../data/lyrics'
 import SongList from './SongList.vue'
 
 const props = defineProps<{ id: string }>()
@@ -20,6 +21,7 @@ const slots = computed(() => (s.value ? archiveSlots(s.value.title) : []))
 const sung = computed(() => slots.value.filter((x) => x.at.length).length)
 // numbers on Korea's karaoke machines (#322)
 const kara = computed(() => (s.value ? karaokeFor(s.value.id) : []))
+const lyr = computed(() => (s.value ? lyricsFor(s.value.id) : []))
 const pad = (n: number) => String(n).padStart(2, '0')
 // the album track's English title on Melon (#304), shown as one more fact row
 const melon = computed(() => (s.value ? melonTitle(s.value.title) : undefined))
@@ -51,6 +53,7 @@ const melon = computed(() => (s.value ? melonTitle(s.value.title) : undefined))
         <dl class="facts">
           <div v-for="f in s.facts" :key="f.k"><dt>{{ f.k }}</dt><dd :lang="/[ぁ-んァ-ン一-龯]/.test(f.v) ? 'ja' : undefined">{{ f.v }}</dd></div>
           <div v-if="melon"><dt>멜론 표기</dt><dd><span lang="en">{{ melon }}</span> · <a :href="cutieLand.melon.url" target="_blank" rel="noopener">앨범 「CUTIE LAND」 ↗</a></dd></div>
+          <div v-if="lyr.length"><dt>가사</dt><dd><a v-for="l in lyr" :key="l.melon" class="lk" :href="melonSong(l.melon)" target="_blank" rel="noopener">{{ l.ko ? KIND.ko : l.kind === 'pron' ? '일본어 원곡 (한글 발음)' : l.kind === 'all' ? '일본어 원곡 (발음·번역)' : '일본어 원곡' }} ↗</a><a :href="withBase('/lyrics/')">다른 곡 가사 →</a></dd></div>
           <div v-if="kara.length"><dt>노래방</dt><dd><span v-for="k in kara" :key="k.ko ?? 'ja'" class="kn">{{ k.ko ? '한국어' : '일본어' }} · <template v-if="k.tj">TJ <b>{{ k.tj }}</b></template><template v-if="k.ky"> · 금영 <b>{{ k.ky }}</b></template></span><a :href="withBase('/karaoke/')">노래방 번호 전체 →</a></dd></div>
         </dl>
       </div>
@@ -122,7 +125,9 @@ const melon = computed(() => (s.value ? melonTitle(s.value.title) : undefined))
 .facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1.5px solid #f6e8ef; }
 .facts dt { font-size: 12.5px; font-weight: 800; color: #a33366; }
 .facts dd { margin: 0; font-size: 14.5px; }
-.kn { display: block; }
+.kn, .lk { display: block; }
+.facts dd > a { display: inline-block; min-height: 26px; line-height: 26px; }
+.facts dd > a.lk { display: block; width: fit-content; }
 .watch, .story, .quiz, .more { margin-top: 10px; }
 h2 { margin: 26px 0 12px !important; padding: 0 !important; border: 0 !important; font-family: 'Zen Maru Gothic', sans-serif; font-size: 24px !important; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
