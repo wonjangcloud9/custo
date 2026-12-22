@@ -76,6 +76,7 @@ function jsonLd(path: string, title: string): object | object[] | null {
   }
   if (path === 'wallpaper/') return crumbs([['홈', ''], ['멤버', 'members/'], ['배경화면', path]])
   if (path === 'lyrics/') return crumbs([['홈', ''], ['디스코그래피', 'discography/'], ['가사 찾기', path]])
+  if (path === 'fanclub/') return crumbs([['홈', ''], ['팬클럽 가입', path]])
   if (path === 'goods/') return crumbs([['홈', ''], ['굿즈 파는 곳', path]])
   if (path === 'schedule/') {
     // upcoming concerts at a real venue (as of the build; the site is rebuilt at least every 6 h)
@@ -218,7 +219,7 @@ export default defineConfig({
     // member pages share a card in that member's colour (rendered from loop/og-member.html)
     const mem = path.match(/^members\/(risa|aika|kana|ayano|emiru|miyu|nagisa|haruka)$/)?.[1]
     // section hubs share their own card too (loop/og-section.html)
-    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke|goods|lyrics|wallpaper)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
+    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke|goods|lyrics|wallpaper|fanclub)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
     const img = `${SITE}${mem ? `og/${mem}.png` : sec ? `og/sec-${sec}.png` : 'og.png'}`
     const alt = mem ? `${pageData.title} — CUTIE STREET 멤버 카드` : sec ? `${pageData.title} — CUTIE STREET 팬허브` : 'CUTIE STREET 팬허브 — 귀여움으로 세계까지'
     const ld = jsonLd(path, title)
@@ -253,6 +254,7 @@ export default defineConfig({
           { text: '공식 소식 (한국어 요약)', link: '/news/' },
           { text: '라이브 가이드 · 펜라이트', link: '/live-guide/' },
           { text: '큐스트 in KOREA', link: '/korea/' },
+          { text: '팬클럽 가입 · 팬덤명', link: '/fanclub/' },
           { text: '굿즈 파는 곳 · 응원봉', link: '/goods/' },
         ],
       },

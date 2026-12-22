@@ -6,6 +6,7 @@ import { members } from '../data/members'
 const FACTS = [
   { k: '그룹명', v: 'CUTIE STREET', sub: 'キューティーストリート' },
   { k: '애칭', v: '큐스트', sub: 'きゅーすと' },
+  { k: '팬덤명', v: '큐테스트', sub: 'きゅーてすと' },
   { k: '데뷔', v: '2024.08.04', sub: 'TOKYO IDOL FESTIVAL 2024' },
   { k: '멤버', v: '8명', sub: '멤버마다 고유 컬러' },
   { k: '소속', v: 'ASOBISYSTEM', sub: 'KAWAII LAB.' },

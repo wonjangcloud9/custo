@@ -6,7 +6,7 @@
 async (page) => {
   const browser = page.context().browser()
   const pages = ['', 'about.html', 'schedule/', 'members/', 'members/aika.html', 'cutie-land/', 'kohaku/', 'korea/', 'appearances/', 'videos/',
-    'which-member/', 'mv-quiz/', 'karaoke/', 'goods/', 'lyrics/', 'wallpaper/', 'news/', 'stages/', 'units/', 'world/', 'live-guide/', 'start/', 'likes/', 'discography/', 'discography/kyuutai.html', 'journey/', 'year-end/', 'wrapped/', 'asia-tour/']
+    'which-member/', 'mv-quiz/', 'karaoke/', 'goods/', 'lyrics/', 'wallpaper/', 'fanclub/', 'news/', 'stages/', 'units/', 'world/', 'live-guide/', 'start/', 'likes/', 'discography/', 'discography/kyuutai.html', 'journey/', 'year-end/', 'wrapped/', 'asia-tour/']
   // about:blank#…&only=home,asia-tour/ → just those pages ('home' = the front page)
   { const only = decodeURIComponent(page.url().match(/only=([^&]+)/)?.[1] || ''); if (only) pages.splice(0, pages.length, ...only.split(',').map((x) => (x === 'home' ? '' : x))) }
   const out = {}

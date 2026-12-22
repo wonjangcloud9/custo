@@ -37,6 +37,7 @@ const lazy = {
   MemberTable: () => import('../components/MemberTable.vue'),
   WallpaperMaker: () => import('../components/WallpaperMaker.vue'),
   LyricsFinder: () => import('../components/LyricsFinder.vue'),
+  FanclubGuide: () => import('../components/FanclubGuide.vue'),
   GoodsGuide: () => import('../components/GoodsGuide.vue'),
   KaraokeNumbers: () => import('../components/KaraokeNumbers.vue'),
   KoreaHub: () => import('../components/KoreaHub.vue'),

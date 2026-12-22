@@ -186,6 +186,7 @@ const PAGES: [string, string, string, string][] = [
   ['한국에서 홍백·NHK 방송 TV로 보는 법', '/year-end/#watch-korea', 'tv', 'NHK 월드 프리미엄 world premium 채널 지니티비 비티비 유플러스 스카이라이프 케이블 생중계 시청 방법 우타콘 베뉴101 venue101'], ['공식 응원 영상 8편 (응원법·콜 예습)', '/live-guide/#cheer', 'megaphone', '응원법 콜 구호 엘 영상 에일 떼창 예습 킨텍스 エール コール 楽しみ方'],
   ['배경화면 만들기 (멤버별)', '/wallpaper/', 'heart', '배경화면 배경 화면 폰배경 잠금화면 월페이퍼 wallpaper 壁紙 멤버컬러 최애 리사 아이카 카나 아야노 에미루 미유 나기사 하루카'],
   ['가사 찾기 (한국어 가사·한글 발음)', '/lyrics/', 'music', '가사 발음 독음 번역 해석 한국어 가사 일본어 가사 멜론 lyrics 歌詞 귀엽기만 하면 안 되나요 프리큐큐 동글동글 동글이 큐스토의 노래'],
+  ['팬클럽 가입 · 팬덤명 뜻', '/fanclub/', 'ticket', '팬클럽 가입방법 가격 회비 위버스 weverse 멤버십 글로벌 멤버십 선예매 추첨 티켓팅 갱신 일본 팬클럽 fc ファンクラブ 팬덤명 팬덤 이름 팬네임 큐테스트 큐스토 뜻 きゅーてすと ファンネーム'],
   ['굿즈 파는 곳 · 응원봉 가격', '/goods/', 'gift', '굿즈 굿즈샵 판매처 판매장소 구매방법 파는곳 사는곳 응원봉 펜라이트 팬라이트 가격 도쿄 오사카 후쿠오카 아키하바라 일본 여행 온라인몰 통판 아소비몰 asobimall fan light MD グッズ 通販'],
   ['노래방 번호 (TJ·금영)', '/karaoke/', 'mic', '노래방 노방 코노 코인노래방 가라오케 karaoke カラオケ 티제이 태진 tj 금영 ky 번호 신곡 귀엽기만 하면 안 되나요 프리큐큐 동글동글 동글이 큐스토의 노래'],
   // a section, not a page — kept last, and titled so it doesn't start with a tour word: a plain '투어' still lists the Asia tour and the album page first
