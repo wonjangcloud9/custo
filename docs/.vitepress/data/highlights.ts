@@ -13,6 +13,13 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-23', kind: 'tv',
+    title: 'NHK『あさイチ』紅白スペシャル（振付師・槙田紗子が「かわいいだけじゃだめですか？」の振付の秘密を紹介）',
+    ko: '안무가 마키타 사코가 NHK 「아사이치」 홍백 특집(08:15–09:55)에서 큐스트 데뷔곡 안무를 소개해요 (방송 예고 기준 · 멤버 출연 안내는 없어요)',
+    url: 'https://www.thefirsttimes.jp/news/0000942723/',
+    source: 'THE FIRST TIMES 12/23 방송 예고 기사',
+  },
+  {
     date: '2026-12-21', kind: 'press',
     title: '관광공사, 日 아이돌과 한국여행 캠페인…젊은 관광객 공략',
     ko: '큐스트가 한국관광공사의 「한국여행 큐티 서포터」가 됐어요 — 경복궁·은평한옥마을을 다닌 한국 Vlog 2편이 캠페인 영상이에요',

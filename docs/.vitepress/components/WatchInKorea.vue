@@ -25,7 +25,7 @@ const st = (e: CsEvent) => {
 <template>
   <section class="wk" aria-labelledby="watch-korea">
     <p class="eb">WATCH FROM KOREA</p>
-    <h2 id="watch-korea">한국에서 TV로 보는 법 <Ico class="h-ico" n="tv" duo size="0.85em" /></h2>
+    <h2 id="watch-korea"><template v-if="kohaku">홍백가합전, </template>한국에서 TV로 보는 법 <Ico class="h-ico" n="tv" duo size="0.85em" /></h2>
     <p class="lead"><b>NHK 방송은 「NHK 월드 프리미엄」 채널로 볼 수 있어요.</b> NHK 프로그램을 해외로 보내는 일본어 채널이고, 한국 통신사와 케이블에서 제공해요.</p>
 
     <ul class="shows">

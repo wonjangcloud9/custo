@@ -107,7 +107,7 @@ onMounted(() => {
       <li class="step" :class="{ ok: done.has('deeper') }">
         <header><span class="n">6</span><h3>더 깊이 빠져들기</h3><button type="button" class="chk" :aria-pressed="done.has('deeper')" @click="toggle('deeper')">{{ done.has('deeper') ? '✓ 완료' : '둘러봤어요' }}</button></header>
         <div class="deep">
-          <a :href="withBase('/kohaku/')"><Ico n="firework" duo /> 紅白 특집</a>
+          <a :href="withBase('/kohaku/')"><Ico n="firework" duo /> 홍백 특집</a>
           <a :href="withBase('/videos/')"><Ico n="film" duo /> 영상 아카이브</a>
           <a :href="withBase('/cutie-land/')"><Ico n="disc" duo /> CUTIE LAND</a>
           <a :href="withBase('/units/')"><Ico n="hearts" duo /> 유닛 &amp; 케미</a>

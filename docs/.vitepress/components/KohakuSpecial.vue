@@ -65,7 +65,8 @@ const xIntent = computed(() => `https://x.com/intent/post?text=${encodeURICompon
           <dt>일시</dt><dd>2026년 12월 31일(목) 19:20 – 23:45 (JST)</dd>
           <dt>채널</dt><dd>NHK 総合 · BSP4K · BS8K · NHK AM(라디오) 생방송</dd>
           <dt>한국에서</dt><dd>시차 없음 · 한국 TV 편성은 확인 전 · <a class="src-a" href="#watch-korea">TV로 보는 법 ↓</a></dd>
-          <dt>歌唱曲</dt><dd><a class="song-a" :href="withBase('/discography/kawaii-dake')"><b lang="ja">かわいいだけじゃだめですか？</b></a> · 데뷔곡으로 첫 紅白 무대에 서요 (12/18 발표 · 곡 순서는 아직) <a class="src-a" href="https://realsound.jp/2026/12/post-2620473.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
+          <dt>부르는 곡</dt><dd><a class="song-a" :href="withBase('/discography/kawaii-dake')"><b lang="ja">かわいいだけじゃだめですか？</b></a> · 데뷔곡으로 첫 홍백 무대에 서요 (12/18 발표 · 곡 순서는 아직) <a class="src-a" href="https://realsound.jp/2026/12/post-2620473.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
+          <dt>출연진</dt><dd>전체 출연진과 곡은 NHK 공식 페이지에 있어요 <a class="src-a" href="https://www.nhk.or.jp/kouhaku/artist77/" target="_blank" rel="noopener">(NHK · 일본어)</a></dd>
           <dt>함께</dt><dd>같은 소속사 <span lang="ja">きゃりーぱみゅぱみゅ</span>(<span lang="ja">Pang Pang Pang・PONPONPON</span>) · FRUITS ZIPPER(<span lang="ja">はちゃめちゃわちゃライフ！</span>)도 출장 <a class="src-a" href="https://www.oricon.co.jp/news/2492591/full/" target="_blank" rel="noopener">(ORICON)</a></dd>
         </dl>
         <a class="src" href="https://mdpr.jp/music/detail/4875525" target="_blank" rel="noopener">출처: 모델프레스 ↗</a>

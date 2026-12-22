@@ -299,7 +299,7 @@ function cleanTitle(t: string) {
         <a class="b" :href="withBase('/schedule/')"><span class="b-emoji"><Ico n="calendar" duo /></span><b>스케줄</b><span>투어·방송·이벤트</span></a>
         <a class="b" :href="withBase('/which-member/')"><span class="b-emoji"><Ico n="orb" duo /></span><b>나와 닮은 멤버</b><span>6문항 테스트</span></a>
         <a class="b" :href="withBase('/live-guide/')"><span class="b-emoji"><Ico n="penlight" duo /></span><b>라이브 가이드</b><span>공식 응원 영상 · 펜라이트</span></a>
-        <a class="b" :href="withBase('/kohaku/')"><span class="b-emoji"><Ico n="fan" duo /></span><b>紅白 특집</b><span>12/31 첫 출장 카운트다운</span></a>
+        <a class="b" :href="withBase('/kohaku/')"><span class="b-emoji"><Ico n="fan" duo /></span><b>홍백 특집</b><span>12/31 첫 출장 카운트다운</span></a>
         <a class="b b-wide b-ye" :href="withBase('/year-end/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="tv" duo /></span><b>연말 무대 가이드</b><span>12/21 CDTV · 12/25 M스테 · 12/28 니혼TV · 12/30 레코드대상 · 12/31 紅白 — 방송 시간, 가창곡, 한국에서 TV로 보는 법까지</span></a>
         <a class="b b-wide b-wr" :href="withBase('/wrapped/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="sparkle" duo /></span><b>2026 연말결산</b><span>올해 오른 고도, 발매곡, 13공연 — 카드 7장으로 보는 큐스트의 1년 · 나의 올해의 곡 고르기</span></a>
         <a class="b b-quiz" :href="withBase('/mv-quiz/')"><i class="b-new">NEW</i><span class="b-emoji"><Ico n="target" duo /></span><b>MV 장면 퀴즈</b><span>흐릿한 한 장면, 무슨 곡일까? · 오늘의 5문제</span></a>

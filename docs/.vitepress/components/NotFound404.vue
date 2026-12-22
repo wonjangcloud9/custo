@@ -7,7 +7,7 @@ const guide = ref(members[0])
 onMounted(() => { guide.value = members[Math.floor(Math.random() * members.length)] })
 const LINKS = [
   { t: '홈', h: '/', e: 'home' }, { t: '멤버', h: '/members/', e: 'heart' }, { t: '영상 아카이브', h: '/videos/', e: 'film' },
-  { t: '스케줄', h: '/schedule/', e: 'calendar' }, { t: '정상까지의 여정', h: '/journey/', e: 'mountain' }, { t: '紅白 특집', h: '/kohaku/', e: 'tv' },
+  { t: '스케줄', h: '/schedule/', e: 'calendar' }, { t: '정상까지의 여정', h: '/journey/', e: 'mountain' }, { t: '홍백 특집', h: '/kohaku/', e: 'tv' },
 ]
 const openSearch = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true }))
 </script>

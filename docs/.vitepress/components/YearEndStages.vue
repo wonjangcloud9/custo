@@ -65,7 +65,7 @@ const nextUp = computed(() => list.find((e) => endMs(e) > now.value) ?? null)
           <p class="ye-acts">
             <a :href="e.url" target="_blank" rel="noopener">공식 정보 ↗</a>
             <a v-if="state(e).k !== 'done'" :href="googleCalUrl(e)" target="_blank" rel="noopener"><Ico n="calendar" duo size="13" /> 구글 캘린더에 추가</a>
-            <a v-if="e.ja.includes('紅白')" :href="withBase('/kohaku/')">紅白 특집 페이지 →</a>
+            <a v-if="e.ja.includes('紅白')" :href="withBase('/kohaku/')">홍백가합전 특집 페이지 →</a>
             <a v-if="state(e).k === 'done'" :href="withBase('/appearances/')">방송 클립은 출연 아카이브에 →</a>
           </p>
         </div>

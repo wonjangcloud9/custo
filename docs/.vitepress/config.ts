@@ -242,7 +242,7 @@ export default defineConfig({
       { text: '홈', link: '/' },
       { text: '소개', items: [{ text: 'CUTIE STREET 소개', link: '/about' }, { text: '카와이랩 그룹 · 서울 오디션', link: '/kawaii-lab/' }] },
       { text: '여정', items: [{ text: '정상까지의 여정 (3D)', link: '/journey/' }, { text: '큐스트 월드맵', link: '/world/' }] },
-      { text: '연말', items: [{ text: '紅白 특집', link: '/kohaku/' }, { text: '연말 무대 가이드', link: '/year-end/' }, { text: '2026 큐스트 연말결산', link: '/wrapped/' }] },
+      { text: '연말', items: [{ text: '홍백가합전 특집', link: '/kohaku/' }, { text: '연말 무대 가이드', link: '/year-end/' }, { text: '2026 큐스트 연말결산', link: '/wrapped/' }] },
       { text: '멤버', link: '/members/' },
       { text: '음악', items: [{ text: '디스코그래피', link: '/discography/' }, { text: '노래방 번호 (TJ·금영)', link: '/karaoke/' }, { text: '가사 찾기', link: '/lyrics/' }] },
       { text: '영상', items: [ { text: '영상 아카이브 (공식 채널)', link: '/videos/' }, { text: '출연 아카이브 (다른 채널)', link: '/appearances/' }, { text: 'MV 장면 퀴즈', link: '/mv-quiz/' } ] },
