@@ -1,12 +1,13 @@
 import { defineConfig } from 'vitepress'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { members } from './data/members'
+import { members, colorKo } from './data/members'
 import { songs } from './data/songs'
 import { events, toIcs, endMs, startMs } from './data/events'
 import { cutieLand, officialUrl, releases } from './data/discography'
 import { ASIA_TOUR, STOPS } from './data/asiaTour'
 import { cheerFor } from './data/cheer'
+import { karaokeFor } from './data/karaoke'
 
 // Hosting: Vercel, at the domain root (moved from GitHub Pages' /custo/ on 2026-11-22 — gh-pages-redirect/ forwards
 // old links). The public address is set here (SITE_HOST in the Vercel project overrides it); the project's first
@@ -64,6 +65,13 @@ function jsonLd(path: string, title: string): object | object[] | null {
       const s = songs.find((x) => x.title === t)
       return { '@type': 'ListItem', position: i + 1, item: { '@type': 'MusicRecording', name: t, ...(s ? { url: `${SITE}discography/${s.id}` } : {}) } }
     }) },
+  }
+  if (path === 'korea/') {
+    // the next concert in Korea, until it is over: price, seller and address from the Melon Ticket page (prodId 213705)
+    return [...events.filter((e) => e.cat === 'live' && e.ja.includes('Live in Korea') && endMs(e) > BUILD_MS).map((e) => ({
+      ...liveLd(e), alternateName: '큐티스트리트 내한 콘서트', location: { '@type': 'Place', name: '킨텍스 제2전시장 9홀 A (KINTEX Hall 9A)', address: { '@type': 'PostalAddress', streetAddress: '일산서구 킨텍스로 217-59', addressLocality: '고양시', addressRegion: '경기도', addressCountry: 'KR' } },
+      offers: { '@type': 'Offer', price: 135000, priceCurrency: 'KRW', url: 'https://ticket.melon.com/performance/index.htm?prodId=213705' },
+    })), crumbs([['홈', ''], ['큐스트 in KOREA', path]])]
   }
   if (path === 'schedule/') {
     // upcoming concerts at a real venue (as of the build; the site is rebuilt at least every 6 h)
@@ -181,12 +189,16 @@ export default defineConfig({
       const [y, mo, d] = m.birthday.split('-')
       // titles and snippets answer what people search (Search Console 11/21–12/5: '사노 아이카' 210 views and '에미루 키' without a click)
       pageData.title = `${m.ko} 프로필 — 나이·키·생일·인스타 (${m.ja})`
-      pageData.description = `${m.ko}(${m.ja}) — 일본 아이돌 큐티스트리트(CUTIE STREET) 멤버. ${y}년 ${+mo}월 ${+d}일생, 키 ${m.height}cm, ${PREF_KO[m.birthplace] ?? m.birthplace} 출신, 멤버 컬러 ${m.colorName}, 인스타 @${m.instagram}. 직캠·공식 영상·출연·일정까지 한국어로 정리했어요. (${m.kana.replace(' ', '')} · ${m.en})`
+      pageData.description = `${m.ko}(${m.ja}) — 일본 아이돌 큐티스트리트(CUTIE STREET) 멤버. ${y}년 ${+mo}월 ${+d}일생, 키 ${m.height}cm, ${PREF_KO[m.birthplace] ?? m.birthplace} 출신, 멤버 컬러 ${colorKo[m.colorName]}(${m.colorName}), 인스타 @${m.instagram}. 직캠·공식 영상·출연·일정까지 한국어로 정리했어요. (${m.kana.replace(' ', '')} · ${m.en})`
       return
     }
     const song = songs.find((x) => path === `discography/${x.id}`)
     if (song) {
-      pageData.title = `${song.title} (${KO_TITLE[song.id] ?? song.read}) 곡 정보·MV${cheerFor(song.title).length ? '·응원 영상' : ''}`
+      // the Korean title first where there is one, and '노래방 번호' where a machine has it: both are what Naver and Google suggest (2026-12-23)
+      const kara = karaokeFor(song.id)
+      const ko = KO_TITLE[song.id]
+      pageData.title = `${ko ? `${ko} (${song.title})` : `${song.title} (${song.read})`} 곡 정보·MV${kara.length ? '·노래방 번호' : ''}${cheerFor(song.title).length ? '·응원 영상' : ''}`
+      if (kara.length && pageData.frontmatter.description) pageData.frontmatter.description += ` · 노래방 ${kara.map((k) => `${k.ko ? '한국어' : '일본어'} TJ ${k.tj}${k.ky ? `·금영 ${k.ky}` : ''}`).join(', ')}`
     }
     const desc = pageData.frontmatter.description as string | undefined
     if (desc && !desc.includes('큐티스트리트')) pageData.description = desc.replace(/^CUTIE STREET/, '큐티스트리트(CUTIE STREET)').replace(/^(?!큐티스트리트)/, '큐티스트리트 · ')

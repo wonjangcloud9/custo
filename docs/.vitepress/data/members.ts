@@ -25,6 +25,9 @@ export interface Member {
   heightNote?: string
 }
 
+/** Member colours as Korean fans say them ('큐티스트리트 노랑' is a Google suggestion, 2026-12-23). */
+export const colorKo: Record<string, string> = { Yellow: '노랑', Red: '빨강', 'Mint Green': '민트', Blue: '파랑', Orange: '주황', 'Light Blue': '하늘', Purple: '보라', Pink: '핑크' }
+
 export const members: Member[] = [
   { id: 'risa', ja: '古澤里紗', kana: 'ふるさわ りさ', ko: '후루사와 리사', en: 'Risa Furusawa', nickname: 'ふーりー', birthday: '2000-11-08', birthplace: '熊本県', height: 158, color: '#FFC93C', colorName: 'Yellow', emoji: '💛', x: 'risa_cs1108', instagram: 'fuuuuu_ri', tiktok: 'fuuuuu_ri', nicknameKo: '후리, 후리탄', skills: ['댄스 (고교 댄스부 전국대회 우승)'], hobbies: ['귀여운 옷 만들기'] },
   { id: 'aika', ja: '佐野愛花', kana: 'さの あいか', ko: '사노 아이카', en: 'Aika Sano', nickname: 'あいか', birthday: '2000-11-26', birthplace: '東京都', height: 151, color: '#FF4757', colorName: 'Red', emoji: '❤️', x: 'aika_cs1126', instagram: 'aika.sano_official', tiktok: 'aika_sano_', nicknameKo: '아이짱', skills: ['댄스 (경력 9년)'], hobbies: ['드라마·영화 감상', '먹는 것', '야키니쿠 맛집 탐방'] },

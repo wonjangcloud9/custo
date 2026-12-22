@@ -82,7 +82,7 @@ const memberIds = ['risa', 'aika', 'kana', 'ayano', 'emiru', 'miyu', 'nagisa', '
             <i v-for="m in s.members" :key="m" :style="{ background: memberById[m].color }" :title="memberById[m].ko" />
             <small>{{ s.members.length === 8 ? '8명 전원' : s.members.map((m) => memberById[m].ko.split(' ')[1]).join(' · ') }}</small>
           </span>
-          <small v-if="s.note" class="ks-note">{{ s.note }}</small>
+          <small v-if="s.note" class="ks-note"><JaText :t="s.note" /></small>
           <a class="ks-yt" :href="`https://www.youtube.com/shorts/${s.id}`" target="_blank" rel="noopener">YouTube에서 보기</a>
         </div>
       </li>

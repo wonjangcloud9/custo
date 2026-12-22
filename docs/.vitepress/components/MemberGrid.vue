@@ -2,7 +2,7 @@
 import { useOshi } from '../theme/oshi'
 const oshi = useOshi()
 import { withBase } from 'vitepress'
-import { members, onColor } from '../data/members'
+import { colorKo, members, onColor } from '../data/members'
 </script>
 
 <template>
@@ -15,7 +15,7 @@ import { members, onColor } from '../data/members'
       <span class="mg-info">
         <b class="mg-ja" lang="ja">{{ m.ja }}</b>
         <span class="mg-ko">{{ m.ko }}</span>
-        <span class="mg-meta">{{ m.birthday.replace(/-/g, '.') }} · {{ m.height }}cm · {{ m.colorName }}</span>
+        <span class="mg-meta">{{ m.birthday.replace(/-/g, '.') }} · {{ m.height }}cm · {{ colorKo[m.colorName] }}</span>
       </span>
       <span class="mg-go" aria-hidden="true">→</span>
     </a>
