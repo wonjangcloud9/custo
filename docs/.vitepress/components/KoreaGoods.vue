@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { withBase } from 'vitepress'
 import { useClock, BUILD_TIME } from '../theme/today'
 
 // Official goods Korean fans can buy at animate's Korean stores — everything here is from ASOBISYSTEM's press release
@@ -67,6 +68,7 @@ const xmasOver = computed(() => now.value > XMAS_END)
     </ul>
     <p class="kg-note">가격은 보도자료에 적힌 일본 판매가(세금 포함)예요. 한국 매장의 원화 가격, 매장별 입고일과 재고는 보도자료에 없으니 방문 전에 매장 공지를 확인해 주세요.</p>
     <p class="kg-links">
+      <a :href="withBase('/goods/')"><Ico n="pin" duo size="15" /> 응원봉 가격 · 일본 매장 · 공식 몰까지 보기 →</a>
       <a :href="LINE" target="_blank" rel="noopener"><Ico n="heart" duo size="15" /> 같은 그림의 LINE 스탬프 (11/20 배포 · 250엔) ↗</a>
       <a :href="SRC" target="_blank" rel="noopener"><Ico n="news" duo size="15" /> 출처: ASOBISYSTEM 보도자료 (2026.11.20) ↗</a>
     </p>

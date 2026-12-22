@@ -31,7 +31,7 @@ const segs = (t: string) => t.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((x) 
       </blockquote>
       <div class="paras">
         <p v-for="(p, pi) in st.charm.slice(1)" :key="pi" :style="{ '--i': pi }">
-          <template v-for="(s, i) in segs(p)" :key="i"><mark v-if="s.b">{{ s.t }}</mark><template v-else>{{ s.t }}</template></template>
+          <template v-for="(s, i) in segs(p)" :key="i"><mark v-if="s.b"><JaText :t="s.t" /></mark><JaText v-else :t="s.t" /></template>
         </p>
       </div>
     </section>
@@ -41,7 +41,7 @@ const segs = (t: string) => t.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((x) 
       <header class="sh"><span class="no">02</span><h2 id="ca-h">활동 이력</h2></header>
       <ol class="path">
         <li v-for="(r, i) in st.career" :key="i" :class="{ now: i === st.career.length - 1 }" :style="{ '--i': i }">
-          <span class="when">{{ r[0] }}</span><span class="what">{{ r[1] }}</span>
+          <span class="when">{{ r[0] }}</span><span class="what"><JaText :t="r[1]" /></span>
         </li>
       </ol>
       <p class="src"><Ico n="news" size="14" /> 출처: <a href="https://www.ticket.co.jp/entx/?p=5758" target="_blank" rel="noopener">ticket.co.jp 멤버 프로필</a> · <a href="https://ja.wikipedia.org/wiki/CUTIE_STREET" target="_blank" rel="noopener">Wikipedia(일본어)</a> · <a href="https://ciatr.jp/topics/336201" target="_blank" rel="noopener">ciatr</a></p>
@@ -65,7 +65,7 @@ const segs = (t: string) => t.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((x) 
       <div class="ap-row">
         <a v-for="a in aps.slice(0, 4)" :key="a.id" class="ap" :href="`https://www.youtube.com/watch?v=${a.id}`" target="_blank" rel="noopener">
           <img :src="`https://i.ytimg.com/vi/${a.id}/mqdefault.jpg`" alt="" loading="lazy" width="320" height="180" />
-          <b :lang="jaLang(a.title)">{{ a.title }}</b><small>{{ a.ch }} · {{ a.date.replace(/-/g, '.') }}</small>
+          <b :lang="jaLang(a.title)">{{ a.title }}</b><small><JaText :t="a.ch" /> · {{ a.date.replace(/-/g, '.') }}</small>
         </a>
       </div>
       <a class="ap-more" :href="withBase(`/appearances/?m=${m.id}`)">{{ m.ko.split(' ')[1] }} 출연 {{ aps.length }}편 + 그룹 출연 {{ groupN }}편 모두 보기 →</a>

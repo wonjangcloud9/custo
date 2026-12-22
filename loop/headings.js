@@ -4,7 +4,7 @@
 // (e.g. h2 → h4), a first heading that isn't the h1, empty headings, and headings whose text is a lone symbol. Expect {} back.
 async (page) => {
   const pages = ['', 'about.html', 'appearances/', 'cutie-land/', 'discography/', 'discography/kawaii-dake.html', 'journey/', 'kohaku/', 'korea/',
-    'likes/', 'live-guide/', 'members/', 'members/aika.html', 'mv-quiz/', 'karaoke/', 'news/', 'schedule/', 'stages/', 'start/', 'units/', 'videos/',
+    'likes/', 'live-guide/', 'members/', 'members/aika.html', 'mv-quiz/', 'karaoke/', 'goods/', 'news/', 'schedule/', 'stages/', 'start/', 'units/', 'videos/',
     'videos/stats/', 'which-member/', 'world/', 'year-end/', 'wrapped/', 'asia-tour/']
   // about:blank#…&only=home,asia-tour/ → just those pages ('home' = the front page)
   { const only = decodeURIComponent(page.url().match(/only=([^&]+)/)?.[1] || ''); if (only) pages.splice(0, pages.length, ...only.split(',').map((x) => (x === 'home' ? '' : x))) }

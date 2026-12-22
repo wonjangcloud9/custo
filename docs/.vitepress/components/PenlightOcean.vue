@@ -19,7 +19,7 @@ const current = computed(() => (sel.value === 'all' ? null : members.find((m) =>
 const ITEMS = [
   { id: 'ticket', t: '티켓 / 입장 방법 확인', s: '공식 사이트의 공연 상세 페이지에서 입장 방식·개장 시간을 확인' },
   { id: 'rules', t: '공연장 규칙 공지 읽기', s: '촬영·응원 도구 관련 규칙은 공연마다 다를 수 있어요' },
-  { id: 'penlight', t: '펜라이트 + 예비 건전지', s: '최애 멤버 컬러를 미리 세팅!' },
+  { id: 'penlight', t: '펜라이트 + 예비 건전지', s: '최애 멤버 컬러를 미리 세팅! 공식 응원봉 가격도 확인', link: '/goods/#light' },
   { id: 'color', t: '최애 멤버 컬러 외우기', s: '위 펜라이트 시뮬레이터로 연습' },
   { id: 'cheer', t: '공식 응원 영상 보기', s: '멤버가 직접 보여주는 응원 시범과 곡 소개', link: '/live-guide/#cheer' },
   { id: 'setlist', t: '최근 라이브 영상으로 예습', s: '영상 아카이브의 LIVE 필터', link: '/videos/?cat=live' },
@@ -132,6 +132,8 @@ onBeforeUnmount(() => clearInterval(timer))
 .txt small { font-size: 12px; color: #735779; }
 .go { margin-left: auto; font-size: 12px; font-weight: 700; color: #a33366 !important; white-space: nowrap; }
 .ready { margin: 14px 0 0 !important; font-weight: 800; color: #3ccfa8; text-align: center; }
-@media (max-width: 640px) { .pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; } .pick::-webkit-scrollbar { display: none; } .chip { flex: none; } .wave-toggle { flex: none; margin-left: 4px; } .stage { height: 280px; } .stick { width: 7px; height: 70px; } .tube { height: 50px; } .grip { height: 20px; } .caption b { font-size: 18px; } .go { display: none; } }
+@media (max-width: 640px) { .pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; } .pick::-webkit-scrollbar { display: none; } .chip { flex: none; } .wave-toggle { flex: none; margin-left: 4px; } .stage { height: 280px; } .stick { width: 7px; height: 70px; } .tube { height: 50px; } .grip { height: 20px; } .caption b { font-size: 18px; }
+  /* the links were hidden on phones, where most visitors are (#331): give them their own line under the text */
+  .check li { flex-wrap: wrap; row-gap: 0; } .txt { flex: 1; } .go { flex-basis: 100%; margin-left: 38px; padding: 6px 0; } }
 @media (prefers-reduced-motion: reduce) { .lights, .waving .stick { animation: none; } }
 </style>

@@ -73,6 +73,7 @@ function jsonLd(path: string, title: string): object | object[] | null {
       offers: { '@type': 'Offer', price: 135000, priceCurrency: 'KRW', url: 'https://ticket.melon.com/performance/index.htm?prodId=213705' },
     })), crumbs([['홈', ''], ['큐스트 in KOREA', path]])]
   }
+  if (path === 'goods/') return crumbs([['홈', ''], ['굿즈 파는 곳', path]])
   if (path === 'schedule/') {
     // upcoming concerts at a real venue (as of the build; the site is rebuilt at least every 6 h)
     const lives = events.filter((e) => e.cat === 'live' && e.venue && !/YouTube/.test(e.venue) && endMs(e) > BUILD_MS).slice(0, 20)
@@ -213,7 +214,7 @@ export default defineConfig({
     // member pages share a card in that member's colour (rendered from loop/og-member.html)
     const mem = path.match(/^members\/(risa|aika|kana|ayano|emiru|miyu|nagisa|haruka)$/)?.[1]
     // section hubs share their own card too (loop/og-section.html)
-    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
+    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke|goods)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
     const img = `${SITE}${mem ? `og/${mem}.png` : sec ? `og/sec-${sec}.png` : 'og.png'}`
     const alt = mem ? `${pageData.title} — CUTIE STREET 멤버 카드` : sec ? `${pageData.title} — CUTIE STREET 팬허브` : 'CUTIE STREET 팬허브 — 귀여움으로 세계까지'
     const ld = jsonLd(path, title)
@@ -248,6 +249,7 @@ export default defineConfig({
           { text: '공식 소식 (한국어 요약)', link: '/news/' },
           { text: '라이브 가이드 · 펜라이트', link: '/live-guide/' },
           { text: '큐스트 in KOREA', link: '/korea/' },
+          { text: '굿즈 파는 곳 · 응원봉', link: '/goods/' },
         ],
       },
     ],
@@ -257,14 +259,8 @@ export default defineConfig({
           text: '멤버',
           items: [
             { text: '전체 멤버', link: '/members/' },
-            { text: '후루사와 (古澤)', link: '/members/risa' },
-            { text: '사노 (佐野)', link: '/members/aika' },
-            { text: '이타쿠라 (板倉)', link: '/members/kana' },
-            { text: '마스다 (増田)', link: '/members/ayano' },
-            { text: '카와모토 (川本)', link: '/members/emiru' },
-            { text: '우메다 (梅田)', link: '/members/miyu' },
-            { text: '마나베 (真鍋)', link: '/members/nagisa' },
-            { text: '사쿠라바 (桜庭)', link: '/members/haruka' },
+            // Korean fans call them by given name (리사, 아이카 …), so that comes first (#329)
+            ...members.map((m) => ({ text: `${m.ko.split(' ')[1]} (${m.ja})`, link: `/members/${m.id}` })),
             { text: '유닛 & 케미', link: '/units/' },
             { text: '나와 닮은 멤버', link: '/which-member/' },
             { text: '나의 앨범', link: '/likes/' },
