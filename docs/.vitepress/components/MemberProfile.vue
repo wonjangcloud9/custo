@@ -155,6 +155,7 @@ function onKey(e: KeyboardEvent) {
             <span class="oshi-heart" aria-hidden="true"><Ico n="heart" :duo="oshi === m.id" size="16" /></span>{{ oshi === m.id ? '내 최애' : '최애로 설정' }}
           </button>
           <ShareButton :title="`${m.ja} (${m.ko}) — CUTIE STREET 팬허브`" :text="`${m.ko} 프로필·레전드 컷 모음`" label="공유" />
+          <a :href="withBase(`/wallpaper/?m=${m.id}`)" class="sns-btn"><Ico n="download" size="16" />배경화면</a>
           <a :href="`https://www.tiktok.com/@${m.tiktok}`" target="_blank" rel="noopener" class="sns-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2-2.7V9.3a6.2 6.2 0 1 0 5.3 6.1V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.8Z" /></svg>TikTok</a>
         </div>
       </div>
