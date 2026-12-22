@@ -132,6 +132,17 @@ onMounted(() => {
   if (statsEl.value) io.observe(statsEl.value)
 })
 // Section dot navigator (scroll spy)
+// the pages Korean fans search for most (Naver·Google suggestions for 큐스토 / 큐티스트리트, 2026-12-23) — until #341 only the menu led to them
+const QUICK = [
+  { t: '내한 공연', d: '예매·가는 법', h: '/korea/', i: 'pin' },
+  { t: '노래방 번호', d: 'TJ·금영', h: '/karaoke/', i: 'mic' },
+  { t: '가사', d: '한국어·발음', h: '/lyrics/', i: 'music' },
+  { t: '굿즈', d: '파는 곳·응원봉', h: '/goods/', i: 'gift' },
+  { t: '팬클럽', d: '가입·팬덤명', h: '/fanclub/', i: 'ticket' },
+  { t: '배경화면', d: '최애로 만들기', h: '/wallpaper/', i: 'download' },
+  { t: '카와이랩', d: '그룹·오디션', h: '/kawaii-lab/', i: 'hearts' },
+  { t: '콜·응원법', d: '공식 영상', h: '/live-guide/#cheer', i: 'penlight' },
+]
 const SECTIONS = [
   { id: 'today', label: '오늘의 큐스트', c: '#ff4d8d' }, { id: 'top', label: '홈', c: '#ff6b9d' }, { id: 'next', label: '다가오는 일정', c: '#ffc93c' }, { id: 'legend', label: '오늘의 레전드 컷', c: '#ff4757' },
   { id: 'otd', label: 'ON THIS DAY', c: '#3ccfa8' }, { id: 'colors', label: '8 COLORS', c: '#4a90d9' }, { id: 'new', label: 'NEW ON YOUTUBE', c: '#ff9f43' }, { id: 'explore', label: 'EXPLORE', c: '#a06cd5' },
@@ -164,9 +175,15 @@ function cleanTitle(t: string) {
     </nav>
     <!-- TODAY (top of home) -->
     <!-- the page's h1 comes first for screen readers; the big letter-by-letter title below is its visual twin (#204) -->
-    <h1 class="sr-only">CUTIE STREET 비공식 팬허브 — 귀여움으로 세계까지</h1>
+    <h1 class="sr-only">큐티스트리트(큐스토) CUTIE STREET 비공식 팬허브 — 귀여움으로 세계까지</h1>
     <TodayDigest />
     <BirthdayEvent v-if="bdayToday" :m="bdayToday" :age="today ? ageOn(bdayToday.birthday, today) + (daysToBirthday(bdayToday.birthday, today) === 0 ? 0 : 1) : null" home />
+    <nav class="quick" aria-label="많이 찾는 정보">
+      <p>많이 찾는 정보</p>
+      <ul>
+        <li v-for="q in QUICK" :key="q.h"><a :href="withBase(q.h)"><Ico :n="q.i" duo size="22" /><span><b>{{ q.t }}</b><small>{{ q.d }}</small></span></a></li>
+      </ul>
+    </nav>
     <TourClear />
     <AsiaTourBanner />
     <!-- HERO -->
@@ -419,6 +436,16 @@ function cleanTitle(t: string) {
 .stat b { display: block; font-family: 'Zen Maru Gothic', sans-serif; font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #ff6b9d, #a06cd5); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat b small { font-size: 18px; }
 .stat span { font-size: 13px; color: #735779; font-weight: 600; }
+
+.quick { margin: 18px 0; }
+.quick p { margin: 0 0 8px 4px; font-size: 14px; font-weight: 800; color: #5a4060; }
+.quick ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.quick li { margin: 0; }
+.quick a { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 16px; border-radius: 16px; background: #fff; border: 1.5px solid #f3dbe8; color: #a33366; text-decoration: none; }
+.quick a:hover { border-color: #c92f69; background: #fff0f6; }
+.quick b { display: block; font-size: 15px; line-height: 1.35; color: #2f1a35; }
+.quick small { display: block; font-size: 12.5px; line-height: 1.35; color: #6a4f70; }
+@media (max-width: 760px) { .quick ul { grid-template-columns: 1fr 1fr; } .quick a { gap: 10px; padding: 8px 12px; } }
 
 /* SECTIONS */
 .sec { margin-top: 64px; }

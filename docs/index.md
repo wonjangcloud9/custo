@@ -1,8 +1,8 @@
 ---
 layout: home
-title: 큐티스트리트 CUTIE STREET 팬허브
-titleTemplate: Custo — 귀여움으로 세계까지
-description: 큐티스트리트(CUTIE STREET·キューティーストリート·큐스트) 비공식 팬허브 — 8명 멤버 프로필, 공식 MV·직캠·영상 아카이브, 스케줄·카운트다운, 紅白 특집, 한국 팬 소식까지 한곳에.
+title: 큐티스트리트(큐스토) CUTIE STREET 한국 팬허브
+titleTemplate: Custo
+description: 큐스토(큐티스트리트·CUTIE STREET·きゅーすと) 비공식 한국 팬허브 — 멤버 8명 프로필, 내한 공연 예매, 노래방 번호, 가사, 굿즈·응원봉, 일정과 최신 소식을 매일 확인해 한국어로 정리해요.
 ---
 
 <HomeHub />
