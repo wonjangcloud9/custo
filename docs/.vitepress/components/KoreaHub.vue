@@ -86,6 +86,8 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
       </article>
     </div>
 
+    <p class="kh-kara"><a :href="withBase('/karaoke/')"><Ico n="mic" duo size="17" /> 네 곡 모두 노래방에 있어요 · TJ·금영 번호 보기 →</a></p>
+
     <h2 id="history">한국 활동 기록 <Ico class="h-ico" n="globe" duo size="0.85em" /></h2>
     <ol class="tl">
       <li v-for="(x, i) in TIMELINE" :key="x.d" :style="{ '--i': i }" :class="{ next: !x.v }">
@@ -116,6 +118,8 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
 </template>
 
 <style scoped>
+.kh-kara { margin: 14px 0 0 !important; }
+.kh-kara a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 18px; border-radius: 22px; background: #fff; border: 1.5px solid #e9bfd2; font-size: 14.5px; font-weight: 800; color: #a33366 !important; text-decoration: none !important; }
 .kh { color: #3a2340; }
 .kh-hero { display: flex; align-items: center; gap: 16px; margin: 8px 0 8px; padding: 22px 24px; border-radius: 28px; text-decoration: none !important; color: #3a2340 !important;
   background: radial-gradient(120% 140% at 0% 0%, #ffe3ee 0%, transparent 55%), radial-gradient(120% 140% at 100% 100%, #e3ecff 0%, transparent 55%), #fff; border: 1.5px solid #f1d4e1; transition: transform 0.5s cubic-bezier(.34, 1.56, .64, 1); }

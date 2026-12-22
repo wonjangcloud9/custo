@@ -19,6 +19,12 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // live_information/detail/48969 + asobiexpo.com, read 2026-12-23: 最速先行 12/22 12:00–1/5 23:59 (チケットぴあ); play-guide and general sales 後日発表
+  { date: '2026-12-22', tag: 'ticket', ja: '『ASOBIEXPO OSAKA 2027』開催決定 & 最速先行受付開始', ko: '2027.4.27(화) 오사카성 홀 「ASOBIEXPO OSAKA 2027」 출연 결정 · 오사카 첫 개최 · 개장 15:00 / 개연 17:00 · 지정석 9,500엔 · 최속 선행(티켓피아) 12/22 12:00–1/5 23:59 · 일반 발매는 추후 발표', url: `${O}/live_information/detail/48969`, internal: '/schedule/', deadline: '2027-01-05T23:59', dl: 'ASOBIEXPO 오사카 최속 선행' },
+  // news/detail/100340 + 100288 (Jan 2027 schedule list, read 2026-12-23)
+  { date: '2026-12-22', tag: 'tv', ja: 'テレビ朝日系『musicるTV』（佐野・板倉）／MBS『ライバルたちがめっちゃ褒めてくる！』出演決定', ko: '1월 TV 출연 2건 · 1/4(월) 심야 25:25 「musicる TV」에서 아이카·카나가 「CUTIE LAND」 이야기 · 1/26(화) 심야 24:26 MBS 아이돌 진심 리뷰 스페셜 (TVer 배신, GAORA SPORTS 2/1 23:30)', url: `${O}/news/detail/100340`, internal: '/schedule/' },
+  // news/detail/100199; act list oricon.co.jp/news/2501394/full/
+  { date: '2026-12-21', tag: 'tv', ja: 'TBSテレビ『CDTVライブ！ライブ！年越しカウントダウンFes. 2026→2027』出演決定', ko: '12/31(목) 23:45~1/1 5:00 TBS 「CDTV 해넘이 카운트다운 페스」 출연 결정 · 홍백 첫 무대 직후에 이어지는 밤샘 생방송 · 75팀 출연 · 가창곡·출연 시각은 미발표', url: `${O}/news/detail/100199`, internal: '/year-end/' },
   // KTO campaign page (VISITKOREA Japanese site, vcontsId=1596272) + Yonhap AKR20261221021200030, both read 2026-12-21 20:40. Survey prizes: 日本国内で受け取り可能な方 only.
   { date: '2026-12-21', tag: 'event', ja: 'CUTIE STREETが「韓旅CUTIEサポーター」に就任　「CUTIEを見つける韓旅キャンペーン」開始（韓国観光公社 VISITKOREA）', ko: '큐스트가 한국관광공사 「한국여행 큐티 서포터」로 임명 · 「큐티를 발견하는 한국여행」 캠페인 12/21 시작, 2027년 3월까지 · 한국 Vlog 전·후편이 캠페인 영상 · 경품 설문은 일본에서 수령 가능한 사람만 응모', url: 'https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=220&vcontsId=1596272', internal: '/korea/#supporter' },
   // news/detail/100021 (news p1, read 2026-12-20 04:00): item list is an image on the post; payment = cash / au PAY·PayPay / cards / IC

@@ -201,7 +201,7 @@ export default defineConfig({
     // member pages share a card in that member's colour (rendered from loop/og-member.html)
     const mem = path.match(/^members\/(risa|aika|kana|ayano|emiru|miyu|nagisa|haruka)$/)?.[1]
     // section hubs share their own card too (loop/og-section.html)
-    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
+    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
     const img = `${SITE}${mem ? `og/${mem}.png` : sec ? `og/sec-${sec}.png` : 'og.png'}`
     const alt = mem ? `${pageData.title} — CUTIE STREET 멤버 카드` : sec ? `${pageData.title} — CUTIE STREET 팬허브` : 'CUTIE STREET 팬허브 — 귀여움으로 세계까지'
     const ld = jsonLd(path, title)
@@ -225,7 +225,7 @@ export default defineConfig({
       { text: '여정', items: [{ text: '정상까지의 여정 (3D)', link: '/journey/' }, { text: '큐스트 월드맵', link: '/world/' }] },
       { text: '연말', items: [{ text: '紅白 특집', link: '/kohaku/' }, { text: '연말 무대 가이드', link: '/year-end/' }, { text: '2026 큐스트 연말결산', link: '/wrapped/' }] },
       { text: '멤버', link: '/members/' },
-      { text: '디스코그래피', link: '/discography/' },
+      { text: '음악', items: [{ text: '디스코그래피', link: '/discography/' }, { text: '노래방 번호 (TJ·금영)', link: '/karaoke/' }] },
       { text: '영상', items: [ { text: '영상 아카이브 (공식 채널)', link: '/videos/' }, { text: '출연 아카이브 (다른 채널)', link: '/appearances/' }, { text: 'MV 장면 퀴즈', link: '/mv-quiz/' } ] },
       { text: '레전드 무대', link: '/stages/' },
       {
@@ -265,6 +265,7 @@ export default defineConfig({
           items: [
             { text: '전체 목록', link: '/discography/' },
             { text: 'CUTIE LAND 특집', link: '/cutie-land/' },
+            { text: '노래방 번호', link: '/karaoke/' },
           ],
         },
         {

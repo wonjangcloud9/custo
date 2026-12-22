@@ -126,6 +126,8 @@ export const events: CsEvent[] = [
   // official schedule details 48770 / 48771 (Dec list, 2026-12-15): sales at sukisuki-shop until 12/16(水)23:59; Kana's starts 18:00頃
   { date: '2026-12-22', time: '15:30', cat: 'event', ja: '佐野愛花 生誕オンライン特典会', ko: '아이카 생탄 기념 온라인 특전회 (생탄 의상 · 빙고 추첨 · 상품 접수 12/16 23:59까지)', venue: 'CUTIE STREET YouTube', url: `${O}/live_information/detail/48770`, with: ['aika'] },
   { date: '2026-12-22', time: '18:00', cat: 'event', ja: '板倉可奈 生誕オンライン特典会', ko: '카나 생탄 기념 온라인 특전회 (18:00경 시작 · 생탄 의상 · 빙고 추첨 · 상품 접수 12/16 23:59까지)', venue: 'CUTIE STREET YouTube', url: `${O}/live_information/detail/48771`, with: ['kana'] },
+  // news/detail/100207 (Dec schedule list, read 2026-12-23): 12/22(火) 27:00–27:30 = 12/23 03:00 JST
+  { date: '2026-12-23', time: '03:00', end: '03:30', cat: 'tv', ja: 'テレビ東京『KAWAII FARM』', ko: 'TV 출연 · 리사 (12/22 화요일 심야 27:00 · 직접 수확한 재료로 요리 도전)', with: ['risa'], url: `${O}/news/detail/100207` },
   // news/detail/97775 (on the Dec list 2026-11-28, dated 12/25): broadcast 16:30–23:10, five KAWAII LAB. groups
   // official schedule detail 99590 (Dec list, 2026-12-15): 4-hour live broadcast, song stated in the post
   { date: '2026-12-21', time: '18:00', end: '22:00', cat: 'tv', ja: 'TBSテレビ『CDTV ライブ！ライブ！クリスマス年間ランキングFes.』', ko: 'TV 출연 · CDTV 크리스마스 연간 랭킹 페스 (4시간 생방송 · 「큐트한 큐-타이」 무대 · 출연 시각은 미발표)', url: `${O}/news/detail/99590`, song: 'キュートなキューたい' },
@@ -138,6 +140,10 @@ export const events: CsEvent[] = [
   // official schedule detail 98224 (posted 2026-12-01): the group's thank-you for the award — 5 trips to Korea, 4 solo shows and 4 Korean-version releases since Nov 2025; no stage or song stated.
   { date: '2026-12-30', time: '17:30', end: '22:00', cat: 'tv', ja: 'TBS『第68回 輝く！日本レコード大賞』', ko: '일본 레코드대상 생방송 · 특별국제음악상 수상 (CORTIS·Number_i와 함께 · 공식 수상 소감: 2025년 11월부터 5번의 방한, 단독 라이브 4회, 한국어 버전 음원 4곡 · 무대에서 「큐트한 큐-타이」 가창 확정 (12/11 공식 쇼츠) · 출연 시각은 미발표)', url: `${O}/news/detail/98224`, song: 'キュートなキューたい' }, // song: official Shorts https://www.youtube.com/shorts/PcU9tS2z_tw (2026-12-11) // award list 11/21: https://www.oricon.co.jp/news/2494363/full/ · realsound.jp/2026/11/post-2590886.html
   { date: '2026-12-31', time: '19:20', end: '23:45', cat: 'tv', ja: '第77回 NHK紅白歌合戦', ko: '홍백가합전 첫 출장 (NHK 종합 생방송 · 가창곡은 데뷔곡 「かわいいだけじゃだめですか？」 · 곡 순서는 미발표)', url: `${O}/news/detail/96337`, featured: true, pin: true, icon: 'fan', song: 'かわいいだけじゃだめですか？' }, // song list (NHK, 2026-12-18): https://realsound.jp/2026/12/post-2620473.html
+  // news/detail/100199 (Dec schedule list, read 2026-12-23; the post says 12/31(月), the day is a Thursday). 75 acts: oricon.co.jp/news/2501394/full/ (2026-12-21); full songs and timetable due on 12/31
+  { date: '2026-12-31', time: '23:45', end: '05:00', cat: 'tv', ja: 'TBSテレビ『CDTVライブ！ライブ！年越しカウントダウンFes. 2026→2027』', ko: 'TV 출연 · TBS 「CDTV 라이브! 라이브! 해넘이 카운트다운 페스」 (홍백 직후 23:45부터 1/1 새벽 5:00까지 · 75팀 출연 · 가창곡·출연 시각은 미발표)', url: `${O}/news/detail/100199` },
+  // news/detail/100340 (Jan 2027 schedule list, read 2026-12-23): 1/4(月) 25:25–25:55 = 1/5 01:25 JST, Kanto time slot
+  { date: '2027-01-05', time: '01:25', end: '01:55', cat: 'tv', ja: 'テレビ朝日系『musicるTV』', ko: 'TV 출연 · 아이카·카나 (1/4 월요일 심야 25:25 · 1집 「CUTIE LAND」의 매력을 직접 이야기 · 간토 지역 방송 시간)', with: ['aika', 'kana'], url: `${O}/news/detail/100340` },
   // January 2027 — official schedule month page (year=2027&month=1), each detail page checked 2026-11-17
   // KAWAII LAB. site news 97963 = PR TIMES 000000967 (2026-11-30): exhibition 1/9–1/24, 11:00–20:00 (last entry 19:30); all five groups in the photo exhibit; tickets from 12/1 12:00. Not on the group's own schedule list.
   { date: '2027-01-09', time: '11:00', end: '20:00', cat: 'other', ja: 'KAWAII LAB. 5th Anniversary『DECODING KAWAII』（〜1/24）', ko: 'KAWAII LAB. 5주년 전시 · 큐스트 포함 5개 그룹 멤버 사진 전시 + 한정 굿즈 (1/24까지 매일 11:00–20:00 · 예매 2,000엔, 12/1 12:00 판매 시작)', venue: '表参道ヒルズ 本館B3F スペースオー', url: 'https://kawaiilab.asobisystem.com/news/detail/97963' },
@@ -146,6 +152,8 @@ export const events: CsEvent[] = [
   // official news 99431 (on the Jan 2027 schedule list 2026-12-13): magazine cover + feature
   { date: '2027-01-14', cat: 'release', ja: '『ぴあMUSIC COMPLEX（PMC）Vol.42』表紙 & 大特集', ko: '잡지 표지 · 「피아 MUSIC COMPLEX」 Vol.42 표지 + 대특집 (롱 인터뷰 · 100문 100답 · 타워레코드·HMV·라쿠텐북스·세븐넷 구매 시 점포별 포스트카드 특전)', url: `${O}/news/detail/99431` },
   { date: '2027-01-23', cat: 'live', time: '18:00', ja: 'CUTIE STREET Live in Korea 2027 WINTER', ko: '한국 공연 · 킨텍스 · 멜론티켓 예매 (135,000원) · 입장 17:00 · 약 90분', venue: 'KINTEX Hall 9A', url: `${O}/live_information/detail/42855`, featured: true, short: 'Live in Korea 2027' },
+  // news/detail/100288 (Jan 2027 schedule list, read 2026-12-23): 1/26(火) 24:26–24:56 = 1/27 00:26 JST; TVer; GAORA SPORTS 2/1(月) 23:30–24:00
+  { date: '2027-01-27', time: '00:26', end: '00:56', cat: 'tv', ja: 'MBS『ライバルたちがめっちゃ褒めてくる！〜アイドル同士の本音レビューSP〜』', ko: 'TV 출연 · MBS 「라이벌들이 엄청 칭찬해 준다!」 아이돌끼리의 진심 리뷰 스페셜 (1/26 화요일 심야 24:26 · TVer 배신 · GAORA SPORTS 2/1 23:30)', url: `${O}/news/detail/100288` },
   { date: '2027-01-29', time: '19:00', cat: 'live', ja: '桜庭遥花 生誕祭 2027', ko: '사쿠라바 하루카 생탄제 (지정석 6,500엔)', venue: 'SGCホール有明', url: `${O}/live_information/detail/46962`, member: 'haruka', featured: true, short: '桜庭遥花 生誕祭', icon: 'cake' },
   { date: '2027-01-30', time: '17:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 미야기 DAY1 (합동)', venue: 'セキスイハイムスーパーアリーナ', url: `${O}/live_information/detail/46247`, featured: true, short: 'KAWAII LAB. 5th ANNIV.', through: '2027-01-31', icon: 'ferris' },
   { date: '2027-01-31', time: '16:00', cat: 'live', ja: 'KAWAII LAB. 5th ANNIVERSARY TOUR', ko: '카와이랩 5주년 투어 · 미야기 DAY2 (합동)', venue: 'セキスイハイムスーパーアリーナ', url: `${O}/live_information/detail/46315` },
@@ -182,6 +190,8 @@ export const events: CsEvent[] = [
   // official schedule detail 48559 (on the Apr 2027 list 2026-12-10): outdoor festival, start time not in the post; ぴあ 最速先行 lottery until 12/21 23:59
   { date: '2027-04-17', cat: 'live', ja: '『ぴあふぇす in OKINAWA 2027〜琉球海遊祭〜』', ko: '페스 출연 · 오키나와 기노완 야외 공연장 「피아페스 in OKINAWA」 (시간 미발표 · 피아 최속 선행 추첨 12/21 23:59까지)', venue: 'AECオープンエアーシアターぎのわん', url: `${O}/live_information/detail/48559` },
   { date: '2027-04-24', cat: 'live', ja: 'CUTIE STREET 1st ASIA TOUR 2027', ko: '첫 아시아 투어 · 요코하마 (개막 · 시간·티켓 미발표)', venue: 'ぴあアリーナMM', url: `${O}/live_information/detail/48079`, featured: true, short: '1st ASIA TOUR 2027', icon: 'globe' },
+  // live_information/detail/48969 (Apr 2027 schedule list, read 2026-12-23) + asobiexpo.com (tickets, line-up)
+  { date: '2027-04-27', time: '17:00', cat: 'live', ja: 'ASOBIEXPO OSAKA 2027', ko: '오사카 첫 ASOBIEXPO · 캬리 파뮤파뮤·FRUITS ZIPPER·新しい学校のリーダーズ 등과 합동 (개장 15:00 · 지정석 9,500엔 · 최속 선행 1/5 23:59까지)', venue: '大阪城ホール', url: `${O}/live_information/detail/48969` },
   // official schedule detail 48842 (on the May 2027 list, read 2026-12-19; first line-up of 26 acts 2026-12-17): third year running; no slot time yet. japanjam.jp
   { date: '2027-05-01', cat: 'live', ja: 'JAPAN JAM 2027', ko: '페스 출연 · JAPAN JAM 2027 (3년 연속 출연 · 출연 시각 미발표)', venue: '千葉市蘇我スポーツ公園', url: `${O}/live_information/detail/48842` },
   { date: '2027-05-09', cat: 'live', ja: 'CUTIE STREET 1st ASIA TOUR 2027', ko: '첫 아시아 투어 · 타이베이 (시간·티켓 미발표)', venue: 'Zepp New Taipei', url: `${O}/live_information/detail/48080` },
