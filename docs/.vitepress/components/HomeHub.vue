@@ -26,9 +26,10 @@ const ICO: Record<string, string> = { event: 'gift', live: 'ferris', release: 'd
 // featured events that have an in-site special page
 const INTERNAL: Record<string, string> = { '2026-12-02': '/cutie-land/', '2026-12-31': '/kohaku/', '2027-01-23': '/korea/', '2027-04-24': '/asia-tour/' }
 const EVENTS = events.filter((e) => e.featured).map((e) => ({
-  id: e.date + e.cat, at: new Date(startMs(e)).toISOString(), pin: !!e.pin,
+  id: e.date + e.cat, date: e.date, at: new Date(startMs(e)).toISOString(), pin: !!e.pin,
   // shown until it ends: the published end time, otherwise the end of its Japan date
-  until: Date.parse(e.through ? `${e.through}T23:59:59+09:00` : `${e.date}T${e.end ?? '23:59'}:59+09:00`), label: e.short ?? e.ja, ko: (e.through ? `${e.ko.replace(/\s*DAY\s*\d+/, '')} (${+e.date.slice(5, 7)}/${+e.date.slice(8)}–${+e.through.slice(8)})` : e.ko) + (e.venue ? ` · ${e.venue}` : ''), // multi-day: show the run, not 'DAY1' ico: e.icon ?? ICO[e.cat] ?? 'sparkle', link: INTERNAL[e.date] ? withBase(INTERNAL[e.date]) : e.url, ext: !INTERNAL[e.date],
+  until: Date.parse(e.through ? `${e.through}T23:59:59+09:00` : `${e.date}T${e.end ?? '23:59'}:59+09:00`), label: e.short ?? e.ja, ko: (e.through ? `${e.ko.replace(/\s*DAY\s*\d+/, '')} (${+e.date.slice(5, 7)}/${+e.date.slice(8)}–${+e.through.slice(8)})` : e.ko) + (e.venue ? ` · ${e.venue}` : ''), // multi-day: show the run, not 'DAY1'
+  ico: e.icon ?? ICO[e.cat] ?? 'sparkle', link: INTERNAL[e.date] ? withBase(INTERNAL[e.date]) : e.url, ext: !INTERNAL[e.date],
 }))
 
 const now = ref<number | null>(null)
@@ -44,6 +45,8 @@ function parts(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000))
   return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 }
 }
+// D-n counts Japan calendar days like every other D-day on the site; whole 24-hour blocks showed 'D-0' the evening before (#349)
+const calDays = (date: string) => Math.round((Date.parse(date) - Date.parse(jstYmd(now.value!))) / 86400000)
 const pad = (n: number) => String(n).padStart(2, '0')
 
 // Count-up stats
@@ -223,9 +226,9 @@ function cleanTitle(t: string) {
         <span v-if="now === null" class="cd-d">D-··</span>
         <span v-else-if="e.ms <= 0" class="cd-d now">TODAY <Ico n="sparkle" duo size="0.9em" /></span>
         <template v-else>
-          <span class="cd-d">D-{{ parts(e.ms).d }}</span>
+          <span class="cd-d">{{ calDays(e.date) <= 0 ? 'TODAY' : `D-${calDays(e.date)}` }}</span>
           <span v-if="i === 0" class="cd-clock">
-            <b>{{ pad(parts(e.ms).h) }}</b>:<b>{{ pad(parts(e.ms).m) }}</b>:<b :key="parts(e.ms).s" class="tick">{{ pad(parts(e.ms).s) }}</b>
+            <template v-if="parts(e.ms).d">{{ parts(e.ms).d }}일 </template><b>{{ pad(parts(e.ms).h) }}</b>:<b>{{ pad(parts(e.ms).m) }}</b>:<b :key="parts(e.ms).s" class="tick">{{ pad(parts(e.ms).s) }}</b> 남음
           </span>
         </template>
       </a>
@@ -425,6 +428,7 @@ function cleanTitle(t: string) {
 .cd-ko { font-size: 12px; opacity: 0.7; }
 .cd-d { font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; font-size: 36px; margin-top: 8px; font-variant-numeric: tabular-nums; color: #e8558a; }
 .next .cd-d { color: #ffb3cf; }
+.next .cd-emoji { color: #ffb3cf; --ico-fill: rgba(255, 179, 207, 0.28); }
 .cd-clock { font-variant-numeric: tabular-nums; font-size: 15px; opacity: 0.9; }
 .cd-clock b { display: inline-block; min-width: 1.4em; text-align: center; }
 .tick { animation: tick 0.5s var(--spring); }

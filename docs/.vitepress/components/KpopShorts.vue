@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { withBase } from 'vitepress'
 import { kpopShorts, type KpopShort } from '../data/kpopShorts'
 import { memberById } from '../data/members'
 import { songById } from '../data/songs'
+import { BUILD_TIME } from '../theme/today'
 
 // K-pop challenge Shorts from the official channel: covers of K-pop challenges + K-pop idols dancing
 // CUTIE STREET songs. Vertical cards; the player loads only on tap (same facade idea as YtLite).
@@ -29,8 +30,10 @@ function md(d: string) {
   const [, m, day] = d.split('-').map(Number)
   return `${m}.${day}`
 }
+const now = ref(BUILD_TIME) // same value in the server render, the real time after mount (#349: hydration mismatch once a week had passed)
+onMounted(() => { now.value = Date.now() })
 function isNew(d: string) {
-  return Date.now() - new Date(`${d}T00:00:00+09:00`).getTime() < 7 * 864e5
+  return now.value - new Date(`${d}T00:00:00+09:00`).getTime() < 7 * 864e5
 }
 function pick(t: typeof tab.value) { tab.value = t; shown.value = 12 }
 function pickMember(id: string) { who.value = who.value === id ? '' : id; shown.value = 12 }
