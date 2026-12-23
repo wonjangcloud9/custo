@@ -88,6 +88,7 @@ const nowEv = computed(() => {
 // a quiet day left the right column empty next to the day's cards (12/7): top the list up to five rows with what comes
 // after the 'next' bar. Three or more items of the day's own → nothing is added.
 const listCount = computed(() => { const x = data.value; return x ? x.events.length + x.news.length + x.eve.length + x.opening.length + x.closing.length : 0 })
+const bigCount = computed(() => { const x = data.value; return x ? x.bdays.length + x.feats.length + x.videos.length + x.aps.length : 0 })
 const soon = computed(() => {
   if (!data.value || listCount.value >= 3) return []
   const t = nowMs.value, today = jstDay(t)
@@ -177,6 +178,17 @@ function pickDay(now: number) {
     if (count(itemsFor(d)) || i === 3) { day.value = count(itemsFor(d)) ? d : today; isToday.value = day.value === today; break }
   }
 }
+// Desktop: 'soon' goes under the right-hand list, or across both columns when that makes the card shorter — a press-only
+// day has one small card on the left and left half the card empty (#355). Heights are rough: thumbnail cards ~300px, others ~175.
+const wide = computed(() => {
+  const x = data.value
+  if (!x || !soon.value.length) return false
+  const thumbs = x.feats.filter((h) => h.video).length + x.videos.length + Math.min(3, x.aps.length)
+  // two cards share a row; a single one takes the whole column, so its 16:9 picture is taller
+  const left = bigCount.value === 1 && thumbs ? 460 : Math.ceil(thumbs / 2) * 300 + Math.ceil(Math.max(0, bigCount.value - thumbs - (thumbs % 2)) / 2) * 175
+  const right = listCount.value * 85
+  return Math.max(left, right) + (soon.value.length === 4 ? 215 : 145) < Math.max(left, right + soon.value.length * 88 + 30)
+})
 </script>
 
 <template>
@@ -207,7 +219,7 @@ function pickDay(now: number) {
 
     <div v-if="!data" class="td-skel" aria-hidden="true"><i /><i /><i /></div>
     <template v-else>
-      <div class="td-grid" :class="{ solo: !data.bdays.length && !data.feats.length && !data.videos.length && !data.aps.length }">
+      <div class="td-grid" :class="{ solo: !bigCount || (wide && !listCount), wide }">
         <!-- big cards: highlights and today's uploads -->
         <div v-if="data.bdays.length || data.feats.length || data.videos.length || data.aps.length" class="td-feats">
           <div v-for="m in data.bdays" :key="m.id" class="bwrap" :style="{ '--mc': m.color }">
@@ -240,7 +252,7 @@ function pickDay(now: number) {
         </div>
 
         <!-- list: news, schedule, birthdays -->
-        <ul class="td-list">
+        <ul v-if="listCount || !soon.length" class="td-list td-main">
           <li v-for="e in data.events" :key="e.ja + e.date">
             <a :href="e.url" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><Ico :n="catMeta[e.cat].ico" duo size="16" /></span>
               <span><b lang="ja">{{ e.ja }}</b><small><JaText :t="e.ko" />{{ e.time ? ` · ${e.time}` : '' }}<template v-if="e.venue"> · <JaText :t="e.venue" /></template></small><MemberCoins v-if="e.with" :ids="e.with" class="td-coins" /></span><i class="pill">일정</i></a>
@@ -266,12 +278,18 @@ function pickDay(now: number) {
               <span><b>{{ n.dl }} · {{ n.deadline!.slice(11) }} 마감</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? '마감' : closed(n) ? '마감됨' : '오늘 마감' }}</i></a>
           </li>
           <li v-if="!listCount && !soon.length" class="empty">오늘은 공식 일정·소식이 아직 없어요. 아래 카운트다운에서 다음 일정을 확인하세요 <Ico n="sparkle" duo size="14" /></li>
-          <li v-if="soon.length" class="soon-h"><Ico n="calendar" duo size="14" /> {{ listCount ? '그다음 일정' : '새 공지는 없어요 · 그다음 일정' }}</li>
-          <li v-for="x in soon" :key="'soon-' + x.e.date + x.e.ja" class="soon">
-            <a :href="withBase(`/schedule/#d-${x.e.date}`)"><span class="sd"><b>{{ x.md }}</b><small>{{ x.wd }} · {{ x.d === 0 ? '오늘' : `D-${x.d}` }}</small></span>
-              <span><b lang="ja">{{ x.e.short ?? x.e.ja }}</b><small>{{ x.e.time ? `${x.e.time} · ` : '' }}<JaText :t="x.e.ko" /></small></span><span class="cat" aria-hidden="true"><Ico :n="catMeta[x.e.cat].ico" duo size="16" /></span></a>
-          </li>
         </ul>
+
+        <!-- what comes next: under the list, or across the full width when the big card is short (no empty half) -->
+        <div v-if="soon.length" class="td-soon">
+          <p class="soon-h"><Ico n="calendar" duo size="14" /> {{ listCount ? '그다음 일정' : '새 공지는 없어요 · 그다음 일정' }}</p>
+          <ul class="td-list" :class="{ four: soon.length === 4 }">
+            <li v-for="(x, i) in soon" :key="'soon-' + x.e.date + x.e.ja" class="soon" :class="{ late: i >= soon.length - 2 && listCount + i > 2, fifth: i > (soon.length === 4 ? 3 : 2) }">
+              <a :href="withBase(`/schedule/#d-${x.e.date}`)"><span class="sd"><b>{{ x.md }}</b><small>{{ x.wd }} · {{ x.d === 0 ? '오늘' : `D-${x.d}` }}</small></span>
+                <span><b lang="ja">{{ x.e.short ?? x.e.ja }}</b><small>{{ x.e.time ? `${x.e.time} · ` : '' }}<JaText :t="x.e.ko" /></small></span><span class="cat" aria-hidden="true"><Ico :n="catMeta[x.e.cat].ico" duo size="16" /></span></a>
+            </li>
+          </ul>
+        </div>
       </div>
       <nav v-if="week.length" class="wk7" aria-label="이번 주 일정">
         <p class="wk7-h"><Ico n="calendar" duo size="15" /> 이번 주 <small>{{ weekCount }}개</small></p>
@@ -355,12 +373,26 @@ function pickDay(now: number) {
 .td-list a.opening .ic { color: #fff; background: #7a3fb5; --ico-fill: rgba(255, 255, 255, 0.3); }
 .pill { flex: none; font-style: normal; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; color: #8a2350; background: #fde3ee; }
 .bd a { background: color-mix(in srgb, var(--mc) 16%, white); }
-.td-list .soon-h { display: flex; align-items: center; gap: 6px; margin-top: 4px !important; font-size: 13px; font-weight: 800; color: #6a4f70; }
+.soon-h { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px !important; font-size: 13px; font-weight: 800; color: #6a4f70; }
 .soon .sd { flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; padding: 5px 0; border-radius: 12px; background: #fff; }
 .soon .sd b { font-family: 'Zen Maru Gothic', sans-serif; font-size: 16px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .soon .sd small { font-size: 11px; font-weight: 700; color: #8a2a55; }
 .soon .cat { flex: none; color: #c92f69; --ico-fill: #ffd3e4; }
-@media (max-width: 860px) { .soon:nth-last-child(-n + 2):not(:nth-child(-n + 4)) { display: none; } } /* one column: the week strip follows right below */
+@media (max-width: 860px) { .soon.late { display: none; } } /* one column: the week strip follows right below */
+@media (min-width: 861px) {
+  .td-grid { grid-template-rows: auto 1fr; }
+  .td-feats { grid-row: 1 / span 2; }
+  .td-soon { grid-column: 2; }
+  .solo .td-feats, .wide .td-feats { grid-row: auto; }
+  .solo .td-soon { grid-column: 1; }
+  .wide .td-soon { grid-column: 1 / -1; }
+  .wide .td-soon ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wide .td-soon ul.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wide .fifth { display: none; }
+  .wide .soon a { height: 100%; }
+  .wide .soon b[lang='ja'] { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (min-width: 861px) and (max-width: 1120px) { .wide .td-soon ul, .wide .td-soon ul.four { grid-template-columns: minmax(0, 1fr); } }
 .empty { padding: 14px; border-radius: 18px; background: #fdf6fa; font-size: 13.5px; color: #5a4060; }
 .td-next { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0 14px; padding: 10px 14px; border-radius: 16px; background: #2f1a35; color: #fff !important; text-decoration: none !important; font-size: 14px; transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1); }
 .td-next:hover { transform: translateY(-2px); }
