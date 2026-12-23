@@ -6,6 +6,7 @@ import { events, catMeta } from './events'
 import videosRaw from './videos.json'
 import appearancesRaw from './appearances.json'
 import { songs } from './songs'
+import { nickWords } from './songNicks'
 
 interface Video { id: string; title: string; duration: string; category: string; date: string; members?: string[] }
 export type Kind = 'page' | 'member' | 'release' | 'event' | 'video'
@@ -206,15 +207,15 @@ function finish(h: Hit): Hit {
 // [title, path, icon, extra words people search for]
 const PAGES: [string, string, string, string][] = [
   ['홈', '/', 'heart', '메인 오늘 오늘의큐스트 home'], ['정상까지의 여정 (3D)', '/journey/', 'mountain', '후지산 등반 연혁 역사 타임라인 데뷔 도쿄돔 東京ドーム 정상 목표'], ['큐스트 월드맵 (활동한 나라·도시)', '/world/', 'globe', '지구본 해외 공연 도시'],
-  ['멤버 전체 (나이·키·생일·컬러)', '/members/', 'heart', '멤버소개 프로필 생일 나이 키 나이순 맏언니 막내 키순 색깔 색상 코드 멤버컬러 담당 색'], ['큐티스트리트(큐스토)란? — 그룹 소개', '/about', 'heart', '그룹 소개 데뷔 데뷔일 한국데뷔 소속사 아소비시스템 카와이랩 몇명 인원 수상 연혁 나무위키 wiki 뜻'], ['유닛 & 케미', '/units/', 'sparkle', '조합 케미 콤비'],
-  ['영상 아카이브', '/videos/', 'film', '유튜브 youtube 공식채널'], ['디스코그래피', '/discography/', 'disc', '음반 싱글 발매 곡목록 트랙'], ['스케줄', '/schedule/', 'calendar', '이벤트 다음 일정 카운트다운 ics'],
+  ['멤버 전체 (나이·키·생일·컬러)', '/members/', 'heart', '멤버소개 프로필 생일 나이 키 나이순 맏언니 막내 키순 색깔 색상 코드 멤버컬러 담당 색'], ['큐티스트리트(큐스토)란? — 그룹 소개', '/about', 'heart', '그룹 소개 데뷔 데뷔일 한국데뷔 소속사 하이브 아소비시스템 카와이랩 몇명 인원 수상 연혁 나무위키 wiki 뜻'], ['유닛 & 케미', '/units/', 'sparkle', '조합 케미 콤비'],
+  ['영상 아카이브', '/videos/', 'film', '유튜브 youtube 공식채널'], ['디스코그래피', '/discography/', 'disc', '음반 싱글 발매 곡목록 트랙'], ['스케줄', '/schedule/', 'calendar', 'concert schedule 공연 일정 이벤트 다음 일정 카운트다운 ics'],
   ['나의 ♡ 앨범', '/likes/', 'heart', '좋아요 저장 즐겨찾기'], ['라이브 가이드 · 펜라이트', '/live-guide/', 'penlight', '응원법 준비물 체크리스트 멤버컬러'], ['나와 닮은 멤버 테스트', '/which-member/', 'target', '심리테스트 성향 결과'],
   ['공식 소식', '/news/', 'news', '공지 티켓 발표'], ['CUTIE LAND 앨범 특집', '/cutie-land/', 'disc', '1집 정규 트랙리스트 아레나 투어 스탬프 랠리 arena tour 멜론 melon 음원 스트리밍 듣기 영어 제목'], ['입문 가이드 (처음이에요)', '/start/', 'sparkle', '추천 영상 먼저 볼 것'],
-  ['홍백가합전 특집 (紅白)', '/kohaku/', 'fan', '홍백 연말 12월31일 첫출장 시간 라인업 출연진 순서 오프닝 메들리 아일릿 앤팀 요아소비 아이돌'], ['연말 무대 가이드 2026', '/year-end/', 'tv', '연말 특집 방송 엠스테 레코드대상 레코대 홍백 카운트다운 12월'], ['2026 큐스트 연말결산', '/wrapped/', 'sparkle', '결산 랩드 wrapped 올해 2026 올해의곡'], ['큐스트 in KOREA (한국 공연·한국어 버전)', '/korea/', 'pin', '내한 서울 한국팬 내한공연 한국공연 콘서트 단독 공연 티켓 티켓팅 예매 가격 시간 좌석 킨텍스 kintex 멜론티켓 2027 선예매'], ['K-pop 챌린지 쇼츠 모음 (NEON·REDRED·아이돌 콜라보)', '/korea/#kpop', 'film', '쇼츠 shorts 챌린지 challenge 네온 neon a2o lite 레드레드 cortis 코르티스 보넥도 boynextdoor 아일릿 illit 아이브 ive 엔믹스 nmixx 하츠투하츠 txt 투바투 nct 플레이브 plave tws 투어스 meovv 미야오 izna 예나 콜라보 같이 춤'], ['첫 아시아 투어 2027 (1st ASIA TOUR)', '/asia-tour/', 'globe', '아시아투어 asia tour 요코하마 타이베이 대만 홍콩 해외 투어 티켓 예매 한국 일정'], ['영상 통계', '/videos/stats/', 'trophy', '조회수 차트 그래프'],
+  ['홍백가합전 특집 (紅白)', '/kohaku/', 'fan', '홍백 연말 12월31일 첫출장 시간 라인업 출연진 순서 오프닝 메들리 아일릿 앤팀 요아소비 아이돌'], ['연말 무대 가이드 2026', '/year-end/', 'tv', '연말 특집 방송 엠스테 레코드대상 레코대 홍백 카운트다운 12월'], ['2026 큐스트 연말결산', '/wrapped/', 'sparkle', '결산 랩드 wrapped 올해 2026 올해의곡'], ['큐스트 in KOREA (한국 공연·한국어 버전)', '/korea/', 'pin', '내한 서울 한국팬 내한공연 한국공연 콘서트 단독 공연 티켓 티켓팅 예매 가격 시간 좌석 킨텍스 kintex 멜론티켓 2027 선예매'], ['K-pop 챌린지 쇼츠 모음 (NEON·REDRED·아이돌 콜라보)', '/korea/#kpop', 'film', '쇼츠 shorts 챌린지 challenge 네온 neon a2o lite 레드레드 cortis 코르티스 보넥도 boynextdoor 아일릿 illit 체포하겠어 under arrest 아이브 ive 엔믹스 nmixx 하츠투하츠 txt 투바투 nct 플레이브 plave tws 투어스 meovv 미야오 izna 예나 콜라보 같이 춤'], ['첫 아시아 투어 2027 (1st ASIA TOUR)', '/asia-tour/', 'globe', '아시아투어 asia tour 요코하마 타이베이 대만 홍콩 해외 투어 티켓 예매 한국 일정'], ['영상 통계', '/videos/stats/', 'trophy', '조회수 차트 그래프'],
   ['레전드 무대', '/stages/', 'mic', '명무대 무대영상 음방 음악방송 엠카운트다운 뮤직뱅크 음악중심 인기가요 직캠 회차 사녹'], ['출연 아카이브 (다른 채널 출연 영상)', '/appearances/', 'tv', '외부 출연 다른채널'], ['MV 장면 퀴즈 (곡 맞히기 게임)', '/mv-quiz/', 'target', '노래 맞히기'],
   ['한국에서 홍백·NHK 방송 TV로 보는 법', '/year-end/#watch-korea', 'tv', 'NHK 월드 프리미엄 world premium 채널 지니티비 비티비 유플러스 스카이라이프 케이블 생중계 시청 방법 우타콘 베뉴101 venue101'], ['공식 응원 영상 8편 (응원법·콜 예습)', '/live-guide/#cheer', 'megaphone', '응원법 콜 구호 엘 영상 에일 떼창 예습 킨텍스 エール コール 楽しみ方'],
   ['배경화면 만들기 (멤버별)', '/wallpaper/', 'heart', '배경화면 배경 화면 폰배경 잠금화면 월페이퍼 wallpaper 壁紙 멤버컬러 최애 후루사와 리사 사노 아이카 이타쿠라 카나 마스다 아야노 카와모토 에미루 우메다 미유 마나베 나기사 사쿠라바 하루카'],
-  ['가사 찾기 (한국어 가사·한글 발음)', '/lyrics/', 'music', '가사 발음 독음 번역 해석 한국어 가사 일본어 가사 멜론 lyrics 歌詞 귀엽기만 하면 안 되나요 프리큐큐 동글동글 동글이 큐스토의 노래'],
+  ['가사 찾기 (한국어 가사·한글 발음)', '/lyrics/', 'music', '앞머리 가사 제목 모르는 노래 가사 발음 독음 번역 해석 한국어 가사 일본어 가사 멜론 lyrics 歌詞 귀엽기만 하면 안 되나요 프리큐큐 동글동글 동글이 큐스토의 노래'],
   ['카와이랩 그룹 · 서울 오디션', '/kawaii-lab/', 'hearts', '카와이랩 카와이 랩 나무위키 한국인 kawaii lab カワラボ 오디션 서울 오디션 한국 오디션 지원 자격 메이츠 mates 사우스 south 후르츠지퍼 후르츠 지퍼 프루츠 지퍼 fruits zipper 캔디튠 candy tune 스위트스테디 sweet steady 모어스타 more star 자매 그룹 소속사 아소비시스템 asobisystem 기무라 미사'],
   ['대특전회 · 체키 안내', '/tokutenkai/', 'ticket', '대특전회 대특 특전회 특전권 참가권 체키 투샷 프린트체키 사인회 팬미팅 팬싸 온라인특전회 빙고 신분증 여권 마스크 大特典会 特典会 チェキ sukisuki'],
   ['팬클럽 가입 · 팬덤명 뜻', '/fanclub/', 'ticket', '팬클럽 가입방법 가격 회비 위버스 weverse 멤버십 글로벌 멤버십 선예매 추첨 티켓팅 갱신 일본 팬클럽 fc ファンクラブ 팬덤명 팬덤 이름 팬네임 큐테스트 큐스토 뜻 きゅーてすと ファンネーム'],
@@ -233,7 +234,6 @@ const PAGES: [string, string, string, string][] = [
 // songs: Korean reading, meaning and romaji id, so '귀엽기만', '카와이이' or 'kawaii' find the MV too
 const songAlias = songs.map((x) => ({ key: norm(x.title), words: `${x.read} ${x.meaning} ${x.id.replace(/-/g, '')} ${melonTitle(x.title) ?? ''}` }))
 // how Korean fans misspell or shorten a title; kept out of SYN, where '나이' would pull the song in as a prefix
-const SONG_NICK: Record<string, string> = { 'nice-dane': ' 나이스다네 나이스단 나이스하네 베리나이스', gohoubi: ' 보상해주자 상 주자' }
 const songWords = (title: string) => { const t = norm(title); return songAlias.filter((a) => t.includes(a.key)).map((a) => a.words).join(' ') }
 const memWords = (ids: string[] = []) => ids.map((id) => { const m = memberById[id]; return `${m.ko} ${m.nicknameKo} ${m.ja} ${m.en}` }).join(' ')
 
@@ -242,7 +242,7 @@ export function buildIndex(withBase: (p: string) => string): Hit[] {
   ...PAGES.map(([t, h, i, extra]) => ({ kind: 'page' as const, title: t, sub: '페이지', href: withBase(h), icon: '', ico: i, hay: norm(t + ' ' + extra) })),
   ...members.map((m) => ({ kind: 'member' as const, title: `${m.ja} ${m.ko}`, sub: `${m.colorName} · ${m.nickname} · ${m.birthplace}`, href: withBase(`/members/${m.id}`), color: m.color, icon: m.ja.slice(-2, -1),
     hay: norm([m.ja, m.ko, m.ko.split(' ')[1], m.en, m.kana, m.nickname, m.nicknameKo, m.colorName, COLOR_KO[m.colorName] ?? '', '프로필 나이 키 생일 본명 한자 인스타 인스타그램 틱톡 instagram tiktok', m.id, m.birthplace, ...m.hobbies].join(' ')) })),
-  ...songs.map((x) => ({ kind: 'release' as const, title: `${x.title} — 곡 이야기`, sub: `${x.meaning} · ${x.tagline}`, href: withBase(`/discography/${x.id}`), icon: '', ico: 'music', hay: norm(x.title + x.read + x.meaning + x.tagline + x.id + (melonTitle(x.title) ?? '') + (SONG_NICK[x.id] ?? '') + ' 곡 이야기 곡해설 song story') })),
+  ...songs.map((x) => ({ kind: 'release' as const, title: `${x.title} — 곡 이야기`, sub: `${x.meaning} · ${x.tagline}`, href: withBase(`/discography/${x.id}`), icon: '', ico: 'music', hay: norm(x.title + x.read + x.meaning + x.tagline + x.id + (melonTitle(x.title) ?? '') + nickWords(x.id) + ' 곡 이야기 곡해설 song story') })),
   ...releases.map((r) => ({ kind: 'release' as const, title: r.title, sub: `${r.type} · ${r.date.replace(/-/g, '.')}`, href: withBase('/discography/'), icon: '', ico: 'disc', date: r.date, hay: norm(r.title + r.song + ' ' + songWords(r.title + r.song)) })),
   ...events.map((e) => ({ kind: 'event' as const, title: e.ja, sub: `${e.date.replace(/-/g, '.')} · ${catMeta[e.cat].ko}${e.venue ? ' · ' + e.venue : ''}`, href: e.url, ext: true, icon: '', ico: 'calendar', date: e.date, hay: norm(e.ja + e.ko + (e.venue ?? '') + ' ' + memWords([...(e.member ? [e.member] : []), ...(e.with ?? [])])) })),
   ...(videosRaw as Video[]).map((v) => ({ kind: 'video' as const, title: v.title.replace(/【CUTIE STREET[^】]*】/g, '').trim(), sub: `${v.duration || 'MV'}${v.date ? ' · ' + v.date.replace(/-/g, '.') : ''}`,

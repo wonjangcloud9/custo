@@ -15,6 +15,8 @@ import { karaokeFor } from './data/karaoke'
 // when each page's text last changed (loop/lastmod.mjs, run after a build) → <lastmod> in the sitemap, so a crawler can tell
 // new pages from unchanged ones: on 2026-12-04 Google knew 33 of 56 pages only by address and had not fetched them (#319)
 const LASTMOD: Record<string, { d: string }> = JSON.parse(readFileSync(new URL('../../loop/lastmod.json', import.meta.url), 'utf8'))
+// what fans call a song when they don't know its title — data/songNicks.ts has the source of each (#354)
+const SONG_TAG: Record<string, string> = { kyuutai: '포켓몬 엔딩곡 · ', purikyukyu: '앞머리 노래 · ', 'cutie-street-no-uta': '자기소개 노래 · ' }
 // the Korean title of songs released in a Korean version — what fans here type
 const KO_TITLE: Record<string, string> = { 'kawaii-dake': '귀엽기만 하면 안 되나요?', purikyukyu: '프리큐큐', 'cutie-street-no-uta': '큐스토의 노래', kyuutai: '동글동글 동글이' }
 const ON_VERCEL = !!process.env.VERCEL // Web Analytics only exists there (theme/index.ts)
@@ -207,7 +209,7 @@ export default defineConfig({
       const ko = KO_TITLE[song.id]
       // what the title means, because fans also search the translation ('큐스토 신데렐라', '보상해주자'); not where it adds nothing (#351)
       const mean = ko || ['error404', 'haru-flake'].includes(song.id) ? '' : song.meaning.replace(/\s*\([^)]*\)?/g, '').trim()
-      pageData.title = `${ko ? `${ko} (${song.title})` : `${song.title} (${song.read})${mean ? ` 뜻 '${mean}'` : ''}`} ${mean ? '— ' : ''}${song.id === 'kyuutai' ? '포켓몬 엔딩곡 · ' : ''}${lyricsFor(song.id).length ? '가사 링크' : '곡 정보'}${kara.length ? '·노래방 번호' : ''}·MV`
+      pageData.title = `${ko ? `${ko} (${song.title})` : `${song.title} (${song.read})${mean ? ` 뜻 '${mean}'` : ''}`} ${mean ? '— ' : ''}${SONG_TAG[song.id] ?? ''}${lyricsFor(song.id).length ? '가사 링크' : '곡 정보'}${kara.length ? '·노래방 번호' : ''}·MV`
       if (kara.length && pageData.frontmatter.description) pageData.frontmatter.description += ` · 노래방 ${kara.map((k) => `${k.ko ? '한국어' : '일본어'} TJ ${k.tj}${k.ky ? `·금영 ${k.ky}` : ''}`).join(', ')}`
     }
     const desc = pageData.frontmatter.description as string | undefined

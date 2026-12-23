@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { songById } from '../data/songs'
+import { songNicks, notOurs, nickWords } from '../data/songNicks'
 import { karaokeFor } from '../data/karaoke'
 import { lyrics, noLyrics, lyricName, melonSong, KIND, LYRICS_CHECKED, type Lyric } from '../data/lyrics'
 
@@ -9,7 +10,7 @@ import { lyrics, noLyrics, lyricName, melonSong, KIND, LYRICS_CHECKED, type Lyri
 // licensed lyrics, which spell most Japanese songs out in Hangul. No lyric text on this page (copyright).
 const q = ref('')
 const norm = (s: string) => s.toLowerCase().replace(/[\s\-‐・·、。！？!?♡「」]/g, '')
-const hay = (l: Lyric) => { const s = songById[l.song]; return norm([l.ko ?? '', s.title, s.read, s.meaning].join(' ')) }
+const hay = (l: Lyric) => { const s = songById[l.song]; return norm([l.ko ?? '', s.title, s.read, s.meaning, nickWords(l.song)].join(' ')) }
 const hit = (l: Lyric) => !q.value || hay(l).includes(norm(q.value))
 const ko = computed(() => lyrics.filter((l) => l.ko && hit(l)))
 const ja = computed(() => lyrics.filter((l) => !l.ko && hit(l)))
@@ -19,7 +20,7 @@ const GROUPS = computed(() => [{ id: 'ko', h: '한국어 버전', list: ko.value
 
 <template>
   <div class="ly">
-    <label class="ly-q"><Ico n="search" size="20" /><span class="sr">곡 이름으로 찾기</span><input v-model="q" type="search" placeholder="곡 이름 (예: 프리큐큐, 나이스다네)" autocomplete="off" /></label>
+    <label class="ly-q"><Ico n="search" size="20" /><span class="sr">곡 이름으로 찾기</span><input v-model="q" type="search" placeholder="곡 이름이나 별명 (예: 앞머리)" autocomplete="off" /></label>
     <p class="ly-note">누르면 멜론의 곡 페이지에서 가사를 볼 수 있어요. 가사는 저작권이 있어서 여기에 옮겨 적지 않아요.</p>
 
     <section v-for="g in GROUPS" :key="g.id" :aria-labelledby="`ly-${g.id}`">
@@ -35,6 +36,23 @@ const GROUPS = computed(() => [{ id: 'ko', h: '한국어 버전', list: ko.value
       </ul>
     </section>
     <p v-if="!GROUPS.length" class="none" role="status">찾는 곡이 없어요. 일본어 제목이나 한글 발음으로도 찾아보세요.</p>
+
+    <section v-if="!q || !GROUPS.length" class="nk" aria-labelledby="ly-nick">
+      <h2 id="ly-nick">제목이 기억 안 날 때</h2>
+      <p class="ly-note">한국 팬들이 자주 검색하는 말로 곡을 찾아 드려요.</p>
+      <ul>
+        <li v-for="n in songNicks" :key="n.song" :style="{ '--g': songById[n.song].grad[0] }">
+          <p class="say">{{ n.say.join(' · ') }}</p>
+          <a class="to" :href="withBase(`/discography/${n.song}`)"><b :lang="n.ko ? undefined : 'ja'">{{ n.ko ?? songById[n.song].title }}</b></a>
+          <p class="why">{{ n.why }}</p>
+        </li>
+        <li class="no">
+          <p class="say">{{ notOurs.say }}</p>
+          <a class="to" :href="withBase(notOurs.href)"><b>큐스토 노래가 아니에요</b></a>
+          <p class="why">{{ notOurs.why }}</p>
+        </li>
+      </ul>
+    </section>
 
     <p class="ly-src">{{ LYRICS_CHECKED.replace(/-/g, '.') }} 멜론 기준 · 아직 멜론에 가사가 없는 곡: <template v-for="(s, i) in noLyrics" :key="s.id"><template v-if="i"> · </template><a :href="withBase(`/discography/${s.id}`)" :lang="s.title === 'TREASURES' ? undefined : 'ja'">{{ s.title }}</a></template></p>
     <p class="ly-more"><a :href="withBase('/karaoke/')">노래방 번호 보기 →</a><a :href="withBase('/live-guide/#cheer')">공식 응원 영상 보기 →</a></p>
@@ -65,6 +83,12 @@ h2 small { font-size: 14px; color: #6a4f70; }
 .st { display: inline-flex; align-items: center; min-height: 28px; font-size: 13px; font-weight: 700; color: #a33366 !important; text-decoration: none !important; }
 .st:hover { text-decoration: underline !important; }
 .none { font-size: 15px; }
+.nk li { padding: 14px 0 14px 14px; }
+.nk .say { margin: 0 !important; font-size: 14px; line-height: 1.5; font-weight: 700; color: #6a4f70; }
+.nk .to { display: inline-flex; align-items: center; min-height: 34px; font-size: 17px; line-height: 1.4; color: #a33366 !important; text-decoration: none !important; }
+.nk .to:hover { text-decoration: underline !important; }
+.nk .why { margin: 0 !important; font-size: 14px; line-height: 1.6; color: #5a4060; }
+.nk .no { --g: #b9a9bd; }
 .ly-src { margin: 26px 0 0 !important; font-size: 13px; line-height: 1.8; color: #6a4f70; }
 .ly-more { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 8px 0 0 !important; }
 .ly-more a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 800; color: #a33366 !important; text-decoration: none !important; }
