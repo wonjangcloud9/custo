@@ -66,6 +66,7 @@ const xIntent = computed(() => `https://x.com/intent/post?text=${encodeURICompon
           <dt>채널</dt><dd>NHK 総合 · BSP4K · BS8K · NHK AM(라디오) 생방송</dd>
           <dt>한국에서</dt><dd>시차 없음 · 한국 TV 편성은 확인 전 · <a class="src-a" href="#watch-korea">TV로 보는 법 ↓</a></dd>
           <dt>부르는 곡</dt><dd><a class="song-a" :href="withBase('/discography/kawaii-dake')"><b lang="ja">かわいいだけじゃだめですか？</b></a> · 데뷔곡으로 첫 홍백 무대에 서요 (12/18 발표 · 곡 순서는 아직) <a class="src-a" href="https://realsound.jp/2026/12/post-2620473.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
+          <dt>오프닝</dt><dd>YOASOBI <b lang="ja">「アイドル」</b>를 ILLIT · &amp;TEAM · BE:FIRST · <span lang="ja">EBiDAN</span>(선발) · 사회자 사카이 마사토와 함께 불러요. 명곡 메들리의 한 곡이고, 마지막은 출연 가수 모두의 <span lang="ja">「上を向いて歩こう」</span>예요 (12/23 발표) <a class="src-a" href="https://www.nhk.or.jp/kouhaku/topics77/topics_20261223-1.html" target="_blank" rel="noopener">(NHK)</a></dd>
           <dt>출연진</dt><dd>전체 출연진과 곡은 NHK 공식 페이지에 있어요 <a class="src-a" href="https://www.nhk.or.jp/kouhaku/artist77/" target="_blank" rel="noopener">(NHK · 일본어)</a></dd>
           <dt>함께</dt><dd>같은 소속사 <span lang="ja">きゃりーぱみゅぱみゅ</span>(<span lang="ja">Pang Pang Pang・PONPONPON</span>) · FRUITS ZIPPER(<span lang="ja">はちゃめちゃわちゃライフ！</span>)도 출장 <a class="src-a" href="https://www.oricon.co.jp/news/2492591/full/" target="_blank" rel="noopener">(ORICON)</a></dd>
         </dl>
@@ -181,4 +182,5 @@ figcaption { margin-top: 8px; font-size: 12.5px; color: #735779; }
 .src-a { font-size: 12px; color: #a33366 !important; }
 .song-a { color: #a50e2a !important; text-decoration: underline; text-underline-offset: 3px; }
 .h3-ico { vertical-align: -0.15em; color: #c92f69; --ico-fill: #ffd3e4; }
+.quote { align-self: start; }
 </style>

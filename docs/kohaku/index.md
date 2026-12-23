@@ -2,7 +2,7 @@
 pageClass: wide-page
 aside: false
 title: 홍백가합전 2026 큐티스트리트(큐스토) — 시간·한국에서 보는 법
-description: 큐티스트리트(CUTIE STREET, 큐스토)가 처음 나가는 제77회 NHK 홍백가합전(紅白歌合戦) — 12월 31일(목) 19:20~23:45, 부르는 노래, 한국에서 TV로 보는 법과 채널, 공식 출연진 링크, 카운트다운.
+description: 큐티스트리트(CUTIE STREET, 큐스토)가 처음 나가는 제77회 NHK 홍백가합전(紅白歌合戦) — 12월 31일(목) 19:20~23:45, 부르는 노래와 오프닝 메들리(ILLIT·&TEAM 등과 YOASOBI 「아이돌」), 한국에서 TV로 보는 법과 채널, 공식 출연진 링크, 카운트다운.
 ---
 
 <PageHero eyebrow="第77回 NHK紅白歌合戦" title="홍백가합전 특집" sticker="fan" lead="데뷔 2년, 첫 홍백가합전 출장. 12월 31일 NHK 종합 생방송까지 함께 카운트다운해요." />

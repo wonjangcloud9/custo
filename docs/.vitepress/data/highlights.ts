@@ -14,10 +14,10 @@ export interface Highlight {
 export const highlights: Highlight[] = [
   {
     date: '2026-12-23', kind: 'tv',
-    title: 'NHK『あさイチ』紅白スペシャル（振付師・槙田紗子が「かわいいだけじゃだめですか？」の振付の秘密を紹介）',
-    ko: '안무가 마키타 사코가 NHK 「아사이치」 홍백 특집(08:15–09:55)에서 큐스트 데뷔곡 안무를 소개해요 (방송 예고 기준 · 멤버 출연 안내는 없어요)',
-    url: 'https://www.thefirsttimes.jp/news/0000942723/',
-    source: 'THE FIRST TIMES 12/23 방송 예고 기사',
+    title: '第77回NHK紅白歌合戦 オープニング企画『こえていこう、歌とともに。』SPメドレー',
+    ko: '홍백 오프닝에도 나와요 — 큐스트가 ILLIT, &TEAM, BE:FIRST 등과 YOASOBI 「アイドル」를 함께 불러요 (12/31 19:20 시작)',
+    url: 'https://www.nhk.or.jp/kouhaku/topics77/topics_20261223-1.html',
+    source: 'NHK 紅白 공식 사이트 12/23 발표',
   },
   {
     date: '2026-12-21', kind: 'press',

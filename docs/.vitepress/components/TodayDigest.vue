@@ -35,7 +35,7 @@ function itemsFor(d: string) {
     videos: latest.filter((v) => v.published === d),
     // other official channels' uploads that day (minus ones already shown as a highlight)
     aps: aps.filter((x) => x.date === d && !highlights.some((h) => h.date === d && h.video === x.id)),
-    news: news.filter((n) => n.date === d),
+    news: news.filter((n) => n.date === d && !highlights.some((h) => h.date === d && h.url === n.url)), // same announcement as the big card → once
     events: events.filter((e) => e.date === d),
     bdays: members.filter((m) => m.birthday.slice(5) === md),
     // fan actions whose official deadline falls on this day, and members whose birthday is the next day —

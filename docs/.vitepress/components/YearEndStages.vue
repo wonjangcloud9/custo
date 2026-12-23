@@ -24,7 +24,7 @@ const NOTES: Record<string, { t: string; src: string }[]> = {
   '2026-12-28': [{ t: 'きゃりーぱみゅぱみゅ · FRUITS ZIPPER와 함께 하라주쿠를 무대로 · 상업시설 「ハラカド」 「オモカド」를 통째로 빌린 하루뿐인 스페셜 스테이지', src: 'https://www.thefirsttimes.jp/news/0000940280/' }, { t: '17:30부터 5시간 반 생방송 · 공식 출연 공지', src: 'https://cutiestreet.asobisystem.com/news/detail/99908' }],
   '2026-12-30': [{ t: '특별국제음악상 수상 (CORTIS · Number_i와 함께, 11/21 발표)', src: 'https://www.oricon.co.jp/news/2494363/full/' }, { t: '무대에서 「キュートなキューたい」 가창 확정 (12/11 공식 쇼츠)', src: 'https://www.youtube.com/shorts/PcU9tS2z_tw' }],
   // two shows that day → keyed by date|start time
-  '2026-12-31|19:20': [{ t: '紅組 · 첫 출장 (같은 KAWAII LAB.의 FRUITS ZIPPER도 紅組). 곡 순서·전후반은 보통 12월 하순 발표', src: 'https://mdpr.jp/music/detail/4875525' }, { t: '12/18 곡목 발표 · 데뷔곡 「かわいいだけじゃだめですか？」로 첫 紅白 무대 (FRUITS ZIPPER는 「はちゃめちゃわちゃライフ！」)', src: 'https://realsound.jp/2026/12/post-2620473.html' }],
+  '2026-12-31|19:20': [{ t: '紅組 · 첫 출장 (같은 KAWAII LAB.의 FRUITS ZIPPER도 紅組). 곡 순서·전후반은 보통 12월 하순 발표', src: 'https://mdpr.jp/music/detail/4875525' }, { t: '12/18 곡목 발표 · 데뷔곡 「かわいいだけじゃだめですか？」로 첫 紅白 무대 (FRUITS ZIPPER는 「はちゃめちゃわちゃライフ！」)', src: 'https://realsound.jp/2026/12/post-2620473.html' }, { t: '12/23 오프닝 메들리 발표 · 堺雅人 · ILLIT · EBiDAN(선발) · &TEAM · BE:FIRST와 YOASOBI 「アイドル」', src: 'https://www.nhk.or.jp/kouhaku/topics77/topics_20261223-1.html' }],
   '2026-12-31|23:45': [{ t: '紅白이 끝나는 23:45에 바로 이어지는 밤샘 생방송 · 새벽 5시까지 75팀 출연 · 전체 곡과 타임테이블은 12/31 프로그램 홈페이지에서 발표 예정', src: 'https://www.oricon.co.jp/news/2501394/full/' }],
 }
 

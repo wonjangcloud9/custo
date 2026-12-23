@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // NHK's own page, announced live on あさイチ 12/23 (also oricon.co.jp/news/2501632/full/)
+  { date: '2026-12-23', tag: 'tv', ja: '『第77回NHK紅白歌合戦』オープニング企画「こえていこう、歌とともに。」SPメドレー発表（NHK）', ko: '12/31 홍백가합전 오프닝 메들리 출연 발표 · 큐스트는 사카이 마사토(사회), ILLIT, EBiDAN(선발), &TEAM, BE:FIRST와 YOASOBI 「アイドル」 · 마지막은 출연 가수 모두가 「上を向いて歩こう」 · 데뷔곡 무대의 곡 순서는 아직 미발표', url: 'https://www.nhk.or.jp/kouhaku/topics77/topics_20261223-1.html', internal: '/kohaku/' },
   // Omotesando Hills release (Mori Building, PR TIMES 000000043.000072321 via jiji.com), read 2026-12-23; KAWAII LAB. site news 99661 (12/17) shows the goods
   { date: '2026-12-22', tag: 'event', ja: '内藤ルネ×KAWAII LAB. 5周年展『DECODING KAWAII』開催（表参道ヒルズ プレスリリース）', ko: 'KAWAII LAB. 5주년 전시(1/9–1/24 오모테산도 힐즈) 굿즈 내용 공개 · 새 촬영 사진을 담은 공식 아트북, 멤버 손글씨를 인쇄한 수량 한정 프로필 노트 등 · 기간 중 힐즈 대상 39개 매장에서 구매하면 한정 스티커나 코스터 증정 · 입장 11:15–19:30', url: 'https://www.jiji.com/jc/article?k=000000043.000072321&g=prt', internal: '/kawaii-lab/' },
   // live_information/detail/48969 + asobiexpo.com, read 2026-12-23: 最速先行 12/22 12:00–1/5 23:59 (チケットぴあ); play-guide and general sales 後日発表
