@@ -188,7 +188,7 @@ const PAGES: [string, string, string, string][] = [
   ['가사 찾기 (한국어 가사·한글 발음)', '/lyrics/', 'music', '가사 발음 독음 번역 해석 한국어 가사 일본어 가사 멜론 lyrics 歌詞 귀엽기만 하면 안 되나요 프리큐큐 동글동글 동글이 큐스토의 노래'],
   ['카와이랩 그룹 · 서울 오디션', '/kawaii-lab/', 'hearts', '카와이랩 카와이 랩 kawaii lab カワラボ 오디션 서울 오디션 한국 오디션 지원 자격 메이츠 mates 사우스 south 후르츠지퍼 후르츠 지퍼 프루츠 지퍼 fruits zipper 캔디튠 candy tune 스위트스테디 sweet steady 모어스타 more star 자매 그룹 소속사 아소비시스템 asobisystem 기무라 미사'],
   ['팬클럽 가입 · 팬덤명 뜻', '/fanclub/', 'ticket', '팬클럽 가입방법 가격 회비 위버스 weverse 멤버십 글로벌 멤버십 선예매 추첨 티켓팅 갱신 일본 팬클럽 fc ファンクラブ 팬덤명 팬덤 이름 팬네임 큐테스트 큐스토 뜻 きゅーてすと ファンネーム'],
-  ['굿즈 파는 곳 · 응원봉 가격', '/goods/', 'gift', '굿즈 굿즈샵 판매처 판매장소 구매방법 파는곳 사는곳 응원봉 펜라이트 팬라이트 가격 도쿄 오사카 후쿠오카 아키하바라 일본 여행 온라인몰 통판 아소비몰 asobimall fan light MD グッズ 通販'],
+  ['굿즈 파는 곳 · 응원봉 가격', '/goods/', 'gift', '굿즈 굿즈샵 판매처 판매장소 구매방법 파는곳 사는곳 응원봉 펜라이트 팬라이트 가격 도쿄 오사카 후쿠오카 아키하바라 일본 여행 온라인몰 통판 아소비몰 asobimall fan light MD グッズ 通販 원화 내한 콘서트 md 누이 인형 카와누이 유니폼 티셔츠 이치방쿠지 쿠지 제일복권 포토이즘 팝업 성수'],
   ['노래방 번호 (TJ·금영)', '/karaoke/', 'mic', '노래방 노방 코노 코인노래방 가라오케 karaoke カラオケ 티제이 태진 tj 금영 ky 번호 신곡 귀엽기만 하면 안 되나요 프리큐큐 동글동글 동글이 큐스토의 노래'],
   // a section, not a page — kept last, and titled so it doesn't start with a tour word: a plain '투어' still lists the Asia tour and the album page first
   ['애니메이트 굿즈 — 한국 매장에서도 판매 (파자마·크리스마스 일러스트)', '/korea/#goods', 'gift', '굿즈 MD 애니메이트 아니메이트 animate 홍대 부산 잠실 수원 온라인숍 아크릴 스탠드 캔배지 키링 스티커 LINE 스탬프 라인 이모티콘 크리스마스 파자마 アニメイト'],

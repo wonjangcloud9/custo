@@ -92,7 +92,7 @@ const past = (d: string) => now.value !== null && now.value > Date.parse(`${d}T2
       <div class="col">
         <p class="ch"><Ico n="gift" duo /> 아직 공지 전</p>
         <ul>
-          <li><b>굿즈(MD) 판매</b>는 아직 공식 공지가 없어요. 나오면 여기와 홈에 바로 올릴게요</li>
+          <li><b>굿즈(MD) 판매</b>는 아직 공식 공지가 없어요. 나오면 여기와 홈에 바로 올릴게요. 지난 7월 서울 공연에서는 응원봉이 80,000원이었어요 · <a href="/goods/#won">지난 공연 가격표 →</a></li>
           <li><b>현장 판매</b>는 예매 마감 뒤 잔여석이 있을 때만 · 공지는 주최사 LIVET 인스타그램·X (@LIVET_KR)</li>
         </ul>
       </div>

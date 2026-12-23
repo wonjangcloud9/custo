@@ -7,6 +7,9 @@ import { useClock, BUILD_TIME } from '../theme/today'
 //   prices       official goods lineup for COUNTDOWN JAPAN 26/27 (news 100021, image) — the FAN LIGHT and towel match the shop's prices
 //   official shop asobisystem.shop/shops/cutie-street (384 products, one on sale), order window from news 97975
 //   animate      PR TIMES 000000958 (store list); CD prices from animate KOREA Online Shop's search
+//   won prices   official lineup images for the July 2026 Seoul shows and pop-up (news 85276, 2026-07-21) — the newest won prices there are
+//   kuji         1kuji.com/products/cutiestreet (price, dates, shops), prize names also inside-games.jp 2026-08-03
+//   Photoism     the group's YouTube post (8/10–9/10, shops) and @photoism_kr on X (7/27–8/26)
 // The shop's FAQ has a '海外への発送' entry whose answer could not be read, so the page does not say whether it ships to Korea.
 const CHECKED = '2026.12.23'
 const LINEUP = 'https://cutiestreet.asobisystem.com/news/detail/100021'
@@ -32,6 +35,25 @@ const PRICES = [
   { ko: '랜덤 트레이딩 카드 (1장)', ja: 'ランダムトレーディングカード', p: '200' },
   { ko: '랜덤 캡슐 (1개)', ja: 'ランダムカプセル', p: '500' },
 ]
+const SEOUL = 'https://cutiestreet.asobisystem.com/news/detail/85276'
+const KUJI = 'https://1kuji.com/products/cutiestreet'
+const PHOTOISM = 'https://www.youtube.com/post/Ugkx2lThmI3k4yTqTmzKb_xgcUkQ_ItCRpci'
+const PHOTOISM_1 = 'https://x.com/photoism_kr/status/2079529408130662668'
+const WON = [
+  { ko: '공식 응원봉 (팬라이트)', d: '배터리 포함', p: '80,000' },
+  { ko: '펜라이트 ver.2', d: '배터리 포함', p: '50,000' },
+  { ko: '멤버별 카와누이 인형', d: '8종', p: '45,000' },
+  { ko: '최애 유니폼', d: '멤버 컬러 8종', p: '79,000' },
+  { ko: '최애 어필 티셔츠 ver.2', d: 'XL · 멤버 컬러 8종', p: '50,000' },
+  { ko: '기본 티셔츠 한국 에디션', d: '블랙 · 화이트 / M, L, XL', p: '50,000' },
+  { ko: '최애 어필 우치와(부채) ver.2', d: '8종', p: '30,000' },
+  { ko: '클리어 숄더백', d: 'XL', p: '30,000' },
+  { ko: '한국 한정 슬로건 타월', d: '파우치 포함', p: '22,000' },
+  { ko: '아크릴 스탠드', d: '로즈 리본 의상 · 8종', p: '21,000' },
+  { ko: '볼록 스티커', d: '1장', p: '15,000' },
+  { ko: '랜덤 캔배지', d: '16종 중 1개', p: '7,000' },
+  { ko: '랜덤 트레이딩 카드 ver.13', d: '24종 중 1장', p: '3,300' },
+]
 const clock = useClock()
 const now = computed(() => clock.value ?? BUILD_TIME)
 const xmas = computed(() => now.value <= Date.parse('2026-12-31T23:59:59+09:00'))
@@ -42,9 +64,11 @@ const beforeKintex = computed(() => now.value < Date.parse('2027-01-23T20:00:00+
   <div class="gg">
     <nav class="gg-jump" aria-label="굿즈 바로 찾기">
       <a href="#light"><Ico n="penlight" duo size="20" />응원봉 가격</a>
-      <a href="#in-korea"><Ico n="pin" duo size="20" />한국에서</a>
+      <a href="#won"><Ico n="ticket" duo size="20" />내한 공연 가격</a>
+      <a href="#in-korea"><Ico n="pin" duo size="20" />한국 매장</a>
       <a href="#in-japan"><Ico n="globe" duo size="20" />일본 여행에서</a>
       <a href="#online"><Ico n="gift" duo size="20" />공식 온라인몰</a>
+      <a href="#kuji"><Ico n="sparkle" duo size="20" />쿠지·포토이즘</a>
     </nav>
 
     <section id="light" class="light" aria-labelledby="gg-light">
@@ -54,10 +78,25 @@ const beforeKintex = computed(() => now.value < Date.parse('2027-01-23T20:00:00+
         <p class="big"><b>5,700</b>엔 <small>세금 포함 · AAA 건전지 포함 · 한 번에 1개</small></p>
       </div>
       <ul>
-        <li><b>공연장</b> 12/27 COUNTDOWN JAPAN 현장 굿즈 목록에 있어요.</li>
+        <li><b>서울</b> 2026년 7월 내한 공연에서는 80,000원이었어요.</li>
+        <li><b>일본 공연장</b> 12/27 COUNTDOWN JAPAN 현장 굿즈 목록에 있어요.</li>
         <li><b>온라인</b> 공식 몰은 {{ CHECKED }} 기준 판매가 끝난 상태예요.</li>
         <li v-if="beforeKintex"><b>킨텍스</b> 1/23 공연의 굿즈 목록과 원화 가격은 아직 발표 전이에요.</li>
       </ul>
+    </section>
+
+    <section id="won" aria-labelledby="gg-won">
+      <h2 id="gg-won">내한 공연 굿즈는 얼마였어요?</h2>
+      <p>2026년 7월 서울 공연과 성수 팝업의 공식 판매가예요. <template v-if="beforeKintex">1/23 킨텍스 공연의 상품과 가격은 아직 발표 전이라, 예산을 잡을 때 참고만 해 주세요.</template></p>
+      <ul class="pr">
+        <li v-for="x in WON" :key="x.ko"><span><b>{{ x.ko }}</b><small>{{ x.d }}</small></span><strong>{{ x.p }}<i>원</i></strong></li>
+      </ul>
+      <ul class="tips">
+        <li><b>카드 결제만</b> 됐어요. 상품마다 한 번에 살 수 있는 개수도 정해져 있었어요.</li>
+        <li><b>공연 당일 14:00–17:50</b>에 팔고, 끝난 뒤 30분 더 열었어요.</li>
+        <li><b>날마다 수량이 따로</b> 있어서, 그날 물량이 다 팔리면 품절이었어요.</li>
+      </ul>
+      <p class="go"><a :href="SEOUL" target="_blank" rel="noopener">공식 굿즈 이미지 보기 ↗</a><a :href="withBase('/korea/')">킨텍스 공연 안내 →</a></p>
     </section>
 
     <section id="in-korea" aria-labelledby="gg-kr">
@@ -93,14 +132,25 @@ const beforeKintex = computed(() => now.value < Date.parse('2027-01-23T20:00:00+
     </section>
 
     <section id="prices" aria-labelledby="gg-pr">
-      <h2 id="gg-pr">공연장 굿즈는 얼마예요?</h2>
+      <h2 id="gg-pr">일본 공연장 굿즈는 얼마예요?</h2>
       <p>12/27 COUNTDOWN JAPAN 26/27 현장 판매가예요. 공연마다 상품이 달라져요.</p>
       <ul class="pr">
         <li v-for="x in PRICES" :key="x.ko"><span><b>{{ x.ko }}</b><small lang="ja">{{ x.ja }}</small></span><strong>{{ x.p }}<i>엔</i></strong></li>
       </ul>
     </section>
 
-    <p class="src">{{ CHECKED }} 확인 · 출처: <a :href="LINEUP" target="_blank" rel="noopener">공식 현장 굿즈 안내</a> · <a :href="WINDOW" target="_blank" rel="noopener">공식 통판 안내</a> · <a :href="RELEASE" target="_blank" rel="noopener">애니메이트 보도자료</a></p>
+    <section id="kuji" aria-labelledby="gg-kj">
+      <h2 id="gg-kj">이치방쿠지 · 포토이즘 · 팝업</h2>
+      <p>2026년 여름에 나온 콜라보예요. 포토이즘과 팝업은 끝났고, 쿠지는 가게마다 물량이 떨어지면 끝나요.</p>
+      <dl class="city wide">
+        <div><dt>이치방쿠지</dt><dd>일본에서 8/4부터 순차 판매 · 1회 700엔 · 로손, 미니스톱, 서점, 하비숍 등<small>A상 비주얼 보드 세트 · B상 덮밥 그릇 · C상 마스코트 피규어 · D상 아크릴 스탠드 · E상 응원봉 모양 피규어 케이스 · F상 자수 클립 · G상 러버 참 · H상 스티커 · 라스트원상 멤버 음성 알람시계</small></dd></div>
+        <div><dt>포토이즘</dt><dd>아티스트 프레임 두 차례 — 7/27–8/26, 8/10–9/10<small>8월 프레임은 한국의 일반 포토이즘 박스와 컬러드 매장에서만 찍을 수 있었어요</small></dd></div>
+        <div><dt>성수 팝업</dt><dd>7/23–7/26 · 한국 첫 팝업 스토어<small>팝업 한정: 한국 한정 티셔츠 42,000원 · 레이스 쿠션 키홀더 18,000원 · 응원봉 모양 아크릴 셰이커 키홀더 18,000원 · A2 포스터 15,000원</small></dd></div>
+      </dl>
+      <p class="go"><a :href="KUJI" target="_blank" rel="noopener">이치방쿠지 공식 ↗</a><a :href="PHOTOISM" target="_blank" rel="noopener">포토이즘 8월 공지 ↗</a><a :href="PHOTOISM_1" target="_blank" rel="noopener">포토이즘 7월 공지 ↗</a></p>
+    </section>
+
+    <p class="src">{{ CHECKED }} 확인 · 출처: <a :href="LINEUP" target="_blank" rel="noopener">일본 현장 굿즈 안내</a> · <a :href="SEOUL" target="_blank" rel="noopener">서울 공연·팝업 굿즈 안내</a> · <a :href="WINDOW" target="_blank" rel="noopener">공식 통판 안내</a> · <a :href="RELEASE" target="_blank" rel="noopener">애니메이트 보도자료</a></p>
   </div>
 </template>
 
@@ -108,7 +158,7 @@ const beforeKintex = computed(() => now.value < Date.parse('2027-01-23T20:00:00+
 .gg { color: #2f1a35; }
 .gg p, .gg li { font-size: 15.5px; line-height: 1.7; }
 .gg section { scroll-margin-top: 90px; }
-.gg-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gg-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .gg-jump a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 16px; background: #fff; border: 1.5px solid #e9bfd2; color: #8f2457 !important; font-size: 15px; font-weight: 800; text-decoration: none !important; }
 .gg-jump a:hover { background: #fff0f6; border-color: #c92f69; }
 h2 { margin: 34px 0 8px !important; padding: 0 !important; border: 0 !important; font-family: 'Zen Maru Gothic', sans-serif; font-size: 24px !important; line-height: 1.35; }
@@ -130,6 +180,8 @@ h2 { margin: 34px 0 8px !important; padding: 0 !important; border: 0 !important;
 .city div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 11px 4px; border-bottom: 1.5px solid #f1dce7; }
 .city dt { font-size: 15px; font-weight: 800; color: #a33366; }
 .city dd { margin: 0; font-size: 15px; line-height: 1.6; }
+ul.tips { margin: 14px 0 0 !important; padding-left: 20px !important; }
+.city.wide small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.6; color: #6a4f70; }
 .pr { list-style: none; margin: 12px 0 0 !important; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 .pr li { margin: 0 !important; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 4px; border-bottom: 1.5px solid #f1dce7; }
 .pr b { display: block; font-size: 15px; line-height: 1.4; }
