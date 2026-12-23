@@ -327,6 +327,7 @@ onBeforeUnmount(() => { clearInterval(timer); moSpy?.disconnect(); window.remove
                   <a :href="googleCalUrl(e)" target="_blank" rel="noopener">Google 캘린더</a>
                   <a v-if="e.nhkwp" class="prep" :href="withBase('/year-end/#watch-korea')"><Ico n="tv" duo size="14" /> 한국에서 보는 법</a>
                   <a v-if="e.cat === 'live'" class="prep" :href="withBase('/live-guide/')"><Ico n="penlight" duo size="14" /> 라이브 준비</a>
+                  <a v-if="e.ja.includes('特典会')" class="prep" :href="withBase('/tokutenkai/')"><Ico n="ticket" duo size="14" /> 특전회 안내</a>
                 </template>
               </div>
             </article>

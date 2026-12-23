@@ -76,6 +76,7 @@ function jsonLd(path: string, title: string): object | object[] | null {
   if (path === 'wallpaper/') return crumbs([['홈', ''], ['멤버', 'members/'], ['배경화면', path]])
   if (path === 'lyrics/') return crumbs([['홈', ''], ['디스코그래피', 'discography/'], ['가사 찾기', path]])
   if (path === 'kawaii-lab/') return crumbs([['홈', ''], ['소개', 'about'], ['카와이랩', path]])
+  if (path === 'tokutenkai/') return crumbs([['홈', ''], ['스케줄', 'schedule/'], ['대특전회 안내', path]])
   if (path === 'fanclub/') return crumbs([['홈', ''], ['팬클럽 가입', path]])
   if (path === 'stages/') return crumbs([['홈', ''], ['음악방송 무대·직캠', path]])
   if (path === 'goods/') return crumbs([['홈', ''], ['굿즈 파는 곳', path]])
@@ -222,7 +223,7 @@ export default defineConfig({
     // member pages share a card in that member's colour (rendered from loop/og-member.html)
     const mem = path.match(/^members\/(risa|aika|kana|ayano|emiru|miyu|nagisa|haruka)$/)?.[1]
     // section hubs share their own card too (loop/og-section.html)
-    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke|goods|lyrics|wallpaper|fanclub|kawaii-lab)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
+    const sec = path.match(/^(appearances|asia-tour|cutie-land|kohaku|world|korea|schedule|videos|discography|stages|mv-quiz|karaoke|goods|lyrics|wallpaper|fanclub|kawaii-lab|tokutenkai)\/$/)?.[1] ?? (path.startsWith('discography/') ? 'discography' : undefined)
     const img = `${SITE}${mem ? `og/${mem}.png` : sec ? `og/sec-${sec}.png` : 'og.png'}`
     const alt = mem ? `${pageData.title} — CUTIE STREET 멤버 카드` : sec ? `${pageData.title} — CUTIE STREET 팬허브` : 'CUTIE STREET 팬허브 — 귀여움으로 세계까지'
     const ld = jsonLd(path, title)
@@ -258,6 +259,7 @@ export default defineConfig({
           { text: '라이브 가이드 · 펜라이트', link: '/live-guide/' },
           { text: '큐스트 in KOREA', link: '/korea/' },
           { text: '팬클럽 가입 · 팬덤명', link: '/fanclub/' },
+          { text: '대특전회 · 체키 안내', link: '/tokutenkai/' },
           { text: '굿즈 파는 곳 · 응원봉', link: '/goods/' },
         ],
       },

@@ -40,6 +40,7 @@ const lazy = {
   LyricsFinder: () => import('../components/LyricsFinder.vue'),
   KawaiiLab: () => import('../components/KawaiiLab.vue'),
   FanclubGuide: () => import('../components/FanclubGuide.vue'),
+  TokutenGuide: () => import('../components/TokutenGuide.vue'),
   GoodsGuide: () => import('../components/GoodsGuide.vue'),
   KaraokeNumbers: () => import('../components/KaraokeNumbers.vue'),
   KoreaHub: () => import('../components/KoreaHub.vue'),

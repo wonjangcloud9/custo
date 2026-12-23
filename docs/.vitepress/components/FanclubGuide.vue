@@ -45,6 +45,7 @@ const beforeKintex = computed(() => now.value < Date.parse('2027-01-23T20:00:00+
         <ul>
           <li>일본 공연과 생탄제 티켓을 유료 회원 선행으로 신청해요.</li>
           <li>블로그, 영상, 라디오, 사진, Q&amp;A가 있어요. 0엔 무료 회원도 있어요.</li>
+          <li><a :href="withBase('/tokutenkai/')">대특전회</a>의 투샷 체키 추첨은 유료 회원만 신청해요.</li>
           <li>신용카드로 낼 수 있고, 체크카드(데빗)는 안 돼요.</li>
         </ul>
         <a class="btn" :href="ENTRY" target="_blank" rel="noopener">공식 입회 안내 ↗</a>
