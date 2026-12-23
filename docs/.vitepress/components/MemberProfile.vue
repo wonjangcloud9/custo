@@ -102,11 +102,13 @@ function goMember(dir: 'prev' | 'next') {
   const url = withBase(`/members/${target.id}`)
   // where supported, the hero slides out the way you swiped and the next member slides in (View Transitions);
   // otherwise, or with reduced motion, the old nudge-then-navigate
-  const d = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> } }
+  const d = document as Document & { startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void>; ready: Promise<void> } }
   if (d.startViewTransition && !reduce) {
     const root = document.documentElement
     root.dataset.mvDir = dir
-    d.startViewTransition(async () => { await router.go(url); await nextTick() }).finished.finally(() => { delete root.dataset.mvDir })
+    const vt = d.startViewTransition(async () => { await router.go(url); await nextTick() })
+    vt.ready.catch(() => {}) // skipped by a quick second swipe
+    vt.finished.finally(() => { delete root.dataset.mvDir })
     return
   }
   swipeHint.value = dir

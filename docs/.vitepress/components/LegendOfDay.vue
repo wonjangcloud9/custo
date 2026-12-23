@@ -33,7 +33,8 @@ const others = computed(() => picks.value.filter((p) => p.m.id !== main.value?.m
 function withVT(fn: () => void) {
   const d = document as any
   if (!d.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return }
-  d.startViewTransition(async () => { fn(); await nextTick() })
+  // a second tap skips the running transition and rejects `ready`; that is expected, not an error
+  d.startViewTransition(async () => { fn(); await nextTick() }).ready?.catch(() => {})
 }
 function choose(id: string) { withVT(() => { mainId.value = id }) }
 function reroll() {

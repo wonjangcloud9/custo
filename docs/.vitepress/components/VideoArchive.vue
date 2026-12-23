@@ -85,7 +85,8 @@ function withTransition(fn: () => void) {
   const d = document as any
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!d.startViewTransition || reduce) { fn(); return }
-  d.startViewTransition(async () => { fn(); await nextTick() })
+  // a second tap skips the running transition and rejects `ready`; that is expected, not an error
+  d.startViewTransition(async () => { fn(); await nextTick() }).ready?.catch(() => {})
 }
 function setCat(id: string) { withTransition(() => { cat.value = id; shown.value = PAGE }) }
 function setMember(id: string) { withTransition(() => { member.value = member.value === id ? '' : id; shown.value = PAGE }) }

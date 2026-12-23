@@ -7,7 +7,6 @@ import { songs } from './data/songs'
 import { events, toIcs, endMs, startMs } from './data/events'
 import { cutieLand, officialUrl, releases } from './data/discography'
 import { ASIA_TOUR, STOPS } from './data/asiaTour'
-import { cheerFor } from './data/cheer'
 import { karaokeFor } from './data/karaoke'
 
 // Hosting: Vercel, at the domain root (moved from GitHub Pages' /custo/ on 2026-11-22 — gh-pages-redirect/ forwards
@@ -205,7 +204,9 @@ export default defineConfig({
       // the Korean title first where there is one, and '노래방 번호' where a machine has it: both are what Naver and Google suggest (2026-12-23)
       const kara = karaokeFor(song.id)
       const ko = KO_TITLE[song.id]
-      pageData.title = `${ko ? `${ko} (${song.title})` : `${song.title} (${song.read})`} ${song.id === 'kyuutai' ? '포켓몬 엔딩곡 · ' : ''}${lyricsFor(song.id).length ? '가사 링크' : '곡 정보'}${kara.length ? '·노래방 번호' : ''}·MV${cheerFor(song.title).length && !kara.length ? '·응원 영상' : ''}`
+      // what the title means, because fans also search the translation ('큐스토 신데렐라', '보상해주자'); not where it adds nothing (#351)
+      const mean = ko || ['error404', 'haru-flake'].includes(song.id) ? '' : song.meaning.replace(/\s*\([^)]*\)?/g, '').trim()
+      pageData.title = `${ko ? `${ko} (${song.title})` : `${song.title} (${song.read})${mean ? ` 뜻 '${mean}'` : ''}`} ${mean ? '— ' : ''}${song.id === 'kyuutai' ? '포켓몬 엔딩곡 · ' : ''}${lyricsFor(song.id).length ? '가사 링크' : '곡 정보'}${kara.length ? '·노래방 번호' : ''}·MV`
       if (kara.length && pageData.frontmatter.description) pageData.frontmatter.description += ` · 노래방 ${kara.map((k) => `${k.ko ? '한국어' : '일본어'} TJ ${k.tj}${k.ky ? `·금영 ${k.ky}` : ''}`).join(', ')}`
     }
     const desc = pageData.frontmatter.description as string | undefined

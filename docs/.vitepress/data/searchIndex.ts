@@ -232,7 +232,7 @@ const PAGES: [string, string, string, string][] = [
 // songs: Korean reading, meaning and romaji id, so '귀엽기만', '카와이이' or 'kawaii' find the MV too
 const songAlias = songs.map((x) => ({ key: norm(x.title), words: `${x.read} ${x.meaning} ${x.id.replace(/-/g, '')} ${melonTitle(x.title) ?? ''}` }))
 // how Korean fans misspell or shorten a title; kept out of SYN, where '나이' would pull the song in as a prefix
-const SONG_NICK: Record<string, string> = { 'nice-dane': ' 나이스다네 나이스단 나이스하네 베리나이스' }
+const SONG_NICK: Record<string, string> = { 'nice-dane': ' 나이스다네 나이스단 나이스하네 베리나이스', gohoubi: ' 보상해주자 상 주자' }
 const songWords = (title: string) => { const t = norm(title); return songAlias.filter((a) => t.includes(a.key)).map((a) => a.words).join(' ') }
 const memWords = (ids: string[] = []) => ids.map((id) => { const m = memberById[id]; return `${m.ko} ${m.nicknameKo} ${m.ja} ${m.en}` }).join(' ')
 

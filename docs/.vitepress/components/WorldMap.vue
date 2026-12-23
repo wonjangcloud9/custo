@@ -4,6 +4,7 @@ import { ref, shallowRef, computed, onMounted, onBeforeUnmount, watch, nextTick 
 import Ico from './Ico.vue'
 import { withBase } from 'vitepress'
 import { geoOrthographic, geoPath, geoGraticule10, geoInterpolate, geoDistance, geoCircle } from 'd3-geo'
+import { BUILD_TIME } from '../theme/today'
 import { CHAPTERS, COUNTRY, HOME, type Chapter } from '../data/world'
 
 // 큐스트 월드맵 — an orthographic globe that "fills in" as the group travels:
@@ -23,8 +24,10 @@ const root = ref<HTMLElement | null>(null)
 let io: IntersectionObserver | undefined
 let onScreen = true, parked = false // idle spin pauses while the globe is scrolled out of view
 
-const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)
-const done = (c: Chapter) => c.iso <= today
+const jstDate = (ms: number) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10)
+const today = ref(jstDate(BUILD_TIME)) // the server's date until mount, then the visitor's (no hydration mismatch after a show has passed)
+onMounted(() => { today.value = jstDate(Date.now()) })
+const done = (c: Chapter) => c.iso <= today.value
 
 const proj = computed(() => geoOrthographic().scale(R * zoom.value).translate([SIZE / 2, SIZE / 2]).rotate([rot.value[0], rot.value[1], 0]).clipAngle(90))
 const path = computed(() => geoPath(proj.value))
