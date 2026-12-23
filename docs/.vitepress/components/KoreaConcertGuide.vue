@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useClock } from '../theme/today'
+import { KINTEX_DATES, KINTEX_FEES } from '../data/kintexTicket'
 
 // 'Live in Korea 2027 WINTER' trip guide (#284) — shown until the show day ends.
 // Sources (checked 2026-11-29): Melon Ticket product page 213705 and its notice images (organiser LIVET / WANDERLOCH:
@@ -17,12 +18,6 @@ const STEPS: [string, string, string?][] = [
   ['17:50', '입장 완료 권장', '시작 10분 전까지 들어가 주세요'],
   ['18:00', '공연 시작', '공연 시간 약 90분'],
   ['18:30', '이후 도착은 입장 불가할 수 있어요'],
-]
-const BEFORE: [string, string, string][] = [
-  ['2027-01-04', '1/4 (월) 23:59', '배송 수령 예매 마감 · 이후 예매는 현장 수령'],
-  ['2027-01-07', '1/7 (목)~', '실물 티켓 일괄 배송 시작'],
-  ['2027-01-16', '공연 1주 전', '배송 티켓이 안 왔다면 멜론티켓(1899-0042)에 미리 문의 · 당일엔 처리 불가'],
-  ['2027-01-22', '1/22 (금) 11:00', '예매·취소 마감 · 당일 변경·환불 불가'],
 ]
 const END = Date.parse(`${DAY}T23:59:59+09:00`)
 const now = useClock()
@@ -55,7 +50,7 @@ const past = (d: string) => now.value !== null && now.value > Date.parse(`${d}T2
       <article class="day before">
         <p class="dh"><b>공연 전에 챙길 날짜</b></p>
         <ol>
-          <li v-for="b in BEFORE" :key="b[0]" :class="{ done: past(b[0]) }"><time>{{ b[1] }}</time><span>{{ b[2] }}</span></li>
+          <li v-for="b in KINTEX_DATES" :key="b.until" :class="{ done: past(b.until) }"><time>{{ b.when }}</time><span>{{ b.what }}</span></li>
         </ol>
       </article>
     </div>
@@ -70,6 +65,14 @@ const past = (d: string) => now.value !== null && now.value > Date.parse(`${d}T2
           <li><b>1인 1티켓</b> 소지해야 입장 · 분실·훼손 티켓은 재발행 불가</li>
           <li><b>8세 이상</b> 관람가 (티켓이 있어도 미만은 입장 불가) · 전석 지정석</li>
         </ul>
+      </div>
+      <div class="col" id="refund">
+        <p class="ch"><Ico n="clock" duo /> 취소 수수료</p>
+        <table class="fee">
+          <thead><tr><th scope="col">취소하는 날</th><th scope="col">수수료</th></tr></thead>
+          <tbody><tr v-for="f in KINTEX_FEES" :key="f[0]"><th scope="row">{{ f[0] }}</th><td>{{ f[1] }}</td></tr></tbody>
+        </table>
+        <p class="fn">예매 당일 밤 12시가 지나면 예매 수수료는 돌려받지 못해요. 배송이 시작된 티켓은 마감 전에 멜론티켓으로 반납해야 해요.</p>
       </div>
       <div class="col">
         <p class="ch"><Ico n="bus" duo /> 가는 길 · <span>킨텍스 제2전시장 9홀 A</span></p>
@@ -98,7 +101,7 @@ const past = (d: string) => now.value !== null && now.value > Date.parse(`${d}T2
       </div>
     </div>
 
-    <p class="src"><Ico n="book" /> 출처: <a :href="MELON" target="_blank" rel="noopener">멜론티켓 공연 안내</a> · <a :href="NEWS" target="_blank" rel="noopener">공식 공지</a> · <a :href="KINTEX" target="_blank" rel="noopener">킨텍스 교통 안내</a> (2026.11.29 확인 · 변경은 공식 공지를 확인하세요)</p>
+    <p class="src"><Ico n="book" /> 출처: <a :href="MELON" target="_blank" rel="noopener">멜론티켓 공연 안내</a> · <a :href="NEWS" target="_blank" rel="noopener">공식 공지</a> · <a :href="KINTEX" target="_blank" rel="noopener">킨텍스 교통 안내</a> (2026.12.23 멜론티켓 재확인 · 변경은 공식 공지를 확인하세요)</p>
   </section>
 </template>
 
@@ -131,6 +134,13 @@ h2 .ico { color: #1f4fa8; }
 .col ul { margin: 0 !important; padding-left: 18px !important; font-size: 13.5px; line-height: 1.6; }
 .col li { margin: 3px 0 !important; }
 .col li b { color: #1d2340; margin-right: 2px; }
+.fee { display: table; width: 100%; margin: 0 !important; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.fee tr { background: none !important; border: 0 !important; }
+.fee th, .fee td { padding: 6px 4px !important; border: 0 !important; border-bottom: 1.5px solid #e3eaf7 !important; background: none !important; text-align: left !important; font-weight: 700; color: #1d2340; }
+.fee thead th { font-size: 12.5px; color: #47506e; }
+.fee td { text-align: right !important; font-variant-numeric: tabular-nums; }
+.fee thead th:last-child { text-align: right !important; }
+.fn { margin: 8px 0 0 !important; font-size: 13px; line-height: 1.6; color: #47506e; }
 .map { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #1f4fa8 !important; text-decoration: none !important; background: #eaf1ff; }
 .src { margin: 14px 0 0 !important; font-size: 12.5px; color: #5a6380; }
 .src a { color: #a33366 !important; }

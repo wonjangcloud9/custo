@@ -4,6 +4,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { BUILD_TIME } from '../theme/today'
 import { withBase } from 'vitepress'
 import { news, tagMeta } from '../data/news'
+import { KINTEX_DATES } from '../data/kintexTicket'
 import { events, catMeta, startMs, endMs, isOnNow, nowWord } from '../data/events'
 import { goingKey, loadGoing } from '../data/going'
 import { members, ageOn, daysToBirthday } from '../data/members'
@@ -24,6 +25,9 @@ const fmtLen = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2
 const WD = ['日', '月', '火', '水', '木', '金', '土']
 const jstDay = (ms: number) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10)
 
+// closing dates of the Korea show's tickets sit next to the official posts' ones (`kr`: Korean sub-line, link to our guide)
+type Closing = (typeof news)[number] & { kr?: string }
+const closings: Closing[] = [...news, ...KINTEX_DATES.filter((x) => x.deadline).map((x) => ({ date: '', tag: 'ticket' as const, ja: '', ko: x.what, url: withBase('/korea/#guide'), deadline: x.deadline, dl: x.dl, kr: x.sub }))]
 const day = ref('') // the day being shown
 const isToday = ref(true)
 const clean = (t: string) => t.replace(/【CUTIE STREET[^】]*】/g, '').replace(/\s*CUTIE STREET\s*/g, ' ').replace(/\s+/g, ' ').trim()
@@ -35,12 +39,13 @@ function itemsFor(d: string) {
     videos: latest.filter((v) => v.published === d),
     // other official channels' uploads that day (minus ones already shown as a highlight)
     aps: aps.filter((x) => x.date === d && !highlights.some((h) => h.date === d && h.video === x.id)),
-    news: news.filter((n) => n.date === d && !highlights.some((h) => h.date === d && h.url === n.url)), // same announcement as the big card → once
+    news: news.filter((n) => n.date === d && n.opens?.slice(0, 10) !== d && // a sale that opens the day it is posted is one row, not two
+      !highlights.some((h) => h.date === d && h.url === n.url)), // same announcement as the big card → once
     events: events.filter((e) => e.date === d),
     bdays: members.filter((m) => m.birthday.slice(5) === md),
     // fan actions whose official deadline falls on this day, and members whose birthday is the next day —
     // so a day with no new post still reads as *today* (user 11/25: '오늘 수요일이라 업데이트해줘야할듯')
-    closing: news.filter((n) => n.deadline?.slice(0, 10) === d),
+    closing: closings.filter((n) => n.deadline?.slice(0, 10) === d),
     // ...and the ones that open on this day (a ticket pre-sale starting at 15:00 is today's news even with no new post)
     opening: news.filter((n) => n.opens?.slice(0, 10) === d),
     eve: members.filter((m) => m.birthday.slice(5) === new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(5, 10)),
@@ -133,7 +138,7 @@ const dlMs = (d: string) => Date.parse(`${d}:59+09:00`)
 const closed = (n: NewsItem) => !!n.deadline && nowMs.value >= dlMs(n.deadline)
 const deadlines = computed(() => {
   const now = nowMs.value, today = jstDay(now)
-  return news
+  return closings
     .filter((n) => n.deadline && dlMs(n.deadline) > now && dlMs(n.deadline) - now <= 7 * 864e5 && !(isToday.value && n.deadline.slice(0, 10) === day.value))
     .sort((a, b) => a.deadline!.localeCompare(b.deadline!))
     .map((n) => {
@@ -273,9 +278,9 @@ const wide = computed(() => {
             <a :href="opOwn(n) ? withBase(n.internal!) : n.url" :target="opOwn(n) ? undefined : '_blank'" :rel="opOwn(n) ? undefined : 'noopener'" class="opening"><span class="ic" aria-hidden="true"><Ico :n="opTimed(n) ? 'ticket' : 'gift'" duo size="16" /></span>
               <span><b>{{ n.dl }} · {{ opTimed(n) ? `${n.opens!.slice(11)} ${opWord(n)} 시작` : isToday ? `오늘부터 ${opWord(n)}` : `${opWord(n)} 시작` }}</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? `${opWord(n)} 시작` : closed(n) ? `${opWord(n)} 종료` : !opTimed(n) || nowMs < Date.parse(`${n.opens}:00+09:00`) ? '오늘 시작' : `${opWord(n)} 중` }}</i></a>
           </li>
-          <li v-for="n in data.closing" :key="'dl-' + n.url">
-            <a :href="n.url" target="_blank" rel="noopener" class="closing"><span class="ic" aria-hidden="true"><Ico n="clock" duo size="16" /></span>
-              <span><b>{{ n.dl }} · {{ n.deadline!.slice(11) }} 마감</b><small lang="ja">{{ n.ja }}</small></span><i class="pill">{{ !isToday ? '마감' : closed(n) ? '마감됨' : '오늘 마감' }}</i></a>
+          <li v-for="n in data.closing" :key="'dl-' + n.deadline + n.url">
+            <a :href="n.url" :target="n.kr ? undefined : '_blank'" :rel="n.kr ? undefined : 'noopener'" class="closing"><span class="ic" aria-hidden="true"><Ico n="clock" duo size="16" /></span>
+              <span><b>{{ n.dl }} · {{ n.deadline!.slice(11) }} 마감</b><small :lang="n.kr ? undefined : 'ja'">{{ n.kr ?? n.ja }}</small></span><i class="pill">{{ !isToday ? '마감' : closed(n) ? '마감됨' : '오늘 마감' }}</i></a>
           </li>
           <li v-if="!listCount && !soon.length" class="empty">오늘은 공식 일정·소식이 아직 없어요. 아래 카운트다운에서 다음 일정을 확인하세요 <Ico n="sparkle" duo size="14" /></li>
         </ul>
@@ -306,12 +311,12 @@ const wide = computed(() => {
         </ol>
       </nav>
       <section v-if="deadlines.length" class="dl" aria-labelledby="dl-h">
-        <p id="dl-h" class="dl-h"><Ico n="clock" duo size="15" /> 마감 임박 <small>공식 공지의 접수 마감 (JST)</small></p>
+        <p id="dl-h" class="dl-h"><Ico n="clock" duo size="15" /> 마감 임박 <small>공식 공지와 멜론티켓 기준</small></p>
         <ul>
-          <li v-for="x in deadlines" :key="x.n.url">
-            <a :href="x.n.url" target="_blank" rel="noopener" :class="{ hot: x.hot }">
+          <li v-for="x in deadlines" :key="x.n.deadline + x.n.url">
+            <a :href="x.n.url" :target="x.n.kr ? undefined : '_blank'" :rel="x.n.kr ? undefined : 'noopener'" :class="{ hot: x.hot }">
               <span class="dl-when"><b>{{ x.when }}</b><small>{{ x.rest }}</small></span>
-              <span class="dl-what"><b>{{ x.n.dl }}</b><small lang="ja">{{ x.n.ja }}</small></span>
+              <span class="dl-what"><b>{{ x.n.dl }}</b><small :lang="x.n.kr ? undefined : 'ja'">{{ x.n.kr ?? x.n.ja }}</small></span>
               <Ico n="arrow" size="14" class="dl-go" />
             </a>
           </li>

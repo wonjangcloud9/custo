@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // news/detail/98077, read 2026-12-23 18:50
+  { date: '2026-12-23', tag: 'ticket', ja: '「ユニ春！ライブ 2027 CUTIE STREET at UNIVERSAL STUDIOS JAPAN」出演決定！FC先行開始！', ko: '2/27(토) 오사카 USJ 라이브, 일본 유료 FC 선행 추첨 접수 시작 · 1/19(화) 23:59까지 · 11,900엔(1데이 스튜디오 패스 포함) · 1인 2매, 동행은 비회원도 가능 · 입장 때 신분증 원본을 무작위로 확인해요(여권 가능) · 일반 판매는 2/6 12:00', url: `${O}/news/detail/98077`, internal: '/schedule/', opens: '2026-12-23T18:00', deadline: '2027-01-19T23:59', dl: 'USJ 유니하루 라이브(2/27) FC 선행' },
   // NHK's own page, announced live on あさイチ 12/23 (also oricon.co.jp/news/2501632/full/)
   { date: '2026-12-23', tag: 'tv', ja: '『第77回NHK紅白歌合戦』オープニング企画「こえていこう、歌とともに。」SPメドレー発表（NHK）', ko: '12/31 홍백가합전 오프닝 메들리 출연 발표 · 큐스트는 사카이 마사토(사회), ILLIT, EBiDAN(선발), &TEAM, BE:FIRST와 YOASOBI 「アイドル」 · 마지막은 출연 가수 모두가 「上を向いて歩こう」 · 데뷔곡 무대의 곡 순서는 아직 미발표', url: 'https://www.nhk.or.jp/kouhaku/topics77/topics_20261223-1.html', internal: '/kohaku/' },
   // Omotesando Hills release (Mori Building, PR TIMES 000000043.000072321 via jiji.com), read 2026-12-23; KAWAII LAB. site news 99661 (12/17) shows the goods
@@ -80,7 +82,7 @@ export const news: News[] = [
   { date: '2026-12-04', tag: 'ticket', ja: '1stアルバム発売記念！12/6(日) CUTIE STREET大特典会＠インテックス大阪3号館の特典会参加券当日販売が決定！', ko: '12/6 오사카 대특전회 특전회 참가권 현장 당일 판매 결정 · 통상반 CD 구매 시 선착순 · 프린트 체키 전달회 2부(카나·나기사)·4부(미유·나기사)·5부(카나·미유·나기사)만 · CD 판매 9:00–18:30 예정 · 1·3·6부 투샷 체키는 FC 추첨 한정 · 신분증 원본 + SUKISUKI QR 필요', url: `${O}/news/detail/98519`, internal: '/tokutenkai/', opens: '2026-12-06T09:00', openWord: '판매', deadline: '2026-12-06T16:50', dl: '오사카 대특전회 참가권 당일 판매 (현장)' },
   { date: '2026-12-04', tag: 'event', ja: 'CUTIE STREET大特典会＠インテックス大阪3号館にて特別抽選会開催決定！', ko: '12/6 오사카 대특전회 현장 특별 추첨회 · 「CUTIE LAND」 CD 1장당 스크래치 3장 + 멤버 포스트카드, 꽝 없음 · S상 TikTok 촬영회(80명)·A상 직필 사인 체키(80장)·B상 CUTIE LAND 스티커 · 10:00–18:30 예정 · 특전권 없어도 참여 가능 · 1회 계산 최대 50장', url: `${O}/news/detail/98516`, internal: '/tokutenkai/' },
   // live_information/detail/48193 (schedule entry, 2026-12-02): 『ユニ春！ライブ 2027』 2/27 @ USJ — FC-only pre-sale from 12/23 18:00 (no end time in the post). Details: events.ts.
-  { date: '2026-12-02', tag: 'ticket', ja: '『ユニ春！ライブ 2027』@ユニバーサル・スタジオ・ジャパン 出演決定', ko: '2027.2.27(토) 오사카 USJ 「유니하루! 라이브 2027」 출연 결정 · 작년에 이어 두 번째 · 11:15 시작 · 유료 FC 선행 12/23 18:00부터 · 일반 판매 2027.2.6 12:00', url: `${O}/live_information/detail/48193`, internal: '/schedule/', opens: '2026-12-23T18:00', dl: 'USJ 유니하루 라이브(2/27) FC 선행' },
+  { date: '2026-12-02', tag: 'ticket', ja: '『ユニ春！ライブ 2027』@ユニバーサル・スタジオ・ジャパン 出演決定', ko: '2027.2.27(토) 오사카 USJ 「유니하루! 라이브 2027」 출연 결정 · 작년에 이어 두 번째 · 11:15 시작 · 유료 FC 선행 12/23 18:00부터 · 일반 판매 2027.2.6 12:00', url: `${O}/live_information/detail/48193`, internal: '/schedule/' },
   // 98137 (2026-12-01): venue goods for the 12/6 Osaka mega-fansign (the post's title says 12/6（土）, the lineup image says (sun) — 12/6 is a Sunday).
   // Item list + prices only in the lineup image (cloudfront …/information/1351/9ddd60e92bd0aac4e302e362ececebdb.jpg), read 12/1 20:40: FC-only T-shirt ¥4,500, OSHI API UNIFORM (kids) ¥6,500, 2nd Anniv. member trading-card set ¥2,400, にゃんすと sticker ¥1,200, random badges/cards ¥200–500 … No ticket needed to buy; cash or cashless, lump-sum only.
   { date: '2026-12-01', tag: 'event', ja: '12/6（日）CUTIE STREET 大特典会 物販情報', ko: '12/6 오사카 대특전회 현장 굿즈 13종 공개 · 판매 9:30–18:00 예정 · 티켓 없어도 구매 가능', url: `${O}/news/detail/98137`, internal: '/tokutenkai/' },
