@@ -35,6 +35,7 @@ const lazy = {
   KohakuSpecial: () => import('../components/KohakuSpecial.vue'),
   VideoStats: () => import('../components/VideoStats.vue'),
   MemberTable: () => import('../components/MemberTable.vue'),
+  MemberFacts: () => import('../components/MemberFacts.vue'),
   WallpaperMaker: () => import('../components/WallpaperMaker.vue'),
   LyricsFinder: () => import('../components/LyricsFinder.vue'),
   KawaiiLab: () => import('../components/KawaiiLab.vue'),

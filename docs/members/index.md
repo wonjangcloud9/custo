@@ -11,6 +11,8 @@ aside: false
 
 ## 한눈에 비교
 
+<MemberFacts />
+
 <MemberTable />
 
 ## 생일 캘린더

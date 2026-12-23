@@ -78,6 +78,7 @@ function jsonLd(path: string, title: string): object | object[] | null {
   if (path === 'lyrics/') return crumbs([['홈', ''], ['디스코그래피', 'discography/'], ['가사 찾기', path]])
   if (path === 'kawaii-lab/') return crumbs([['홈', ''], ['소개', 'about'], ['카와이랩', path]])
   if (path === 'fanclub/') return crumbs([['홈', ''], ['팬클럽 가입', path]])
+  if (path === 'stages/') return crumbs([['홈', ''], ['음악방송 무대·직캠', path]])
   if (path === 'goods/') return crumbs([['홈', ''], ['굿즈 파는 곳', path]])
   if (path === 'schedule/') {
     // upcoming concerts at a real venue (as of the build; the site is rebuilt at least every 6 h)
