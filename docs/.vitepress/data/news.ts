@@ -19,6 +19,18 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // Korean debut: date from the group's own Short qXtc5-e7X-w (2026-12-25 05:30 JST, '【Debut in KOREA】2027/1/18'); single title from Kstyle only (no official post as of 12/25 23:40)
+  { date: '2026-12-25', tag: 'release', ja: '【Debut in KOREA】2027/1/18 — 韓国デビュー発表（公式YouTube）', ko: '큐스트가 2027.1.18(월) 한국에 데뷔해요 · 크리스마스 아침 공식 쇼츠로 발표 · 데뷔 싱글 제목은 「두근뚜근?(すきどき？)」 (Kstyle 보도, 공식 공지 전) · 5일 뒤 1/23은 킨텍스 단독 공연', url: 'https://www.youtube.com/shorts/qXtc5-e7X-w', internal: '/korea/#debut' },
+  // running order, NHK 2026-12-25: Real Sound list, cross-read with iza and MANTANWEB
+  { date: '2026-12-25', tag: 'tv', ja: '『第77回NHK紅白歌合戦』曲順発表　紅組トップバッターはCUTIE STREET（Real Sound）', ko: '12/31 홍백 곡 순서 발표 · 큐스트가 홍조 첫 순서예요 — 오프닝 메들리와 Aぇ! group 다음에 「かわいいだけじゃだめですか？」 · 후반 특별기획에서 ILLIT와 「キュートなキューたい」로 한 번 더 나와요', url: 'https://realsound.jp/2026/12/post-2628083.html', internal: '/kohaku/' },
+  // live_information/detail/49103 (Jan 2027 schedule list, read 2026-12-25): only the date and 15:00 are posted
+  { date: '2026-12-25', tag: 'event', ja: '『MEET & GREET in Korea』開催決定', ko: '2027.1.17(일) 15:00 한국에서 「MEET & GREET in Korea」 개최 · 한국 데뷔 전날이에요 · 장소와 참가 방법은 아직 미발표', url: `${O}/live_information/detail/49103`, internal: '/korea/#debut' },
+  // live_information/detail/49102 (read 2026-12-25): venue '東京都 某所'
+  { date: '2026-12-25', tag: 'event', ja: '『大特典会 in 東京』開催決定', ko: '2027.1.11(월·일본 공휴일) 도쿄에서 새해 첫 대특전회 · 장소·시간·참가 방법은 미발표', url: `${O}/live_information/detail/49102`, internal: '/tokutenkai/' },
+  // news/detail/100498 · 100678 · 100499 (Jan 2027 schedule list, read 2026-12-25)
+  { date: '2026-12-25', tag: 'tv', ja: 'フジテレビ『爆笑ヒットパレード』（佐野・川本）／TBS『ラヴィット！』（増田）／NHK『おはよう北海道』出演決定', ko: '새해 TV 출연 3건 · 1/1(금) 7:00~14:50 후지TV 「폭소 히트 퍼레이드」 아이카·에미루 생방송 · 1/4(월) TBS 「라빗!」 새해 첫 방송에 아야노 · 1/5(화) 7:45 NHK 홋카이도 인터뷰', url: `${O}/news/detail/100498`, internal: '/schedule/' },
+  // news/detail/100602 (news p1, 2026-12-24)
+  { date: '2026-12-24', tag: 'info', ja: '「Merry KAWAII X\'mas」「KAWAII LAB. Christmas SESSION 2026」「KAWAII CLOSET in 大丸東京店」グッズ 期間限定販売', ko: '크리스마스 행사·의상전 굿즈 일부를 온라인에서 기간 한정 판매 · 12/25 16:00–1/3(일) 23:59 (편의점 결제는 12/31까지) · 2월 중순부터 발송', url: `${O}/news/detail/100602`, opens: '2026-12-25T16:00', openWord: '판매', deadline: '2027-01-03T23:59', dl: '크리스마스·의상전 굿즈 온라인 판매' },
   // news/detail/98077, read 2026-12-23 18:50
   { date: '2026-12-23', tag: 'ticket', ja: '「ユニ春！ライブ 2027 CUTIE STREET at UNIVERSAL STUDIOS JAPAN」出演決定！FC先行開始！', ko: '2/27(토) 오사카 USJ 라이브, 일본 유료 FC 선행 추첨 접수 시작 · 1/19(화) 23:59까지 · 11,900엔(1데이 스튜디오 패스 포함) · 1인 2매, 동행은 비회원도 가능 · 입장 때 신분증 원본을 무작위로 확인해요(여권 가능) · 일반 판매는 2/6 12:00', url: `${O}/news/detail/98077`, internal: '/schedule/', opens: '2026-12-23T18:00', deadline: '2027-01-19T23:59', dl: 'USJ 유니하루 라이브(2/27) FC 선행' },
   // NHK's own page, announced live on あさイチ 12/23 (also oricon.co.jp/news/2501632/full/)

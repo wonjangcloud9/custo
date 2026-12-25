@@ -13,6 +13,20 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-25', kind: 'feature',
+    title: '【Debut in KOREA】2027/1/18 #原宿から世界へ',
+    ko: '한국 데뷔 발표 — 2027년 1월 18일이에요. 크리스마스 아침에 공식 쇼츠로 알려졌어요',
+    url: 'https://www.youtube.com/shorts/qXtc5-e7X-w', video: 'qXtc5-e7X-w',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/25 공개',
+  },
+  {
+    date: '2026-12-25', kind: 'press',
+    title: '『第77回NHK紅白歌合戦』曲順発表　紅組トップバッターはCUTIE STREET、大トリはMrs. GREEN APPLEに',
+    ko: '홍백 곡 순서 발표 — 큐스트가 홍조 첫 순서예요. 후반에는 ILLIT와 「キュートなキューたい」로 한 번 더 나와요',
+    url: 'https://realsound.jp/2026/12/post-2628083.html',
+    source: 'Real Sound 2026/12/25 (NHK 발표 곡 순서)',
+  },
+  {
     date: '2026-12-23', kind: 'tv',
     title: '第77回NHK紅白歌合戦 オープニング企画『こえていこう、歌とともに。』SPメドレー',
     ko: '홍백 오프닝에도 나와요 — 큐스트가 ILLIT, &TEAM, BE:FIRST 등과 YOASOBI 「アイドル」를 함께 불러요 (12/31 19:20 시작)',

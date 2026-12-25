@@ -8,6 +8,7 @@ import { members, daysToBirthday, ageOn, onColor } from '../data/members'
 import BirthdayParty from './BirthdayParty.vue'
 import BirthdayEvent from './BirthdayEvent.vue'
 import TourClear from './TourClear.vue'
+import KoreaDebutBanner from './KoreaDebutBanner.vue'
 import AsiaTourBanner from './AsiaTourBanner.vue'
 import homeVideos from '../data/home-videos.json'
 import { events, startMs } from '../data/events'
@@ -24,7 +25,7 @@ const dated = ref<{ id: string; title: string; date: string }[]>([]) // otd-vide
 // Featured milestones come from the shared, source-verified schedule data
 const ICO: Record<string, string> = { event: 'gift', live: 'ferris', release: 'disc', tv: 'tv' } // Ico glyphs; per-event `icon` overrides
 // featured events that have an in-site special page
-const INTERNAL: Record<string, string> = { '2026-12-02': '/cutie-land/', '2026-12-31': '/kohaku/', '2027-01-23': '/korea/', '2027-04-24': '/asia-tour/' }
+const INTERNAL: Record<string, string> = { '2026-12-02': '/cutie-land/', '2026-12-31': '/kohaku/', '2027-01-18': '/korea/#debut', '2027-01-23': '/korea/', '2027-04-24': '/asia-tour/' }
 const EVENTS = events.filter((e) => e.featured).map((e) => ({
   id: e.date + e.cat, date: e.date, at: new Date(startMs(e)).toISOString(), pin: !!e.pin,
   // shown until it ends: the published end time, otherwise the end of its Japan date
@@ -188,6 +189,7 @@ function cleanTitle(t: string) {
       </ul>
     </nav>
     <TourClear />
+    <KoreaDebutBanner />
     <AsiaTourBanner />
     <!-- HERO -->
     <section id="top" ref="hero" class="hero" @pointermove="sparkle">
@@ -488,7 +490,7 @@ function cleanTitle(t: string) {
 .soon { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 8px 16px; border-radius: 999px; font-size: 14px; text-decoration: none !important; color: color-mix(in srgb, var(--mc) min(60%, var(--ink-mix, 100%)), #2a1030) !important; background: color-mix(in srgb, var(--mc) 14%, white); border: 1.5px solid color-mix(in srgb, var(--mc) 35%, white); transition: transform 0.45s var(--spring); }
 .soon:hover { transform: translateY(-2px); }
 .otd-sub { font-size: 13px; color: #735779; font-weight: 600; }
-.otd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.otd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .otd-card { display: flex; flex-direction: column; gap: 4px; text-decoration: none !important; color: var(--ink) !important; transition: transform 0.5s var(--spring); }
 .otd-card:hover { transform: translateY(-4px) rotate(-1deg); }
 .otd-th { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #fbe9f1; filter: sepia(0.25) saturate(0.9); transition: filter 0.4s; }
@@ -606,7 +608,7 @@ function cleanTitle(t: string) {
   .acc-kanji { color: #fff; text-shadow: 0 2px 10px color-mix(in srgb, var(--mc) 70%, #2a1030); }
   .acc-body b { font-size: 18px; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(130px, auto); }
-  .otd-grid { grid-template-columns: repeat(2, 1fr); }
+  .otd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
   .hh { padding: 8px 16px 64px; }

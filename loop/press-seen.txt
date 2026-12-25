@@ -5,3 +5,5 @@ nhk 423223
 nhk 428889  # 12/24 ピンク・レディー紅白スペシャル — not the group
 nhk 428965  # 12/29 カネオくん 紅白予習SP — title does not name the group
 nhk 428991  # 12/29 探検ファクトリー 紅白の裏側 — title does not name the group
+nhk 429005  # 12/31 紅白 pre-show part 1 — title does not name the group
+nhk 429006  # 12/31 紅白 pre-show part 2 — same

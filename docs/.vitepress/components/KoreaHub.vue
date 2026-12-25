@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import KoreaDebut from './KoreaDebut.vue'
 import KoreaConcertGuide from './KoreaConcertGuide.vue'
 import KoreaGoods from './KoreaGoods.vue'
 import KoreaSupporter from './KoreaSupporter.vue'
@@ -33,6 +34,8 @@ const TIMELINE = [
   { d: '2026.10.21', t: '「동글동글 동글이」 — 포켓몬 첫 한일 W 엔딩', p: 'JEI 재능TV 11/3~', v: 'J7osyzGsxZs' },
   { d: '2026.10.22–25', t: '엠카운트다운 · 뮤직뱅크 · 쇼! 음악중심 · 인기가요 출연', p: '「동글동글 동글이」 음악방송 무대', v: 'K8Ve15WbM_0', set: '/stages/#kr', setWord: '무대·직캠' },
   { d: '2026.12.21', t: '「한국여행 큐티 서포터」 임명', p: '한국관광공사 캠페인 · 2027년 3월까지', v: 'LoM6aR6s71s', set: '#supporter', setWord: '자세히' },
+  { d: '2027.01.17', t: 'MEET & GREET in Korea', p: '15:00 시작 · 장소 미발표', v: '' },
+  { d: '2027.01.18', t: '한국 데뷔', p: '1st 싱글 발매 예정', v: 'qXtc5-e7X-w', set: '#debut', setWord: '자세히' },
   { d: '2027.01.23', t: 'CUTIE STREET Live in Korea 2027 WINTER', p: 'KINTEX Hall 9A · 18:00 시작', v: '' },
 ]
 const krVideos = koreaVideos as { id: string; title: string }[] // pre-filtered by loop/build_videos.py
@@ -48,6 +51,8 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
       <span class="kh-txt"><small>NEXT IN KOREA</small><b lang="ja">{{ korea.ja }}</b><span>{{ korea.date.replace(/-/g, '.') }} (토) {{ korea.time }} 시작 · {{ korea.venue }}</span></span>
       <span class="kh-dd">{{ days === null ? '' : days > 0 ? 'D-' + days : days === 0 ? 'TODAY' : 'THANK YOU' }}</span>
     </a>
+    <KoreaDebut />
+
     <!-- KAWAII LAB. Weverse notices 37857 (time, price, Melon Ticket Global) and 37858 (sale schedule), checked 2026-11-18 -->
     <div class="kh-tix">
       <b class="kh-tix-h"><Ico n="ticket" duo size="17" />티켓</b>
@@ -61,7 +66,7 @@ const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`
 
     <!-- 1st ASIA TOUR 2027 (official news 98036, 2026-11-29): no Korea date in the post; the 1/23 KINTEX show has its own title and is not on the tour list -->
     <aside class="kh-asia" aria-labelledby="kh-asia-h">
-      <p class="kh-asia-eb"><i>NEW</i> 2026.11.29 발표</p>
+      <p class="kh-asia-eb">2026.11.29 발표</p>
       <h2 id="kh-asia-h">첫 아시아 투어, 한국은요? <Ico class="h-ico" n="globe" duo size="0.85em" /></h2>
       <ul>
         <li><b>「1st ASIA TOUR 2027」</b> 4/24 요코하마 · 5/9 타이베이 · 5/22 홍콩이 먼저 공개됐고, 추가 공연은 추후 발표예요.</li>

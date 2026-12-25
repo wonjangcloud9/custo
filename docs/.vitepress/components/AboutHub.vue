@@ -47,6 +47,7 @@ const YEARS: { y: string; items: T[] }[] = [
     { d: '12.31', t: '제77회 NHK 홍백가합전 첫 출장', i: 'firework', key: true, link: '/kohaku/' },
   ] },
   { y: '2027', items: [
+    { d: '01.18', t: '한국 데뷔 (Debut in KOREA)', s: '2026.12.25 공식 쇼츠로 발표', i: 'sparkle', key: true, link: '/korea/#debut' },
     { d: '01.23', t: 'CUTIE STREET Live in Korea 2027 WINTER', s: '킨텍스 Hall 9A', i: 'tv', link: '/korea/' },
     { d: '04–05', t: '첫 아시아 투어 「1st ASIA TOUR 2027」', s: '4/24 요코하마 · 5/9 타이베이 · 5/22 홍콩 · 추가 공연 추후 발표', i: 'globe', key: true, link: '/asia-tour/' },
   ] },
