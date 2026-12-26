@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // news/detail/100789 (Jan 2027 schedule list, read 2026-12-26; the post itself has no posting date)
+  { date: '2026-12-26', tag: 'tv', ja: 'フジテレビ『爆笑レッドカーペット2027新春SP』（桜庭）出演決定', ko: '1/2(토) 18:25~22:00 후지TV 「폭소 레드카펫 2027 신춘 스페셜」에 하루카 출연 · 개그를 지켜보는 패널 「레드카펫 회원」으로 나와요', url: `${O}/news/detail/100789`, internal: '/schedule/' },
   // Korean debut: date from the group's own Short qXtc5-e7X-w (2026-12-25 05:30 JST, '【Debut in KOREA】2027/1/18'); single title from Kstyle only (no official post as of 12/25 23:40)
   { date: '2026-12-25', tag: 'release', ja: '【Debut in KOREA】2027/1/18 — 韓国デビュー発表（公式YouTube）', ko: '큐스트가 2027.1.18(월) 한국에 데뷔해요 · 크리스마스 아침 공식 쇼츠로 발표 · 데뷔 싱글 제목은 「두근뚜근?(すきどき？)」 (Kstyle 보도, 공식 공지 전) · 5일 뒤 1/23은 킨텍스 단독 공연', url: 'https://www.youtube.com/shorts/qXtc5-e7X-w', internal: '/korea/#debut' },
   // running order, NHK 2026-12-25: Real Sound list, cross-read with iza and MANTANWEB

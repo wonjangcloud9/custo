@@ -13,6 +13,20 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-26', kind: 'feature',
+    title: '昨日からずっと、待ってるよ #ふりあいのふれあい',
+    ko: '크리스마스 다음 날 아침에 올라온 공식 쇼츠 — 「어제부터 계속 기다리고 있어」',
+    url: 'https://www.youtube.com/shorts/UOcYlm2zdaE', video: 'UOcYlm2zdaE',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/26 공개',
+  },
+  {
+    date: '2026-12-25', kind: 'feature',
+    title: '【レコ大】M!LKさん『好きすぎて滅！』を踊らせて頂きました by 桜庭遥花・真鍋凪咲',
+    ko: '하루카·나기사가 춘 M!LK 「好きすぎて滅！」 — 12/30 레코드대상 생방송을 앞두고 올라왔어요',
+    url: 'https://www.youtube.com/shorts/cKRi-PZj2zc', video: 'cKRi-PZj2zc',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/25 공개',
+  },
+  {
     date: '2026-12-25', kind: 'feature',
     title: '【Debut in KOREA】2027/1/18 #原宿から世界へ',
     ko: '한국 데뷔 발표 — 2027년 1월 18일이에요. 크리스마스 아침에 공식 쇼츠로 알려졌어요',

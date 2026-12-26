@@ -150,6 +150,8 @@ export const events: CsEvent[] = [
   { date: '2026-12-31', time: '23:45', end: '05:00', cat: 'tv', ja: 'TBSテレビ『CDTVライブ！ライブ！年越しカウントダウンFes. 2026→2027』', ko: 'TV 출연 · TBS 「CDTV 라이브! 라이브! 해넘이 카운트다운 페스」 (홍백 직후 23:45부터 1/1 새벽 5:00까지 · 75팀 출연 · 전곡 목록과 타임테이블은 12/31 정오에 공식 홈페이지에서 발표 예정)', url: `${O}/news/detail/100199` },
   // news/detail/100498 · 100678 (no time in the post) · 100499 (Jan 2027 schedule list, read 2026-12-25)
   { date: '2027-01-01', time: '07:00', end: '14:50', cat: 'tv', ja: 'フジテレビ『爆笑ヒットパレード』', ko: 'TV 출연 · 아이카·에미루 새해 첫날 생방송 (출연 시각은 미발표)', with: ['aika', 'emiru'], url: `${O}/news/detail/100498` },
+  // news/detail/100789 (Jan 2027 schedule list, read 2026-12-26)
+  { date: '2027-01-02', time: '18:25', end: '22:00', cat: 'tv', ja: 'フジテレビ『爆笑レッドカーペット2027新春SP』', ko: 'TV 출연 · 하루카 (1분 개그 쇼 「폭소 레드카펫」 신춘 스페셜 · 패널 「레드카펫 회원」으로 출연)', with: ['haruka'], url: `${O}/news/detail/100789` },
   { date: '2027-01-03', time: '21:30', end: '21:55', cat: 'other', ja: 'TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』', ko: '라디오 · 매주 일요일 「큐라지」', url: `${O}/news/detail/100570` },
   { date: '2027-01-04', cat: 'tv', ja: 'TBSテレビ『ラヴィット！』', ko: 'TV 출연 · 아야노 (2027년 첫 방송 · 12/17에 이어 두 번째)', with: ['ayano'], url: `${O}/news/detail/100678` },
   // news/detail/100340 (Jan 2027 schedule list, read 2026-12-23): 1/4(月) 25:25–25:55 = 1/5 01:25 JST, Kanto time slot
