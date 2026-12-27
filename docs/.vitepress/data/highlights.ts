@@ -13,6 +13,20 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-28', kind: 'press',
+    title: '「かわいいだけじゃだめですか？」CUTIE STREET、紅白初出場までの快進撃！　今年は韓国でもブレイク',
+    ko: '홍백 첫 출장까지의 길을 돌아본 칼럼 — 작년에 못 나가 분했다는 에미루의 말, ILLIT와 함께 나가서 기쁘다는 카나의 말도 실렸어요',
+    url: 'https://www.crank-in.net/column/196727/1',
+    source: '크랭크인! 2026/12/28',
+  },
+  {
+    date: '2026-12-27', kind: 'feature',
+    title: '【人格】これは車ではなく、遊園地の乗り物です。 #PARTYTIME',
+    ko: '「이건 차가 아니라 유원지 놀이기구예요」 — 핸들을 잡은 카나의 「PARTY TIME」 쇼츠',
+    url: 'https://www.youtube.com/shorts/N-_JZq4sfjM', video: 'N-_JZq4sfjM',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/27 공개',
+  },
+  {
     date: '2026-12-27', kind: 'feature',
     title: 'ノンストップで9曲⁉️ #CDJ2627',
     ko: '카운트다운 재팬 세트리스트 공개 — 「キュートなキューたい」부터 「Top of the top」까지 9곡 논스톱',
