@@ -7,3 +7,4 @@ nhk 428965  # 12/29 カネオくん 紅白予習SP — title does not name the g
 nhk 428991  # 12/29 探検ファクトリー 紅白の裏側 — title does not name the group
 nhk 429005  # 12/31 紅白 pre-show part 1 — title does not name the group
 nhk 429006  # 12/31 紅白 pre-show part 2 — same
+nhk 429021  # 1/3 生放送！紅白歌合戦 お正月スペシャル — title does not name the group

@@ -13,6 +13,20 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-27', kind: 'feature',
+    title: 'ノンストップで9曲⁉️ #CDJ2627',
+    ko: '카운트다운 재팬 세트리스트 공개 — 「キュートなキューたい」부터 「Top of the top」까지 9곡 논스톱',
+    url: 'https://www.youtube.com/shorts/VsogbUAYMD8', video: 'VsogbUAYMD8',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/27 공개',
+  },
+  {
+    date: '2026-12-26', kind: 'feature',
+    title: '【レコ大】ILLITさん『It’s Me』を踊らせて頂きました by 板倉可奈・佐野愛花',
+    ko: '카나·아이카가 춘 ILLIT 「It’s Me」 — 12/30 레코드대상 생방송을 앞두고 올라왔어요',
+    url: 'https://www.youtube.com/shorts/bVEUZTGiT5o', video: 'bVEUZTGiT5o',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/26 공개',
+  },
+  {
     date: '2026-12-26', kind: 'feature',
     title: '昨日からずっと、待ってるよ #ふりあいのふれあい',
     ko: '크리스마스 다음 날 아침에 올라온 공식 쇼츠 — 「어제부터 계속 기다리고 있어」',
