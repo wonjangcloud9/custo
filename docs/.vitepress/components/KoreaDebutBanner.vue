@@ -7,6 +7,7 @@ import { useClock } from '../theme/today'
 const now = useClock()
 const show = computed(() => now.value === null || now.value < Date.parse('2027-01-23T23:59:59+09:00'))
 const isNew = computed(() => now.value !== null && now.value < Date.parse('2027-01-08T00:00:00+09:00'))
+const out = computed(() => now.value !== null && now.value >= Date.parse('2027-01-18T00:00:00+09:00'))
 const days = computed(() => (now.value === null ? null : Math.ceil((Date.parse('2027-01-18T00:00:00+09:00') - now.value) / 864e5)))
 </script>
 
@@ -16,7 +17,7 @@ const days = computed(() => (now.value === null ? null : Math.ceil((Date.parse('
     <span class="atb-txt">
       <small><i v-if="isNew">NEW</i>DEBUT IN KOREA</small>
       <b>큐스트, 1월 18일 한국 데뷔</b>
-      <span>1/17 MEET &amp; GREET · 1/18 데뷔 싱글 · 1/23 킨텍스</span>
+      <span>{{ out ? '1st 싱글 「두근뚜근?」 발매 · 1/23 킨텍스' : '「두근뚜근?」 예약 중 · 1/17 팬사인회 · 1/23 킨텍스' }}</span>
     </span>
     <span v-if="days !== null && days >= 0" class="atb-dd"><b>{{ days > 0 ? 'D-' + days : 'TODAY' }}</b><small>한국 데뷔</small></span>
   </a>

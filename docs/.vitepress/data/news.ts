@@ -19,10 +19,13 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // PR TIMES 000000994 + cutiestreet-sukidoki.com; fan sign rules from Apple Music's notice image (all read 2026-12-28 17:00)
+  { date: '2026-12-28', tag: 'release', ja: 'CUTIE STREET、1月18日に韓国デビュー決定　デビューシングル『두근뚜근?』（すきどき？）予約開始（アソビシステム プレスリリース）', ko: '한국 데뷔 싱글 「두근뚜근?」 예약 시작 · 2027.1.18(월) 발매 · 포토북 / 디지팩 2종 · 「귀엽기만 하면 안 되나요?」와 「동글동글 동글이」까지 3곡 · 판매처마다 미공개 포토카드 특전이 있어요', url: 'https://prtimes.jp/main/html/rd/p/000000994.000017258.html', internal: '/korea/#debut' },
+  { date: '2026-12-28', tag: 'event', ja: 'CUTIE STREET KR 1st Single『두근뚜근?』ビデオ通話＆対面サイン会（1/17・韓国 applemusic）', ko: '1/17(일) 애플뮤직 팬사인회 응모 시작 · 15:00 1:1 영상통화(멤버별 10명), 16:15 대면 팬사인회(30명) · 포토북 ver. 구매자 추첨 · 1/9(토) 23:59까지, 입금 확인 시각 기준 · 당첨 발표는 1/10 12:00 이후 · 응모용 앨범은 교환·환불 불가', url: 'https://www.applemusic.co.kr/board/board.html?code=applemusic_board2&page=1&type=v&num1=996385&num2=00000&lock=N', internal: '/korea/#fansign', opens: '2026-12-28T11:00', openWord: '응모', deadline: '2027-01-09T23:59', dl: '한국 팬사인회·영상통화(1/17)' },
   // news/detail/100789 (Jan 2027 schedule list, read 2026-12-26; the post itself has no posting date)
   { date: '2026-12-26', tag: 'tv', ja: 'フジテレビ『爆笑レッドカーペット2027新春SP』（桜庭）出演決定', ko: '1/2(토) 18:25~22:00 후지TV 「폭소 레드카펫 2027 신춘 스페셜」에 하루카 출연 · 개그를 지켜보는 패널 「레드카펫 회원」으로 나와요', url: `${O}/news/detail/100789`, internal: '/schedule/' },
   // Korean debut: date from the group's own Short qXtc5-e7X-w (2026-12-25 05:30 JST, '【Debut in KOREA】2027/1/18'); single title from Kstyle only (no official post as of 12/25 23:40)
-  { date: '2026-12-25', tag: 'release', ja: '【Debut in KOREA】2027/1/18 — 韓国デビュー発表（公式YouTube）', ko: '큐스트가 2027.1.18(월) 한국에 데뷔해요 · 크리스마스 아침 공식 쇼츠로 발표 · 데뷔 싱글 제목은 「두근뚜근?(すきどき？)」 (Kstyle 보도, 공식 공지 전) · 5일 뒤 1/23은 킨텍스 단독 공연', url: 'https://www.youtube.com/shorts/qXtc5-e7X-w', internal: '/korea/#debut' },
+  { date: '2026-12-25', tag: 'release', ja: '【Debut in KOREA】2027/1/18 — 韓国デビュー発表（公式YouTube）', ko: '큐스트가 2027.1.18(월) 한국에 데뷔해요 · 크리스마스 아침 공식 쇼츠로 발표 · 데뷔 싱글 제목은 「두근뚜근?(すきどき？)」 · 5일 뒤 1/23은 킨텍스 단독 공연', url: 'https://www.youtube.com/shorts/qXtc5-e7X-w', internal: '/korea/#debut' },
   // running order, NHK 2026-12-25: Real Sound list, cross-read with iza and MANTANWEB
   { date: '2026-12-25', tag: 'tv', ja: '『第77回NHK紅白歌合戦』曲順発表　紅組トップバッターはCUTIE STREET（Real Sound）', ko: '12/31 홍백 곡 순서 발표 · 큐스트가 홍조 첫 순서예요 — 오프닝 메들리와 Aぇ! group 다음에 「かわいいだけじゃだめですか？」 · 후반 특별기획에서 ILLIT와 「キュートなキューたい」로 한 번 더 나와요', url: 'https://realsound.jp/2026/12/post-2628083.html', internal: '/kohaku/' },
   // live_information/detail/49103 (Jan 2027 schedule list, read 2026-12-25): only the date and 15:00 are posted

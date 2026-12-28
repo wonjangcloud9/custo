@@ -34,8 +34,8 @@ const TIMELINE = [
   { d: '2026.10.21', t: '「동글동글 동글이」 — 포켓몬 첫 한일 W 엔딩', p: 'JEI 재능TV 11/3~', v: 'J7osyzGsxZs' },
   { d: '2026.10.22–25', t: '엠카운트다운 · 뮤직뱅크 · 쇼! 음악중심 · 인기가요 출연', p: '「동글동글 동글이」 음악방송 무대', v: 'K8Ve15WbM_0', set: '/stages/#kr', setWord: '무대·직캠' },
   { d: '2026.12.21', t: '「한국여행 큐티 서포터」 임명', p: '한국관광공사 캠페인 · 2027년 3월까지', v: 'LoM6aR6s71s', set: '#supporter', setWord: '자세히' },
-  { d: '2027.01.17', t: 'MEET & GREET in Korea', p: '15:00 시작 · 장소 미발표', v: '' },
-  { d: '2027.01.18', t: '한국 데뷔', p: '1st 싱글 발매 예정', v: 'qXtc5-e7X-w', set: '#debut', setWord: '자세히' },
+  { d: '2027.01.17', t: '영상통화 · 대면 팬사인회', p: '15:00 시작 · 추첨 응모 1/9까지', v: '', set: '#fansign', setWord: '응모 방법' },
+  { d: '2027.01.18', t: '한국 데뷔', p: '1st 싱글 「두근뚜근?」 발매', v: 'qXtc5-e7X-w', set: '#debut', setWord: '자세히' },
   { d: '2027.01.23', t: 'CUTIE STREET Live in Korea 2027 WINTER', p: 'KINTEX Hall 9A · 18:00 시작', v: '' },
 ]
 const krVideos = koreaVideos as { id: string; title: string }[] // pre-filtered by loop/build_videos.py

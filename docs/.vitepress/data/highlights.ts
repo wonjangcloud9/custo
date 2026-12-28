@@ -14,6 +14,20 @@ export interface Highlight {
 export const highlights: Highlight[] = [
   {
     date: '2026-12-28', kind: 'press',
+    title: 'CUTIE STREET、1月18日に韓国デビュー決定　デビューシングル『두근뚜근?』（すきどき？）予約開始',
+    ko: '한국 데뷔 싱글 「두근뚜근?」 예약 시작 — 1/18 발매, 포토북과 디지팩 2종이에요. 1/17 팬사인회 응모도 열렸어요',
+    url: 'https://prtimes.jp/main/html/rd/p/000000994.000017258.html',
+    source: '아소비시스템 보도자료 2026/12/28',
+  },
+  {
+    date: '2026-12-28', kind: 'press',
+    title: '【紅白リハ】CUTIE STREET “道”がつながった1年の締めくくりに夢の紅白「踊りまくってほしいです！」',
+    ko: '홍백 리허설 인터뷰 — 올해의 한자는 「道」, 2027년 목표는 「톱 오브 더 톱」이에요',
+    url: 'https://www.tvlife.jp/music/824494',
+    source: 'TV LIFE web 2026/12/28',
+  },
+  {
+    date: '2026-12-28', kind: 'press',
     title: '「かわいいだけじゃだめですか？」CUTIE STREET、紅白初出場までの快進撃！　今年は韓国でもブレイク',
     ko: '홍백 첫 출장까지의 길을 돌아본 칼럼 — 작년에 못 나가 분했다는 에미루의 말, ILLIT와 함께 나가서 기쁘다는 카나의 말도 실렸어요',
     url: 'https://www.crank-in.net/column/196727/1',
