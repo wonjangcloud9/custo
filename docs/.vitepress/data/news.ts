@@ -19,6 +19,9 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // news/detail/100984 · 100985 (schedule lists, read 2026-12-29; the posts have no posting date)
+  { date: '2026-12-29', tag: 'tv', ja: 'NHK『まもなく紅白！今年もすごいぞスペシャル 2026』生出演決定', ko: '12/31(목) 17:00~18:50 홍백 직전 사전 방송에 생방송 출연 · 한국에서도 NHK 월드 프리미엄에서 같은 시각에 편성됐어요', url: `${O}/news/detail/100984`, internal: '/kohaku/#watch-korea' },
+  { date: '2026-12-29', tag: 'tv', ja: 'NHK『生放送！紅白歌合戦お正月スペシャル』（板倉・川本・真鍋）出演決定', ko: '1/3(일) 19:20~20:48 홍백을 돌아보는 생방송에 카나·에미루·나기사 출연 · 한국에서도 NHK 월드 프리미엄에 편성됐어요', url: `${O}/news/detail/100985`, internal: '/kohaku/#watch-korea' },
   // PR TIMES 000000994 + cutiestreet-sukidoki.com; fan sign rules from Apple Music's notice image (all read 2026-12-28 17:00)
   { date: '2026-12-28', tag: 'release', ja: 'CUTIE STREET、1月18日に韓国デビュー決定　デビューシングル『두근뚜근?』（すきどき？）予約開始（アソビシステム プレスリリース）', ko: '한국 데뷔 싱글 「두근뚜근?」 예약 시작 · 2027.1.18(월) 발매 · 포토북 / 디지팩 2종 · 「귀엽기만 하면 안 되나요?」와 「동글동글 동글이」까지 3곡 · 판매처마다 미공개 포토카드 특전이 있어요', url: 'https://prtimes.jp/main/html/rd/p/000000994.000017258.html', internal: '/korea/#debut' },
   { date: '2026-12-28', tag: 'event', ja: 'CUTIE STREET KR 1st Single『두근뚜근?』ビデオ通話＆対面サイン会（1/17・韓国 applemusic）', ko: '1/17(일) 애플뮤직 팬사인회 응모 시작 · 15:00 1:1 영상통화(멤버별 10명), 16:15 대면 팬사인회(30명) · 포토북 ver. 구매자 추첨 · 1/9(토) 23:59까지, 입금 확인 시각 기준 · 당첨 발표는 1/10 12:00 이후 · 응모용 앨범은 교환·환불 불가', url: 'https://www.applemusic.co.kr/board/board.html?code=applemusic_board2&page=1&type=v&num1=996385&num2=00000&lock=N', internal: '/korea/#fansign', opens: '2026-12-28T11:00', openWord: '응모', deadline: '2027-01-09T23:59', dl: '한국 팬사인회·영상통화(1/17)' },

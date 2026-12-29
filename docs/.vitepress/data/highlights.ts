@@ -13,6 +13,41 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-28', kind: 'tv',
+    title: '《KAWAIIの聖地・原宿をジャック！令和のかわいいメドレー》CUTIE STREET「かわいいだけじゃだめですか？」',
+    ko: '니혼TV 연말 특집에서 「귀엽기만 하면 안 되나요?」 — FRUITS ZIPPER, 캬리 파뮤파뮤와 하라주쿠에서 메들리로 불렀어요',
+    url: 'https://www.thefirsttimes.jp/news/0000947297/',
+    source: 'THE FIRST TIMES 가창곡 정리 2026/12/28',
+  },
+  {
+    date: '2026-12-28', kind: 'feature',
+    title: '【LIVE映像】かわいいだけじゃだめですか？📍有明アリーナ(2026/9/30)',
+    ko: '9/30 아리아케 아레나 「귀엽기만 하면 안 되나요?」 라이브 영상 공개 — 한 곡 풀 버전이에요',
+    url: 'https://www.youtube.com/watch?v=AGP4GaBnq6Y', video: 'AGP4GaBnq6Y',
+    source: 'CUTIE STREET 공식 YouTube · 12/28 공개',
+  },
+  {
+    date: '2026-12-28', kind: 'feature',
+    title: '【카나는 달린다】 제 몫까지 행복해져 주세요… #HaruHaru #BIGBANG',
+    ko: '카나의 BIGBANG 「하루하루」 쇼츠 — 제목도 화면 자막도 한국어예요',
+    url: 'https://www.youtube.com/shorts/d0Xkv3ynq60', video: 'd0Xkv3ynq60',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/28 공개',
+  },
+  {
+    date: '2026-12-28', kind: 'feature',
+    title: '【どの罪な女にする？】衣装よく見るとジャージ生地なんだよ #PARTYTIME',
+    ko: '「어떤 죄 많은 여자로 할래?」 — 「PARTY TIME」 의상은 자세히 보면 저지 원단이래요',
+    url: 'https://www.youtube.com/shorts/XidRTGayPeg', video: 'XidRTGayPeg',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/28 공개',
+  },
+  {
+    date: '2026-12-28', kind: 'feature',
+    title: '【裏側】自分のパートを待つぱるたん #PARTYTIME',
+    ko: '자기 파트를 기다리는 하루카 — 「PARTY TIME」 비하인드 쇼츠',
+    url: 'https://www.youtube.com/shorts/rsNKK1VS72I', video: 'rsNKK1VS72I',
+    source: 'CUTIE STREET 공식 YouTube 쇼츠 · 12/28 공개',
+  },
+  {
     date: '2026-12-28', kind: 'press',
     title: 'CUTIE STREET、1月18日に韓国デビュー決定　デビューシングル『두근뚜근?』（すきどき？）予約開始',
     ko: '한국 데뷔 싱글 「두근뚜근?」 예약 시작 — 1/18 발매, 포토북과 디지팩 2종이에요. 1/17 팬사인회 응모도 열렸어요',

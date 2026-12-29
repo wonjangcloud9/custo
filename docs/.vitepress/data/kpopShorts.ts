@@ -16,6 +16,7 @@ export interface KpopShort {
 }
 
 export const kpopShorts: KpopShort[] = [
+  { id: 'd0Xkv3ynq60', date: '2026-12-28', kind: 'cover', artist: 'BIGBANG', song: '하루하루', members: ['kana'], note: '「카나는 달린다」 — 제목도 자막도 한국어' },
   { id: 'bVEUZTGiT5o', date: '2026-12-26', kind: 'cover', artist: 'ILLIT', song: "It's Me", members: ['kana', 'aika'], note: '12/30 레코드대상 생방송을 앞두고' },
   { id: 'Wacj19tFLW0', date: '2026-12-20', kind: 'cover', artist: 'BOYNEXTDOOR', song: '#12378', members: ['haruka', 'emiru', 'risa'], note: '촬영 중간에 — 두 번째 #12378' },
   { id: 'V5xi2E5DWX8', date: '2026-12-14', kind: 'cover', artist: 'ILLIT', song: "You're Under Arrest", members: ['emiru', 'haruka'], note: '"사악한 미칸이 체포되었습니다" — 제목은 일본어·한국어 둘 다' },

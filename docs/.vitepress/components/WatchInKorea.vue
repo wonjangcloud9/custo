@@ -10,8 +10,10 @@ import { useClock, BUILD_TIME } from '../theme/today'
 const props = defineProps<{ kohaku?: boolean }>()
 const clock = useClock()
 const now = computed(() => clock.value ?? BUILD_TIME)
-const shows = events.filter((e) => e.cat === 'tv' && e.date >= '2026-12-08' && e.date <= '2026-12-31' && /NHK/.test(e.ja)).sort(byDayTime)
-const rows = computed(() => (props.kohaku ? [...shows].reverse() : shows))
+const shows = events.filter((e) => e.cat === 'tv' && e.date >= '2026-12-08' && e.date <= '2027-01-03' && /NHK/.test(e.ja)).sort(byDayTime)
+// /kohaku/: 紅白 itself first, then what is still to come, then what has aired
+const rank = (e: CsEvent) => (e.pin ? 0 : endMs(e) > now.value ? 1 : 2)
+const rows = computed(() => (props.kohaku ? [...shows].sort((a, b) => rank(a) - rank(b)) : shows))
 const WD = ['日', '月', '火', '水', '木', '金', '土']
 const day = (e: CsEvent) => `${+e.date.slice(5, 7)}/${+e.date.slice(8)} (${WD[new Date(`${e.date}T12:00:00+09:00`).getUTCDay()]})`
 const title = (e: CsEvent) => e.ja.match(/『(.+)』/)?.[1] ?? e.ja
@@ -31,7 +33,7 @@ const st = (e: CsEvent) => {
     <ul class="shows">
       <li v-for="e in rows" :key="e.date + e.ja" :class="st(e).k">
         <span class="w"><b>{{ day(e) }}</b>{{ e.time }}–{{ e.end }}</span>
-        <span class="t"><b lang="ja">{{ title(e) }}</b><small v-if="e.nhkwpRe">재방송 {{ e.nhkwpRe }}</small><small v-else-if="!e.nhkwp">편성표는 약 1주 전에 공개돼요. 확인되면 바로 바꿀게요</small></span>
+        <span class="t"><b lang="ja">{{ title(e) }}</b><small v-if="e.nhkwpRe">재방송 {{ e.nhkwpRe }}</small><small v-else-if="!e.nhkwp && st(e).k === 'wait'">편성표는 약 1주 전에 공개돼요. 확인되면 바로 바꿀게요</small></span>
         <span class="s"><i>{{ st(e).l }}</i><a v-if="e.nhkwp" :href="e.nhkwp" target="_blank" rel="noopener" :aria-label="`${title(e)} 편성표`">편성표 ↗</a></span>
       </li>
     </ul>
