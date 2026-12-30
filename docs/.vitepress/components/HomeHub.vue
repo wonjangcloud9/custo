@@ -7,6 +7,7 @@ import { withBase } from 'vitepress'
 import { members, daysToBirthday, ageOn, onColor } from '../data/members'
 import BirthdayParty from './BirthdayParty.vue'
 import BirthdayEvent from './BirthdayEvent.vue'
+import KohakuWatch from './KohakuWatch.vue'
 import TourClear from './TourClear.vue'
 import KoreaDebutBanner from './KoreaDebutBanner.vue'
 import AsiaTourBanner from './AsiaTourBanner.vue'
@@ -180,6 +181,7 @@ function cleanTitle(t: string) {
     <!-- TODAY (top of home) -->
     <!-- the page's h1 comes first for screen readers; the big letter-by-letter title below is its visual twin (#204) -->
     <h1 class="sr-only">큐티스트리트(큐스토) CUTIE STREET 비공식 팬허브 — 귀여움으로 세계까지</h1>
+    <KohakuWatch />
     <TodayDigest />
     <BirthdayEvent v-if="bdayToday" :m="bdayToday" :age="today ? ageOn(bdayToday.birthday, today) + (daysToBirthday(bdayToday.birthday, today) === 0 ? 0 : 1) : null" home />
     <nav class="quick" aria-label="많이 찾는 정보">

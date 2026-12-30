@@ -120,7 +120,7 @@ def nhk(forget) -> list:
     for x in item['episodes']:
         t = f"{x.get('programTitle') or ''} {x.get('episodeTitle') or ''}".strip()
         if x.get('episodeId') and NHK_WORDS.search(t):
-            hits.setdefault(str(x['episodeId']), (t, []))[1].append(x['schedule'][5:16])
+            hits.setdefault(str(x['episodeId']), (t, []))[1].append(x['schedule'][5:16] + (' 休止(not shown → nhkwpOff)' if x.get('suspendFlg') else ''))
     miss = [i for i in hits if i not in known]
     print(f"nhk: {item['startDate']}~{item['endDate']}, {len(hits)} episodes, {len(miss)} new")
     for i in miss:

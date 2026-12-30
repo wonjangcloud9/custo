@@ -20,6 +20,7 @@ const title = (e: CsEvent) => e.ja.match(/『(.+)』/)?.[1] ?? e.ja
 const st = (e: CsEvent) => {
   if (isOnNow(e, now.value)) return { k: 'now', l: '방송 중' }
   if (endMs(e) <= now.value) return { k: 'done', l: '방송 종료' }
+  if (e.nhkwpOff) return { k: 'done', l: '한국 방송 없음' }
   return e.nhkwp ? { k: 'ok', l: '같은 시각 방송' } : { k: 'wait', l: '편성 확인 전' }
 }
 </script>
@@ -33,7 +34,7 @@ const st = (e: CsEvent) => {
     <ul class="shows">
       <li v-for="e in rows" :key="e.date + e.ja" :class="st(e).k">
         <span class="w"><b>{{ day(e) }}</b>{{ e.time }}–{{ e.end }}</span>
-        <span class="t"><b lang="ja">{{ title(e) }}</b><small v-if="e.nhkwpRe">재방송 {{ e.nhkwpRe }}</small><small v-else-if="!e.nhkwp && st(e).k === 'wait'">편성표는 약 1주 전에 공개돼요. 확인되면 바로 바꿀게요</small></span>
+        <span class="t"><b lang="ja">{{ title(e) }}</b><small v-if="e.nhkwpRe">재방송 {{ e.nhkwpRe }}</small><small v-else-if="e.nhkwpOff && endMs(e) > now">NHK 월드 프리미엄 편성표에 휴지(<span lang="ja">休止</span>)로 표시돼 있어요</small><small v-else-if="!e.nhkwp && st(e).k === 'wait'">편성표는 약 1주 전에 공개돼요. 확인되면 바로 바꿀게요</small></span>
         <span class="s"><i>{{ st(e).l }}</i><a v-if="e.nhkwp" :href="e.nhkwp" target="_blank" rel="noopener" :aria-label="`${title(e)} 편성표`">편성표 ↗</a></span>
       </li>
     </ul>

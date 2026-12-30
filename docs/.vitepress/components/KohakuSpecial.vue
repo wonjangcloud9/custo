@@ -65,6 +65,7 @@ const xIntent = computed(() => `https://x.com/intent/post?text=${encodeURICompon
           <dt>일시</dt><dd>2026년 12월 31일(목) 19:20 – 23:45 (JST)</dd>
           <dt>채널</dt><dd>NHK 総合 · BSP4K · BS8K · NHK AM(라디오) 생방송</dd>
           <dt>한국에서</dt><dd>시차 없음 · NHK 월드 프리미엄에서 같은 시각에 방송 · 재방송 1/1 07:20 · <a class="src-a" href="#watch-korea">TV로 보는 법 ↓</a></dd>
+          <dt>일본에서</dt><dd>인터넷은 NHK ONE에서 동시 방송하고, 끝난 뒤 1주일 동안 다시 볼 수 있어요. 앱의 챕터 기능으로 큐스트 무대만 골라 볼 수도 있어요 (로그인·수신계약 필요, 일본 안에서만) <a class="src-a" href="https://www.nhk.or.jp/a-room/articles/500/004/01/" target="_blank" rel="noopener">(NHK · 일본어)</a></dd>
           <dt>직전 방송</dt><dd>같은 날 17:00–18:50 <span lang="ja">「まもなく紅白！今年もすごいぞスペシャル」</span>에도 생방송으로 나와요 <a class="src-a" href="https://cutiestreet.asobisystem.com/news/detail/100984" target="_blank" rel="noopener">(공식)</a></dd>
           <dt>돌아보기</dt><dd>1/3(일) 19:20–20:48 <span lang="ja">「生放送！紅白歌合戦お正月スペシャル」</span>에 카나 · 에미루 · 나기사가 나와요 <a class="src-a" href="https://cutiestreet.asobisystem.com/news/detail/100985" target="_blank" rel="noopener">(공식)</a></dd>
           <dt>부르는 곡</dt><dd><a class="song-a" :href="withBase('/discography/kawaii-dake')"><b lang="ja">かわいいだけじゃだめですか？</b></a> · 데뷔곡으로 첫 홍백 무대에 서요 <a class="src-a" href="https://realsound.jp/2026/12/post-2620473.html" target="_blank" rel="noopener">(Real Sound)</a></dd>

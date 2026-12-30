@@ -13,6 +13,13 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2026-12-29', kind: 'press',
+    title: '【CUTIE STREET「レコ大」インタビュー】日本武道館・韓国単独公演…飛躍の1年振り返る 初アジアツアーへの意気込みも',
+    ko: '레코드대상 인터뷰 — 에미루가 한국 음악방송과 단독 공연에서 받은 환호를 돌아봤어요',
+    url: 'https://mdpr.jp/music/detail/4902428',
+    source: '모델프레스 2026/12/29 12:30',
+  },
+  {
     date: '2026-12-28', kind: 'tv',
     title: '《KAWAIIの聖地・原宿をジャック！令和のかわいいメドレー》CUTIE STREET「かわいいだけじゃだめですか？」',
     ko: '니혼TV 연말 특집에서 「귀엽기만 하면 안 되나요?」 — FRUITS ZIPPER, 캬리 파뮤파뮤와 하라주쿠에서 메들리로 불렀어요',
