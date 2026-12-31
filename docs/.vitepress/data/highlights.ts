@@ -14,6 +14,13 @@ export interface Highlight {
 export const highlights: Highlight[] = [
   {
     date: '2027-01-01', kind: 'tv',
+    title: '『爆笑ヒットパレード2027』ACEes・浮所飛貴＆那須雄登、あの、影山優佳、藤咲碧羽らが出演決定',
+    ko: '아이카·에미루, 후지TV 새해 생방송 「폭소 히트 퍼레이드」 패널 게스트 — 7:00~14:50',
+    url: 'https://news.yahoo.co.jp/articles/a9e7a1c15dc4b8536cc7cd043367d6bad99af197',
+    source: 'TV LIFE web 2026/12/24',
+  },
+  {
+    date: '2027-01-01', kind: 'tv',
     title: '【#NHK紅白】オープニング「こえていこう、歌とともに。」SPメドレー② 世界に一つだけの花～マル・マル・モリ・モリ！～アイドル',
     ko: '홍백 오프닝 메들리 클립 공개 — ILLIT, &TEAM, BE:FIRST와 함께한 「아이돌」이에요',
     url: 'https://www.youtube.com/watch?v=J0wZl2K9-AU', video: 'J0wZl2K9-AU',

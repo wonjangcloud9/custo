@@ -156,7 +156,7 @@ export const events: CsEvent[] = [
   // news/detail/100199 (Dec schedule list, read 2026-12-23; the post says 12/31(月), the day is a Thursday). 75 acts: oricon.co.jp/news/2501394/full/ (2026-12-21); full songs and timetable due on 12/31
   { date: '2026-12-31', time: '23:45', end: '05:00', cat: 'tv', ja: 'TBSテレビ『CDTVライブ！ライブ！年越しカウントダウンFes. 2026→2027』', ko: 'TV 출연 · TBS 「CDTV 라이브! 라이브! 해넘이 카운트다운 페스」 (홍백 직후 23:45부터 1/1 새벽 5:00까지 · 75팀 출연 · 타임테이블 기준 0시대와 1시대에 한 곡씩)', url: `${O}/news/detail/100199`, song: 'かわいいだけじゃだめですか？ ／ キュートなキューたい' }, // timetable 2026-12-31: https://mdpr.jp/music/detail/4903631,
   // news/detail/100498 · 100678 (no time in the post) · 100499 (Jan 2027 schedule list, read 2026-12-25)
-  { date: '2027-01-01', time: '07:00', end: '14:50', cat: 'tv', ja: 'フジテレビ『爆笑ヒットパレード』', ko: 'TV 출연 · 아이카·에미루 새해 첫날 생방송 (출연 시각은 미발표)', with: ['aika', 'emiru'], url: `${O}/news/detail/100498` },
+  { date: '2027-01-01', time: '07:00', end: '14:50', cat: 'tv', ja: 'フジテレビ『爆笑ヒットパレード』', ko: 'TV 출연 · 아이카·에미루가 패널 게스트로 새해 첫날 생방송', with: ['aika', 'emiru'], url: `${O}/news/detail/100498` },
   // news/detail/100789 (Jan 2027 schedule list, read 2026-12-26)
   { date: '2027-01-02', time: '18:25', end: '22:00', cat: 'tv', ja: 'フジテレビ『爆笑レッドカーペット2027新春SP』', ko: 'TV 출연 · 하루카 (1분 개그 쇼 「폭소 레드카펫」 신춘 스페셜 · 패널 「레드카펫 회원」으로 출연)', with: ['haruka'], url: `${O}/news/detail/100789` },
   // news/detail/100985 (Jan 2027 schedule list, read 2026-12-29); NHK WORLD PREMIUM lists it as episode 429021 with suspendFlg = 休止, i.e. not shown there (read 2026-12-30)
