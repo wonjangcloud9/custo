@@ -44,7 +44,7 @@ const YEARS: { y: string; items: T[] }[] = [
     { d: '10.21', t: '한국어 버전 「동글동글 동글이」', s: '포켓몬 애니 첫 한일 W 엔딩', i: 'heart', link: '/korea/' },
     { d: '11.21', t: '제68회 일본 레코드대상 특별국제음악상', s: '신인상에 이어 2년 연속 수상', i: 'trophy', key: true },
     { d: '12.02', t: '1st 앨범 「CUTIE LAND」', i: 'disc', link: '/cutie-land/' },
-    { d: '12.31', t: '제77회 NHK 홍백가합전 첫 출장', i: 'firework', key: true, link: '/kohaku/' },
+    { d: '12.31', t: '제77회 NHK 홍백가합전 첫 출장', s: '홍조 첫 순서 · ILLIT와 특별 무대', i: 'firework', key: true, link: '/kohaku/' },
   ] },
   { y: '2027', items: [
     { d: '01.18', t: '한국 데뷔 (Debut in KOREA)', s: '1st 싱글 「두근뚜근?」 발매', i: 'sparkle', key: true, link: '/korea/#debut' },

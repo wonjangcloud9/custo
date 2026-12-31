@@ -13,6 +13,48 @@ export interface Highlight {
 
 export const highlights: Highlight[] = [
   {
+    date: '2027-01-01', kind: 'tv',
+    title: '【#NHK紅白】オープニング「こえていこう、歌とともに。」SPメドレー② 世界に一つだけの花～マル・マル・モリ・モリ！～アイドル',
+    ko: '홍백 오프닝 메들리 클립 공개 — ILLIT, &TEAM, BE:FIRST와 함께한 「아이돌」이에요',
+    url: 'https://www.youtube.com/watch?v=J0wZl2K9-AU', video: 'J0wZl2K9-AU',
+    source: 'NHK MUSIC 공식 YouTube · 1/1 00:57 공개',
+  },
+  {
+    date: '2027-01-01', kind: 'tv',
+    title: '「CDTV」2026→2027年越しSP、総勢75組タイムテーブル＆歌唱曲発表',
+    ko: '새해 첫 무대는 CDTV 해넘이 — 타임테이블 0시대에 「귀엽기만 하면 안 되나요?」, 1시대에 「큐트한 큐-타이」가 실렸어요',
+    url: 'https://mdpr.jp/music/detail/4903631',
+    source: '모델프레스 2026/12/31 12:54',
+  },
+  {
+    date: '2026-12-31', kind: 'tv',
+    title: '【#NHK紅白】CUTIE STREET「かわいいだけじゃだめですか？」',
+    ko: '첫 홍백 무대! 홍조 첫 순서로 데뷔곡을 불렀어요 — NHK 공식 클립',
+    url: 'https://www.youtube.com/watch?v=-1BHHeGxY-A', video: '-1BHHeGxY-A',
+    source: 'NHK MUSIC 공식 YouTube · 12/31 공개',
+  },
+  {
+    date: '2026-12-31', kind: 'tv',
+    title: '【#NHK紅白】CUTIE STREET / ILLIT「キュートなキューたい」',
+    ko: 'ILLIT와 함께한 「큐트한 큐-타이」 — 한국어 버전도 섞어 불렀고 피카츄도 나왔어요',
+    url: 'https://www.youtube.com/watch?v=oibYWIwQB2w', video: 'oibYWIwQB2w',
+    source: 'NHK MUSIC 공식 YouTube · 모델프레스 4903781',
+  },
+  {
+    date: '2026-12-31', kind: 'press',
+    title: '【紅白】CUTIE STREET 初紅白に真鍋凪咲「100億点満点中100億万点」堺雅人とコラボも',
+    ko: '첫 홍백을 마친 소감 — 나기사는 “100억만 점”, 하루카는 “홍백의 분위기를 느껴서 즐거웠어요”',
+    url: 'https://mainichi.jp/articles/20261231/spp/sp0/006/279000c',
+    source: '스포니치(마이니치신문) 2026/12/31',
+  },
+  {
+    date: '2026-12-30', kind: 'tv',
+    title: '【レコ大】CUTIE STREET、8人8色のかわいさ全開　“キューピカダンス”で魅了',
+    ko: '레코드대상 특별국제음악상 무대 — 점프하면 멤버 컬러가 보이는 의상으로 「큐트한 큐-타이」를 불렀어요',
+    url: 'https://nishispo.nishinippon.co.jp/article/1070571',
+    source: '오리콘 뉴스(니시스포) 2026/12/30',
+  },
+  {
     date: '2026-12-29', kind: 'press',
     title: '【CUTIE STREET「レコ大」インタビュー】日本武道館・韓国単独公演…飛躍の1年振り返る 初アジアツアーへの意気込みも',
     ko: '레코드대상 인터뷰 — 에미루가 한국 음악방송과 단독 공연에서 받은 환호를 돌아봤어요',

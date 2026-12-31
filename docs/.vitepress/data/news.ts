@@ -19,6 +19,8 @@ export interface News {
 
 const O = 'https://cutiestreet.asobisystem.com'
 export const news: News[] = [
+  // stage reports: モデルプレス 4903762 · 4903781, Oricon via 新潟日報 970913 (read 2027-01-01)
+  { date: '2026-12-31', tag: 'tv', ja: '【紅白】Aぇ! group→CUTIE STREET、初出場同士で見事なバトンパス（オリコンニュース）', ko: '첫 홍백 무대를 마쳤어요 · 홍조 첫 순서로 「かわいいだけじゃだめですか？」, 후반에는 ILLIT와 「キュートなキューたい」 · NHK 공식 클립 3개는 한국에서도 볼 수 있어요', url: 'https://www.niigata-nippo.co.jp/articles/-/970913', internal: '/kohaku/#replay' },
   // news/detail/100984 · 100985 (schedule lists, read 2026-12-29; the posts have no posting date)
   { date: '2026-12-29', tag: 'tv', ja: 'NHK『まもなく紅白！今年もすごいぞスペシャル 2026』生出演決定', ko: '12/31(목) 17:00~18:50 홍백 직전 사전 방송에 생방송 출연 · 한국에서도 NHK 월드 프리미엄에서 같은 시각에 편성됐어요', url: `${O}/news/detail/100984`, internal: '/kohaku/#watch-korea' },
   { date: '2026-12-29', tag: 'tv', ja: 'NHK『生放送！紅白歌合戦お正月スペシャル』（板倉・川本・真鍋）出演決定', ko: '1/3(일) 19:20~20:48 홍백을 돌아보는 생방송에 카나·에미루·나기사 출연 · 한국에서도 NHK 월드 프리미엄에 편성됐어요', url: `${O}/news/detail/100985`, internal: '/kohaku/#watch-korea' },

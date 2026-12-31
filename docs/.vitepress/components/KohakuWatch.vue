@@ -2,6 +2,8 @@
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import { useClock, BUILD_TIME } from '../theme/today'
+import KohakuClips from './KohakuClips.vue'
+import { kohakuClips, nhkOneUrl, atLabel } from '../data/kohakuClips'
 
 // Home: when and where to watch 紅白, for viewers in Korea (Korean) and in Japan (Japanese) — user, 2026-12-30.
 // Running order: https://realsound.jp/2026/12/post-2628083.html (NHK, 12/25). NHK gives no per-act clock time before the day itself.
@@ -11,7 +13,7 @@ import { useClock, BUILD_TIME } from '../theme/today'
 const START = Date.parse('2026-12-31T19:20:00+09:00')
 const END = Date.parse('2026-12-31T23:45:00+09:00')
 const RERUN_END = Date.parse('2027-01-01T11:40:00+09:00')
-const GONE = Date.parse('2027-01-02T00:00:00+09:00') // the rerun day is over; /kohaku/ keeps the rest
+const GONE = Date.parse('2027-01-04T00:00:00+09:00') // through the 1/3 look-back show; /kohaku/ keeps the rest
 const clock = useClock()
 const now = computed(() => clock.value ?? BUILD_TIME)
 const show = computed(() => now.value < GONE)
@@ -34,7 +36,8 @@ const badge = computed(() => {
       <p class="when"><b>12/31 (목) 19:20</b><span>한국 · 일본 같은 시각</span></p>
     </header>
 
-    <ol class="order" aria-label="큐스트가 나오는 순서">
+    <KohakuClips v-if="phase === 'done'" />
+    <ol v-else class="order" aria-label="큐스트가 나오는 순서">
       <li><small>19:20 시작</small><b>오프닝 메들리</b><span lang="ja">「アイドル」</span></li>
       <li><small>첫 번째</small><b lang="ja">Aぇ! group</b><span lang="ja">「でこぼこライフ」</span></li>
       <li class="me"><small>두 번째 · 홍조 첫 순서</small><b>CUTIE STREET</b><span lang="ja">「かわいいだけじゃだめですか？」</span></li>
@@ -47,8 +50,8 @@ const badge = computed(() => {
         <h3><i>KR</i>한국에서 보기</h3>
         <dl>
           <template v-if="phase !== 'done'"><dt>TV 생방송</dt><dd><b>NHK 월드 프리미엄</b> 채널<small>KT · SK브로드밴드 · LG유플러스 · 스카이라이프 · 일부 케이블. 요금제에 따라 다르니 고객센터에 확인하세요.</small></dd></template>
-          <template v-if="now < RERUN_END"><dt>재방송</dt><dd><b>1/1 (금) 07:20</b><small>같은 채널</small></dd></template>
-          <dt>인터넷</dt><dd>NHK ONE은 일본 안에서만 볼 수 있어요.</dd>
+          <template v-if="now < RERUN_END"><dt>재방송</dt><dd><b>1/1 (금) 07:20</b><small>{{ phase === 'done' ? 'NHK 월드 프리미엄 채널' : '같은 채널' }}</small></dd></template>
+          <dt>인터넷</dt><dd v-if="phase === 'done'"><b>위 NHK 공식 클립 3개</b><small>한국에서도 재생돼요. 전체 방송을 다시 보는 NHK ONE은 일본 안에서만 볼 수 있어요.</small></dd><dd v-else>NHK ONE은 일본 안에서만 볼 수 있어요.</dd>
         </dl>
         <a :href="withBase('/kohaku/#watch-korea')">통신사별 문의 번호 →</a>
       </div>
@@ -59,7 +62,8 @@ const badge = computed(() => {
             <dt>テレビ</dt><dd><b>NHK総合</b> · BSP4K · BS8K<small>12/31(木) 19:20〜23:45 生放送</small></dd>
             <dt>ラジオ</dt><dd>NHK AM · らじる★らじる</dd>
           </template>
-          <dt>ネット</dt><dd><b>NHK ONE</b><small>同時配信と1週間の見逃し配信。アプリのチャプター機能で出演シーンへ移動できます（要ログイン・受信契約）。</small></dd>
+          <template v-if="phase === 'done'"><dt>ネット</dt><dd><b>NHK ONE</b> 見逃し配信は1/7(木)まで<small>出演シーンから再生：<template v-for="(c, i) in kohakuClips" :key="c.id"><template v-if="i"> · </template><a class="at" :href="nhkOneUrl(c)" target="_blank" rel="noopener">{{ c.song }} {{ atLabel(c.at) }}</a></template>（要ログイン・受信契約）</small></dd></template>
+          <template v-else><dt>ネット</dt><dd><b>NHK ONE</b><small>同時配信と1週間の見逃し配信。アプリのチャプター機能で出演シーンへ移動できます（要ログイン・受信契約）。</small></dd></template>
           <template v-if="phase === 'done'"><dt>特番</dt><dd><b>1/3(日) 19:20 NHK</b><small>「紅白歌合戦お正月スペシャル」に可奈・笑瑠・凪咲が出演</small></dd></template>
         </dl>
         <a href="https://www.nhk.or.jp/a-room/articles/500/004/01/" target="_blank" rel="noopener">NHKの配信案内 ↗</a>
@@ -95,7 +99,8 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 0; f
 dt { font-weight: 700; color: #735779; white-space: nowrap; }
 dd { margin: 0; }
 dd small { display: block; font-size: 12.5px; color: #735779; }
-.col a, .more { display: inline-block; margin-top: 10px; padding: 4px 0; font-size: 13px; font-weight: 700; color: #a3122c !important; }
+.col .at { display: inline; margin: 0; padding: 0; font-size: inherit; }
+.col a:not(.at), .more { display: inline-block; margin-top: 10px; padding: 4px 0; font-size: 13px; font-weight: 700; color: #a3122c !important; }
 @media (max-width: 760px) {
   .kw { padding: 16px; }
   header { flex-direction: column; align-items: flex-start; gap: 8px; }

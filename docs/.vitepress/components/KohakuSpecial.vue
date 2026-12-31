@@ -5,6 +5,8 @@ import { members } from '../data/members'
 import { milestones } from '../data/journey'
 import ShareButton from './ShareButton.vue'
 import WatchInKorea from './WatchInKorea.vue'
+import KohakuClips from './KohakuClips.vue'
+import { kohakuClips, nhkOneUrl, atLabel, CATCHUP_END } from '../data/kohakuClips'
 
 // Verified: モデルプレス https://mdpr.jp/music/detail/4875525 (edition, time, channels, quote)
 const START = new Date('2026-12-31T19:20:00+09:00').getTime()
@@ -19,6 +21,8 @@ const parts = computed(() => {
   const p = (n: number) => String(n).padStart(2, '0')
   return [{ v: String(Math.floor(s / 86400)), l: 'DAYS' }, { v: p(Math.floor((s % 86400) / 3600)), l: 'HRS' }, { v: p(Math.floor((s % 3600) / 60)), l: 'MIN' }, { v: p(s % 60), l: 'SEC' }]
 })
+
+const catchup = computed(() => (now.value ?? 0) < CATCHUP_END)
 
 const road = milestones.slice(-5)
 
@@ -58,25 +62,37 @@ const xIntent = computed(() => `https://x.com/intent/post?text=${encodeURICompon
       </div>
     </div>
 
+    <div class="box replay" id="replay">
+      <h3><Ico class="h3-ico" n="film" duo /> 무대 다시 보기</h3>
+      <p class="rp">큐스트는 홍백에 세 번 나왔어요. NHK 공식 유튜브 클립이라 한국에서도 볼 수 있어요.</p>
+      <KohakuClips />
+      <ul class="facts">
+        <li><b lang="ja">Aぇ! group</b>의 사노 마사야가 <span lang="ja">「きゅーすと始まっちゃうよ！起きて～！」</span>라고 외치며 큐스트에게 순서를 넘겼어요 <a class="src-a" href="https://www.niigata-nippo.co.jp/articles/-/970913" target="_blank" rel="noopener">(오리콘 뉴스)</a></li>
+        <li>후렴 직전의 대사는 사회자 사카이 마사토와 아시다 마나도 함께 했어요 <a class="src-a" href="https://mdpr.jp/music/detail/4903762" target="_blank" rel="noopener">(모델프레스)</a></li>
+        <li>무대를 마친 나기사는 <b>“100억 점 만점에 100억만 점”</b>, 하루카는 “긴장했지만 홍백의 분위기를 느낄 수 있어서 즐거웠어요”라고 말했어요 <a class="src-a" href="https://mainichi.jp/articles/20261231/spp/sp0/006/279000c" target="_blank" rel="noopener">(스포니치)</a></li>
+        <li v-if="catchup">일본에 있다면 1/7까지 NHK ONE에서 큐스트 장면부터 볼 수 있어요: <template v-for="(c, i) in kohakuClips" :key="c.id"><template v-if="i"> · </template><a class="src-a" :href="nhkOneUrl(c)" target="_blank" rel="noopener">{{ c.name }} {{ atLabel(c.at) }}</a></template></li>
+      </ul>
+    </div>
+
     <div class="grid">
       <div class="box info">
         <h3><Ico class="h3-ico" n="tv" duo /> 방송 정보</h3>
         <dl>
           <dt>일시</dt><dd>2026년 12월 31일(목) 19:20 – 23:45 (JST)</dd>
           <dt>채널</dt><dd>NHK 総合 · BSP4K · BS8K · NHK AM(라디오) 생방송</dd>
-          <dt>한국에서</dt><dd>시차 없음 · NHK 월드 프리미엄에서 같은 시각에 방송 · 재방송 1/1 07:20 · <a class="src-a" href="#watch-korea">TV로 보는 법 ↓</a></dd>
-          <dt>일본에서</dt><dd>인터넷은 NHK ONE에서 동시 방송하고, 끝난 뒤 1주일 동안 다시 볼 수 있어요. 앱의 챕터 기능으로 큐스트 무대만 골라 볼 수도 있어요 (로그인·수신계약 필요, 일본 안에서만) <a class="src-a" href="https://www.nhk.or.jp/a-room/articles/500/004/01/" target="_blank" rel="noopener">(NHK · 일본어)</a></dd>
-          <dt>직전 방송</dt><dd>같은 날 17:00–18:50 <span lang="ja">「まもなく紅白！今年もすごいぞスペシャル」</span>에도 생방송으로 나와요 <a class="src-a" href="https://cutiestreet.asobisystem.com/news/detail/100984" target="_blank" rel="noopener">(공식)</a></dd>
+          <dt>한국에서</dt><dd>시차 없음 · NHK 월드 프리미엄에서 같은 시각에 생방송 · 재방송 1/1 07:20 · <a class="src-a" href="#watch-korea">TV로 보는 법 ↓</a></dd>
+          <dt>일본에서</dt><dd>NHK ONE에서 1/7까지 다시 볼 수 있어요. 앱의 챕터 기능으로 큐스트 무대만 골라 볼 수도 있어요 (로그인·수신계약 필요, 일본 안에서만) <a class="src-a" href="https://www.nhk.or.jp/a-room/articles/500/004/01/" target="_blank" rel="noopener">(NHK · 일본어)</a></dd>
+          <dt>직전 방송</dt><dd>같은 날 17:00–18:50 <span lang="ja">「まもなく紅白！今年もすごいぞスペシャル」</span>에도 생방송으로 나왔어요 <a class="src-a" href="https://cutiestreet.asobisystem.com/news/detail/100984" target="_blank" rel="noopener">(공식)</a></dd>
           <dt>돌아보기</dt><dd>1/3(일) 19:20–20:48 <span lang="ja">「生放送！紅白歌合戦お正月スペシャル」</span>에 카나 · 에미루 · 나기사가 나와요 <a class="src-a" href="https://cutiestreet.asobisystem.com/news/detail/100985" target="_blank" rel="noopener">(공식)</a></dd>
-          <dt>부르는 곡</dt><dd><a class="song-a" :href="withBase('/discography/kawaii-dake')"><b lang="ja">かわいいだけじゃだめですか？</b></a> · 데뷔곡으로 첫 홍백 무대에 서요 <a class="src-a" href="https://realsound.jp/2026/12/post-2620473.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
-          <dt>순서</dt><dd><b>홍조 첫 순서예요.</b> 오프닝 메들리가 끝나면 백조 <span lang="ja">Aぇ! group</span>, 그다음이 큐스트예요. 처음부터 봐야 놓치지 않아요 (12/25 발표) <a class="src-a" href="https://realsound.jp/2026/12/post-2628083.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
-          <dt>한 번 더</dt><dd>후반 특별기획 <span lang="ja">「世界が夢中！紅白ドリームエンタメショー」</span>에서 ILLIT와 함께 <a class="song-a" :href="withBase('/discography/kyuutai')"><b lang="ja">キュートなキューたい</b></a>를 불러요 <a class="src-a" href="https://realsound.jp/2026/12/post-2628083.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
-          <dt>오프닝</dt><dd>YOASOBI <b lang="ja">「アイドル」</b>를 ILLIT · &amp;TEAM · BE:FIRST · <span lang="ja">EBiDAN</span>(선발) · 사회자 사카이 마사토와 함께 불러요. 명곡 메들리의 한 곡이고, 마지막은 출연 가수 모두의 <span lang="ja">「上を向いて歩こう」</span>예요 (12/23 발표) <a class="src-a" href="https://www.nhk.or.jp/kouhaku/topics77/topics_20261223-1.html" target="_blank" rel="noopener">(NHK)</a></dd>
+          <dt>부르는 곡</dt><dd><a class="song-a" :href="withBase('/discography/kawaii-dake')"><b lang="ja">かわいいだけじゃだめですか？</b></a> · 데뷔곡으로 첫 홍백 무대에 섰어요 <a class="src-a" href="https://realsound.jp/2026/12/post-2620473.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
+          <dt>순서</dt><dd><b>홍조 첫 순서였어요.</b> 오프닝 메들리가 끝나면 백조 <span lang="ja">Aぇ! group</span>, 그다음이 큐스트였어요 <a class="src-a" href="https://realsound.jp/2026/12/post-2628083.html" target="_blank" rel="noopener">(Real Sound)</a></dd>
+          <dt>한 번 더</dt><dd>후반 특별기획 <span lang="ja">「世界が夢中！紅白ドリームエンタメショー」</span>에서 ILLIT와 함께 <a class="song-a" :href="withBase('/discography/kyuutai')"><b lang="ja">キュートなキューたい</b></a>를 불렀어요. 한국어 버전도 섞었고 피카츄도 나왔어요 <a class="src-a" href="https://mdpr.jp/music/detail/4903781" target="_blank" rel="noopener">(모델프레스)</a></dd>
+          <dt>오프닝</dt><dd>YOASOBI <b lang="ja">「アイドル」</b>를 ILLIT · &amp;TEAM · BE:FIRST · <span lang="ja">EBiDAN</span>(선발) · 사회자 사카이 마사토와 함께 불렀어요 <a class="src-a" href="https://www.nhk.or.jp/kouhaku/topics77/topics_20261223-1.html" target="_blank" rel="noopener">(NHK)</a></dd>
           <dt>출연진</dt><dd>전체 출연진과 곡은 NHK 공식 페이지에 있어요 <a class="src-a" href="https://www.nhk.or.jp/kouhaku/artist77/" target="_blank" rel="noopener">(NHK · 일본어)</a></dd>
           <dt>함께</dt><dd>같은 소속사 <span lang="ja">きゃりーぱみゅぱみゅ</span>(<span lang="ja">Pang Pang Pang・PONPONPON</span>) · FRUITS ZIPPER(<span lang="ja">はちゃめちゃわちゃライフ！</span>)도 출장 <a class="src-a" href="https://www.oricon.co.jp/news/2492591/full/" target="_blank" rel="noopener">(ORICON)</a></dd>
         </dl>
         <a class="src" href="https://mdpr.jp/music/detail/4875525" target="_blank" rel="noopener">출처: 모델프레스 ↗</a>
-        <div style="margin-top: 12px"><ShareButton title="CUTIE STREET 紅白 첫 출장 특집" text="12/31 19:20 JST 第77回 NHK紅白歌合戦 카운트다운" label="특집 공유하기" /></div>
+        <div style="margin-top: 12px"><ShareButton title="CUTIE STREET 紅白 첫 출장 특집" text="큐티스트리트의 첫 홍백 무대 3개 다시 보기" label="특집 공유하기" /></div>
       </div>
       <figure class="box quote" :style="{ '--mc': members[3].color }">
         <blockquote lang="ja">「以前からずっと大きな夢だったし、叶えたい目標でした。」</blockquote>
@@ -114,6 +130,10 @@ const xIntent = computed(() => `https://x.com/intent/post?text=${encodeURICompon
 </template>
 
 <style scoped>
+.replay { scroll-margin-top: 90px; }
+.rp { margin: 6px 0 0 !important; font-size: 14px; }
+.facts { margin: 18px 0 0 !important; padding: 14px 0 0 18px !important; border-top: 1px solid #f3dbe3; font-size: 14px; line-height: 1.65; }
+.facts li { margin: 0 0 6px !important; }
 .ko { --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077 20.4%, 1.121, 1.149 24.3%, 1.159, 1.163 27%, 1.154, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
   --ink: #3a2340; color: var(--ink); margin: 8px 0 40px; }
 .hero { position: relative; overflow: hidden; border-radius: 32px; min-height: 360px; display: grid; place-items: center; text-align: center; box-shadow: 0 30px 60px -36px rgba(120, 10, 30, 0.6); }

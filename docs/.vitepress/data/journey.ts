@@ -30,7 +30,7 @@ export const milestones: Milestone[] = [
   { flag: '오리콘 1위', date: '2026.05.27', ja: 'オリコン週間1位', ko: '3rd 싱글 오리콘·빌보드 재팬 1위', desc: '「キュートなキューたい / ナイスだね」로 첫 주간 1위 더블 달성.', video: 'VQmdUnlNnds', videoLabel: 'キュートなキューたい MV' },
   { flag: '부도칸', date: '2026.08.25', ja: '日本武道館', ko: '첫 부도칸 공연 (2주년)', desc: '아이돌의 성지, 부도칸. 2주년을 8색 펜라이트로 물들였다.', video: 'Yygy6mM-MCs', videoLabel: '부도칸 LIVE' },
   { flag: '아레나 투어', date: '2026.09.23', ja: 'ARENA TOUR 2026', ko: '첫 아레나 투어 7도시 13공연', desc: '요코하마 아레나에서 시작해 아이치 IG아레나까지. 다음 캠프는 紅白.', video: 'W9FWnBUw-9U', videoLabel: '요코하마 아레나 LIVE' , set: 'final' },
-  { flag: '紅白', date: '2026.12.31', ja: '第77回 NHK紅白歌合戦', ko: '홍백가합전 첫 출장', desc: '에미루가 부도칸에서 “지금 가장 이루고 싶은 목표”라고 말한 무대. 정상 바로 아래, 마지막 캠프.', video: 'j5ywAzuerLQ', videoLabel: '출장 결정의 순간' },
+  { flag: '紅白', date: '2026.12.31', ja: '第77回 NHK紅白歌合戦', ko: '홍백가합전 첫 출장', desc: '에미루가 부도칸에서 “지금 가장 이루고 싶은 목표”라고 말한 무대에 홍조 첫 순서로 올랐어요. 정상 바로 아래, 마지막 캠프.', video: 'j5ywAzuerLQ', videoLabel: '출장 결정의 순간' },
 ]
 
 /** Fuji's height. The summit is `goal`, one stage above the last dated milestone. */
